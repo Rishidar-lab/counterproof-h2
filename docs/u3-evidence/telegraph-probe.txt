@@ -1,0 +1,136 @@
+# U3 live-probe attempt — raw capture
+# start: 2026-10-24T19:09:21Z
+# operator: parzival | host: CYPHERDOME | purpose: resolve U3 (call-to-payment binding)
+# NOTE: all requests below are unauthenticated read-only GETs. No payment was
+#       attempted, no credentials were used, no USDC was spent.
+
+====================================================================
+[2026-10-24T19:09:21Z] GET https://api.telegraphprotocol.com/
+command: curl -sS -D - -o /dev/null --max-time 20 -A 'counterproof-u3-probe/0.1 (read-only integration recon)' 'https://api.telegraphprotocol.com/'
+-------------------------------- response headers (verbatim) -------
+HTTP/2 502 
+date: Sat, 24 Oct 2026 19:09:22 GMT
+content-type: text/plain; charset=UTF-8
+content-length: 16
+cache-control: private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+expires: Thu, 01 Jan 1970 00:00:01 GMT
+referrer-policy: same-origin
+x-frame-options: SAMEORIGIN
+server: cloudflare
+cf-ray: a4fb4682cceff890-SIN
+alt-svc: h3=":443"; ma=86400
+
+[2026-10-24T19:09:22Z] end https://api.telegraphprotocol.com/
+
+====================================================================
+[2026-10-24T19:09:22Z] GET https://api.telegraphprotocol.com/health
+command: curl -sS -D - -o /dev/null --max-time 20 -A 'counterproof-u3-probe/0.1 (read-only integration recon)' 'https://api.telegraphprotocol.com/health'
+-------------------------------- response headers (verbatim) -------
+HTTP/2 502 
+date: Sat, 24 Oct 2026 19:09:23 GMT
+content-type: text/plain; charset=UTF-8
+content-length: 16
+cache-control: private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+expires: Thu, 01 Jan 1970 00:00:01 GMT
+referrer-policy: same-origin
+x-frame-options: SAMEORIGIN
+server: cloudflare
+cf-ray: a4fb4687e94d2c14-SIN
+alt-svc: h3=":443"; ma=86400
+
+[2026-10-24T19:09:23Z] end https://api.telegraphprotocol.com/health
+
+====================================================================
+[2026-10-24T19:09:23Z] GET https://api.telegraphprotocol.com/openapi.json
+command: curl -sS -D - -o /dev/null --max-time 20 -A 'counterproof-u3-probe/0.1 (read-only integration recon)' 'https://api.telegraphprotocol.com/openapi.json'
+-------------------------------- response headers (verbatim) -------
+HTTP/2 502 
+date: Sat, 24 Oct 2026 19:09:23 GMT
+content-type: text/plain; charset=UTF-8
+content-length: 16
+cache-control: private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+expires: Thu, 01 Jan 1970 00:00:01 GMT
+referrer-policy: same-origin
+x-frame-options: SAMEORIGIN
+server: cloudflare
+cf-ray: a4fb468cdc372035-SIN
+alt-svc: h3=":443"; ma=86400
+
+[2026-10-24T19:09:23Z] end https://api.telegraphprotocol.com/openapi.json
+
+====================================================================
+[2026-10-24T19:09:23Z] GET https://api.telegraphprotocol.com/v1/
+command: curl -sS -D - -o /dev/null --max-time 20 -A 'counterproof-u3-probe/0.1 (read-only integration recon)' 'https://api.telegraphprotocol.com/v1/'
+-------------------------------- response headers (verbatim) -------
+HTTP/2 502 
+date: Sat, 24 Oct 2026 19:09:24 GMT
+content-type: text/plain; charset=UTF-8
+content-length: 16
+cache-control: private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+expires: Thu, 01 Jan 1970 00:00:01 GMT
+referrer-policy: same-origin
+x-frame-options: SAMEORIGIN
+server: cloudflare
+cf-ray: a4fb46914dcd3231-SIN
+alt-svc: h3=":443"; ma=86400
+
+[2026-10-24T19:09:24Z] end https://api.telegraphprotocol.com/v1/
+
+====================================================================
+[2026-10-24T19:09:24Z] GET https://docs.telegraphprotocol.com/
+command: curl -sS -D - -o /dev/null --max-time 20 -A 'counterproof-u3-probe/0.1 (read-only integration recon)' 'https://docs.telegraphprotocol.com/'
+-------------------------------- response headers (verbatim) -------
+HTTP/2 307 
+date: Sat, 24 Oct 2026 19:09:24 GMT
+content-type: text/html; charset=utf-8
+server: cloudflare
+vary: RSC, Next-Router-State-Tree, Next-Router-Prefetch, Accept-Encoding
+x-nextjs-cache: HIT
+x-powered-by: Next.js
+cache-control: s-maxage=31536000, stale-while-revalidate
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=DKIyBkHbItuR4cmJmXIqSp4GHyzDGl%2BdWms%2BDcRFoBJZ%2FWOMPaG8AxNWYi6aGu4IAhcpSuwqunbj8ORic2SFQ0WbnP7kUZ8qIg6jB%2FhZpRtFGslvjAkj3xNgPPkaNAbWUyvy0SKnwQE3kSsn6vlWm3KBATcTyX6Luw%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+cf-cache-status: DYNAMIC
+cf-ray: a4fb4693ee74f4c3-SIN
+alt-svc: h3=":443"; ma=86400
+
+[2026-10-24T19:09:25Z] end https://docs.telegraphprotocol.com/
+
+====================================================================
+[2026-10-24T19:09:25Z] GET https://telegraphprotocol.com/
+command: curl -sS -D - -o /dev/null --max-time 20 -A 'counterproof-u3-probe/0.1 (read-only integration recon)' 'https://telegraphprotocol.com/'
+-------------------------------- response headers (verbatim) -------
+HTTP/2 200 
+date: Sat, 24 Oct 2026 19:09:26 GMT
+content-type: text/html; charset=utf-8
+server: cloudflare
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+x-nextjs-cache: HIT
+x-nextjs-prerender: 1
+x-nextjs-prerender: 1
+x-nextjs-stale-time: 300
+x-powered-by: Next.js
+cache-control: s-maxage=31536000
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=gsuV6Kjkg6EydVmTDq40GWGuvT3C0xlT33ddUgewjcN0at4DiyhufmITCTrzXBAVjnXO%2B4DHhPMX3YkPmuPdIZ3DosZFiQUIGrjVN8KwkD2CXEhL3Vecuq42bcp6exDqXq9%2FlyNkUBxK8NeyoXzlnzpY9%2BI%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+x-frame-options: SAMEORIGIN
+x-content-type-options: nosniff
+x-xss-protection: 1; mode=block
+referrer-policy: no-referrer-when-downgrade
+cf-cache-status: DYNAMIC
+cf-ray: a4fb469a4dde9b90-SIN
+alt-svc: h3=":443"; ma=86400
+
+[2026-10-24T19:09:26Z] end https://telegraphprotocol.com/
+
+====================================================================
+[2026-10-24T19:09:26Z] DNS resolution
+command: getent hosts api.telegraphprotocol.com
+2606:4700:3033::ac43:abb9 api.telegraphprotocol.com
+2606:4700:3034::6815:3fc4 api.telegraphprotocol.com
+
+ANALYST NOTE: api host resolves to Cloudflare addresses and Cloudflare
+answers, but every path returns 502 Bad Gateway -> the origin behind the
+proxy is not serving. No HTTP 402 challenge is obtainable, therefore the
+free (no-spend) stage of the U3 probe cannot be executed either.
+# end: 2026-10-24T19:09:26Z
