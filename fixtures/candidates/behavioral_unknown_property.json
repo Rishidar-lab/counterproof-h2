@@ -1,0 +1,21 @@
+{
+  "_comment": "MOCK FIXTURE — claims a ref the repository has NOT registered, to prove the downgrade rule.",
+  "candidate_id": "mock-cand-unregistered-property",
+  "artifact_type": "PYTEST_FILE",
+  "payload_file": "behavioral_unknown_property_test.py",
+  "source": {
+    "purchase_id": "MOCK-SYNTHETIC-PURCHASE-0002",
+    "attempt_id": "MOCK-SYNTHETIC-ATTEMPT-0002",
+    "provider_label": "mock-provider-beta",
+    "provider_diverse": true
+  },
+  "claimed_property": {
+    "ref": "ANON_WRITE_MUST_FAIL_V2",
+    "kind": "SECURITY_PROPERTY_REF"
+  },
+  "expected_behavior": { "on_base": "PASS", "on_head": "FAIL" },
+  "target_scope": {
+    "test_nodeids": ["behavioral_unknown_property_test.py::test_unknown_principal_is_rejected"],
+    "touches_paths": ["authzsvc.py"]
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://counterproof.dev/schemas/run-manifest.schema.json",
+  "title": "RunManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "run_id", "counterproof_version", "phase", "repository",
+    "base_sha", "head_sha", "patch_hash", "patch_command", "patch_stats",
+    "changed_paths", "working_tree_dirty", "policy", "mode",
+    "telegraph_enabled", "telegraph_adapter", "environment", "timestamps"
+  ],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "counterproof_version": { "type": "string", "minLength": 1 },
+    "phase": { "type": "string" },
+    "repository": { "type": "string" },
+    "base_sha": { "$ref": "#/$defs/sha1" },
+    "head_sha": { "$ref": "#/$defs/sha1" },
+    "patch_hash": { "$ref": "#/$defs/hash" },
+    "patch_command": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "patch_stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["files_changed", "insertions", "deletions", "binary_files"],
+      "properties": {
+        "files_changed": { "type": "integer", "minimum": 0 },
+        "insertions": { "type": "integer", "minimum": 0 },
+        "deletions": { "type": "integer", "minimum": 0 },
+        "binary_files": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "changed_paths": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "path"],
+        "properties": {
+          "status": { "type": "string" },
+          "path": { "type": "string" }
+        }
+      }
+    },
+    "working_tree_dirty": { "type": "boolean" },
+    "policy": { "$ref": "#/$defs/policyRef" },
+    "mode": { "type": "string", "enum": ["gate"] },
+    "telegraph_enabled": { "type": "boolean" },
+    "telegraph_adapter": { "type": "string", "enum": ["none", "mock"] },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["python", "platform", "sandbox_backend", "tool_versions"],
+      "properties": {
+        "python": { "type": "string" },
+        "platform": { "type": "string" },
+        "sandbox_backend": { "type": "string" },
+        "tool_versions": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      }
+    },
+    "timestamps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["started", "finished"],
+      "properties": {
+        "started": { "type": "string" },
+        "finished": { "type": ["string", "null"] }
+      }
+    }
+  },
+  "$defs": {
+    "sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "policyRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "hash"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "hash": { "$ref": "#/$defs/hash" }
+      }
+    }
+  }
+}

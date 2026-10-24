@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://counterproof.dev/schemas/candidate.schema.json",
+  "title": "Candidate",
+  "description": "A normalized record of a procured adversarial candidate. In Phase 1 the only adapter is 'mock' (a clearly-synthetic fixture). The 'source' block records observable PROVIDER DIVERSITY (a distinct provider label) and never claims organizational, model, training-data, or failure independence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "candidate_id", "adapter", "source", "extraction",
+    "claimed_property", "artifact_type", "payload", "expected_behavior", "target_scope"
+  ],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "candidate_id": { "type": "string", "minLength": 1 },
+    "adapter": {
+      "type": "string",
+      "enum": ["mock"],
+      "description": "Phase 1 supports only the mock fixture adapter; any other value fails closed."
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["purchase_id", "attempt_id", "provider_label", "provider_diverse", "synthetic", "receipt"],
+      "properties": {
+        "purchase_id": { "type": "string" },
+        "attempt_id": { "type": ["string", "null"] },
+        "provider_label": { "type": "string", "description": "Observable provider/miner id stand-in. Diversity, not independence." },
+        "provider_diverse": { "type": "boolean" },
+        "synthetic": { "const": true, "description": "Phase 1 candidates are synthetic fixtures." },
+        "receipt": { "type": "null", "description": "No x402/on-chain receipt exists for a mock candidate (U3 unresolved)." }
+      }
+    },
+    "extraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "source_fixture"],
+      "properties": {
+        "method": { "type": "string" },
+        "source_fixture": { "type": ["string", "null"] }
+      }
+    },
+    "claimed_property": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "kind"],
+      "properties": {
+        "ref": { "type": "string" },
+        "kind": {
+          "type": "string",
+          "enum": ["INVARIANT_REF", "EXISTING_TEST_REF", "SECURITY_PROPERTY_REF", "BEHAVIORAL_EXPECTATION"]
+        }
+      }
+    },
+    "artifact_type": { "type": "string", "enum": ["PYTEST_FILE"] },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["filename", "media_type", "size", "bytes_hash"],
+      "properties": {
+        "filename": { "type": "string" },
+        "media_type": { "type": "string" },
+        "size": { "type": "integer", "minimum": 0 },
+        "bytes_hash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "expected_behavior": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["on_base", "on_head"],
+      "properties": {
+        "on_base": { "type": "string", "enum": ["PASS", "FAIL", "ERROR"] },
+        "on_head": { "type": "string", "enum": ["PASS", "FAIL", "ERROR"] }
+      }
+    },
+    "target_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["test_nodeids", "touches_paths"],
+      "properties": {
+        "test_nodeids": { "type": "array", "items": { "type": "string" } },
+        "touches_paths": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  }
+}

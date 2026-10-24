@@ -1,0 +1,14 @@
+LICENSE DECISION: PENDING (deliberate, Phase 1)
+
+No open-source license is granted by this repository yet.
+
+The Phase-1 specification instructed that a license (MIT / Apache-2.0 / other) be
+chosen ONLY when ownership and licensing are unambiguous, and otherwise that the
+decision be left explicitly pending rather than inventing an attribution or a grant
+of rights. That condition is not yet resolved, so no LICENSE file is present.
+
+Until a LICENSE file is added:
+  - All rights are reserved by the project owner.
+  - Absence of a license is NOT an implied grant to copy, modify, or redistribute.
+
+To resolve: add a chosen LICENSE file and set `license` in pyproject.toml.

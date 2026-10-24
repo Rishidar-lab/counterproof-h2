@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://counterproof.dev/schemas/reproduction.schema.json",
+  "title": "Reproduction",
+  "description": "The result of executing one candidate against base and head in the sandbox, and classifying it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "candidate_id", "classification", "preflight",
+    "validation", "base_runs", "head_runs", "differential", "origin", "property_resolution"
+  ],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "candidate_id": { "type": "string", "minLength": 1 },
+    "classification": {
+      "type": "string",
+      "enum": ["REPRODUCED_BLOCKING", "REPRODUCED_BEHAVIORAL", "FLAKY", "INVALID_CANDIDATE", "NON_REPRODUCED"]
+    },
+    "preflight": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["passed", "findings"],
+      "properties": {
+        "passed": { "type": "boolean" },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["construct", "detail"],
+            "properties": {
+              "construct": { "type": "string" },
+              "detail": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_valid", "in_scope", "notes"],
+      "properties": {
+        "schema_valid": { "type": "boolean" },
+        "in_scope": { "type": "boolean" },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "base_runs": { "type": "array", "items": { "$ref": "#/$defs/runResult" }, "maxItems": 16 },
+    "head_runs": { "type": "array", "items": { "$ref": "#/$defs/runResult" }, "maxItems": 16 },
+    "differential": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base_all_pass", "head_all_fail", "consistent", "reproduced"],
+      "properties": {
+        "base_all_pass": { "type": "boolean" },
+        "head_all_fail": { "type": "boolean" },
+        "consistent": { "type": "boolean" },
+        "reproduced": { "type": "boolean" }
+      }
+    },
+    "origin": { "type": "string", "enum": ["PROJECT", "CANDIDATE", "INFRASTRUCTURE", "NONE"] },
+    "property_resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "requested_kind", "resolved_kind", "blocking", "source"],
+      "properties": {
+        "ref": { "type": "string" },
+        "requested_kind": { "type": "string" },
+        "resolved_kind": {
+          "type": "string",
+          "enum": ["INVARIANT_REF", "EXISTING_TEST_REF", "SECURITY_PROPERTY_REF", "BEHAVIORAL_EXPECTATION"]
+        },
+        "blocking": { "type": "boolean" },
+        "source": { "type": "string", "enum": ["REGISTRY", "DOWNGRADED", "NONE"] }
+      }
+    }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "runResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index", "outcome", "origin", "exit_code", "duration_s", "stdout_hash", "stderr_hash", "report_hash", "truncated", "memory_kb", "env_digest"],
+      "properties": {
+        "index": { "type": "integer", "minimum": 0 },
+        "outcome": { "type": "string", "enum": ["PASS", "FAIL", "ERROR", "TIMEOUT"] },
+        "origin": { "type": "string", "enum": ["PROJECT", "CANDIDATE", "INFRASTRUCTURE", "NONE"] },
+        "exit_code": { "type": ["integer", "null"] },
+        "duration_s": { "type": "number", "minimum": 0 },
+        "stdout_hash": { "$ref": "#/$defs/hash" },
+        "stderr_hash": { "$ref": "#/$defs/hash" },
+        "report_hash": { "anyOf": [{ "$ref": "#/$defs/hash" }, { "type": "null" }] },
+        "truncated": { "type": "boolean" },
+        "memory_kb": { "type": ["integer", "null"], "minimum": 0 },
+        "env_digest": { "$ref": "#/$defs/hash" }
+      }
+    }
+  }
+}

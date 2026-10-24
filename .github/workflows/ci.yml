@@ -1,0 +1,107 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A release cannot proceed while any job below is red.
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "0.5.29"
+
+      - name: Set up Python 3.12
+        run: uv python install 3.12
+
+      - name: Create dev environment (pinned)
+        run: |
+          uv venv .venv --python 3.12
+          uv pip install --python .venv/bin/python -e '.[dev]'
+
+      - name: Install bubblewrap (fallback sandbox backend)
+        run: sudo apt-get update && sudo apt-get install -y bubblewrap
+
+      - name: Provision sandbox backends
+        run: bash sandbox_assets/provision.sh
+
+      - name: Report sandbox availability
+        run: |
+          .venv/bin/python - <<'PY'
+          from counterproof.sandbox.runner import BubblewrapBackend, DockerBackend
+          for b in (DockerBackend(), BubblewrapBackend()):
+              print(b.name, b.available())
+          PY
+
+      # ---------------------------------------------------------- static
+      - name: Lint
+        run: .venv/bin/ruff check .
+
+      - name: Format check
+        run: .venv/bin/ruff format --check .
+
+      - name: Typecheck
+        run: .venv/bin/mypy
+
+      # ----------------------------------------------------------- tests
+      - name: Unit tests
+        run: .venv/bin/python -m pytest tests/unit -q
+
+      - name: Integration tests
+        run: .venv/bin/python -m pytest tests/integration -q
+
+      - name: Adversarial tests
+        run: .venv/bin/python -m pytest tests/adversarial -q
+
+      # ------------------------------------------- end-to-end demo gate
+      - name: Build the demo fixture repository
+        run: .venv/bin/python fixtures/make_demo_repo.py "$RUNNER_TEMP/authz_demo"
+
+      - name: Demo must REJECT a reproduced blocking counterexample
+        run: |
+          set -o pipefail
+          REPO="$RUNNER_TEMP/authz_demo"
+          BASE=$(git -C "$REPO" rev-list --reverse HEAD | sed -n 1p)
+          HEAD_SHA=$(git -C "$REPO" rev-list --reverse HEAD | sed -n 2p)
+          set +e
+          .venv/bin/counterproof run \
+            --repo "$REPO" --base "$BASE" --head "$HEAD_SHA" \
+            --policy policies/default-v1.yaml \
+            --candidate-fixture fixtures/candidates/authz_anonymous_write.json \
+            --out "$RUNNER_TEMP/out" --json | tee "$RUNNER_TEMP/run.json"
+          code=${PIPESTATUS[0]}
+          set -e
+          test "$code" -eq 20 || { echo "expected exit 20 (REJECT), got $code"; exit 1; }
+
+      - name: Bundle must verify offline as a LOCAL/TEST bundle
+        run: |
+          BUNDLE=$(.venv/bin/python -c "import json;print(json.load(open('$RUNNER_TEMP/run.json'))['bundle'])")
+          .venv/bin/counterproof verify "$BUNDLE"
+          .venv/bin/counterproof inspect "$BUNDLE" > /dev/null
+
+      - name: Docs-only change must MERGE
+        run: |
+          REPO="$RUNNER_TEMP/authz_demo"
+          HEAD_SHA=$(git -C "$REPO" rev-list --reverse HEAD | sed -n 2p)
+          DOCS=$(git -C "$REPO" rev-list --reverse HEAD | sed -n 3p)
+          .venv/bin/counterproof run \
+            --repo "$REPO" --base "$HEAD_SHA" --head "$DOCS" \
+            --policy policies/default-v1.yaml --out "$RUNNER_TEMP/out2"
+
+      # --------------------------------------------- claim-boundary guard
+      - name: Forbidden independence vocabulary must be absent from source
+        run: |
+          if grep -rniE 'independent[_ -]?provider|provider[_ -]?independen' \
+               src/ schemas/ policies/ fixtures/ 2>/dev/null; then
+            echo "Amendment 1 violation: use provider_diverse / provider diversity"
+            exit 1
+          fi
+          echo "ok: no independence vocabulary in source"

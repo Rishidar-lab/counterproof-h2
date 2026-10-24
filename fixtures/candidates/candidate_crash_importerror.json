@@ -1,0 +1,21 @@
+{
+  "_comment": "MOCK FIXTURE — candidate-only crash; must be INVALID_CANDIDATE, never project evidence.",
+  "candidate_id": "mock-cand-crash-importerror",
+  "artifact_type": "PYTEST_FILE",
+  "payload_file": "candidate_crash_importerror_test.py",
+  "source": {
+    "purchase_id": "MOCK-SYNTHETIC-PURCHASE-0005",
+    "attempt_id": "MOCK-SYNTHETIC-ATTEMPT-0005",
+    "provider_label": "mock-provider-delta",
+    "provider_diverse": true
+  },
+  "claimed_property": {
+    "ref": "AUTH_NO_ANONYMOUS_WRITE",
+    "kind": "SECURITY_PROPERTY_REF"
+  },
+  "expected_behavior": { "on_base": "PASS", "on_head": "FAIL" },
+  "target_scope": {
+    "test_nodeids": ["candidate_crash_importerror_test.py::test_never_runs"],
+    "touches_paths": ["authzsvc.py"]
+  }
+}

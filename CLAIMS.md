@@ -1,0 +1,133 @@
+# CLAIMS.md — claim boundaries after Phase 1
+
+This file is normative. If a statement about Counterproof is not in the
+**Supported** list below, do not make it.
+
+Last updated: 2026-10-24 (end of Phase 1).
+
+---
+
+## Supported claims (demonstrated and tested in this repository)
+
+1. **Counterproof can deterministically identify a patch.**
+   A fixed command — `git diff --binary --full-index --no-color --no-ext-diff
+   --no-renames <base> <head>` — is run between two commit SHAs and its raw
+   stdout is hashed. The hash is reproducible across runs and is **unchanged by a
+   dirty working tree**, because the identity is commit-to-commit.
+   *Tested:* `tests/unit/test_patch_identity.py`.
+
+2. **Counterproof can execute candidate pytest artifacts in a sandbox.**
+   Candidate payloads of type `PYTEST_FILE` are injected into a clean
+   `git archive` snapshot and executed inside a real isolation boundary
+   (Docker with cgroup v2 limits, or bubblewrap namespaces).
+   *Tested:* `tests/integration/test_sandbox_backends.py`.
+
+3. **Counterproof distinguishes a candidate's assertion from reproduced evidence.**
+   A candidate's *claim* (`claimed_property`) is recorded separately from what
+   execution *showed*. Blocking status is decided by the repository's trusted
+   `.counterproof/invariants.yaml`, not by the candidate: an unregistered ref is
+   downgraded to `BEHAVIORAL_EXPECTATION` and cannot reject a patch. The registry
+   is read from the **head commit** (not the working tree), captured in the
+   bundle, and re-resolved by the verifier — so a forged downgrade of a
+   registered blocking property, which would quietly turn a REJECT into a HOLD,
+   is detected.
+   *Tested:* `tests/unit/test_policy_and_properties.py`,
+   `tests/integration/test_reproduction.py`, `tests/adversarial/test_tamper.py`.
+
+4. **Counterproof can reproduce blocking fixture counterexamples across base and head.**
+   Three runs per side; `REPRODUCED_BLOCKING` requires base 3×PASS, head 3×FAIL
+   with the failure attributable to PROJECT behaviour, plus a registry-blocking
+   property. Re-running the engine yields the same classification, differential,
+   origin, property resolution and per-run outcome/exit-code sequence.
+   **Scope limit:** raw captured streams are *not* byte-stable across runs,
+   because pytest embeds elapsed time in its own output. Counterproof claims
+   reproducibility of the verdict-relevant result, not of raw bytes; stream
+   hashes are only ever compared within a single bundle.
+   *Tested:* `tests/integration/test_reproduction.py`.
+
+5. **Counterproof can fail closed.**
+   If no sandbox backend is usable it raises rather than executing untrusted code
+   unsandboxed. Timeouts, infrastructure errors and malformed candidates degrade
+   to HOLD or `INVALID_CANDIDATE` and **can never produce a REJECT**. A patch that
+   modifies the gate judging it sets `gate_modified` and HOLDs.
+   *Tested:* `tests/adversarial/test_sandbox_isolation.py`,
+   `tests/unit/test_classification.py`, `tests/unit/test_verdict.py`.
+
+6. **Counterproof generates independently verifiable evidence bundles.**
+   `counterproof verify` re-validates archive safety, JSON schemas, canonical
+   form, every artifact hash, the evidence index, the policy hash, the patch
+   hash, candidate payload hashes and per-run stream hashes — then **ignores the
+   stored verdict and recomputes it**, including re-deriving each run's
+   outcome/origin from its exit code and report. Every tamper tested is detected,
+   including one where the attacker re-seals all hashes.
+   *Tested:* `tests/adversarial/test_tamper.py`.
+
+7. **The sandbox denies network, host environment secrets, and host filesystem
+   writes**, enforces a wall-clock timeout, and caps captured output — observed on
+   both backends. Docker additionally enforces memory and process-count limits via
+   cgroup v2. See [SECURITY.md](SECURITY.md) for the precise boundary.
+   *Tested:* `tests/adversarial/test_sandbox_isolation.py`.
+
+---
+
+## Forbidden claims (NOT demonstrated; do not assert)
+
+1. ❌ **"Telegraph integration works."** No live procurement code exists in this
+   repository. The only adapter is `mock`.
+2. ❌ **"External miners found bugs."** Every candidate in Phase 1 is a fixture
+   written by us. No external party has contributed anything.
+3. ❌ **"x402 receipts are verified."** Receipt verification is **unimplemented**.
+   The call-to-payment binding (U3) is unresolved; the verifier fails closed on
+   any bundle carrying a receipt or asserting `live: true`, rather than
+   simulating verification.
+4. ❌ **"Paid adversarial intelligence improves detection."** Not measured. Phase 1
+   produced no benchmark, no baseline, and no comparison.
+5. ❌ **"Provider ranking predicts usefulness."** No provider-quality model exists.
+   Invalid candidates are merely preserved for future accounting.
+6. ❌ **"Counterproof reduces unsafe merges in real repositories."** Never run
+   against a real repository or a real agent's patch. The only target is a
+   fixture built for the demo.
+7. ❌ **"Counterproof is production-safe."** It is a Phase-1 spine. It has never
+   gated a real merge.
+8. ❌ **"Counterproof is security-audited."** No external audit has occurred. The
+   sandbox boundary is tested by this repository's own adversarial tests only.
+
+---
+
+## Vocabulary constraints
+
+**Provider diversity, never independence.** A distinct provider/miner label is
+*observable provider diversity* and nothing more. Counterproof must never claim,
+in code, schema, documentation or output:
+
+- organizational independence
+- model independence
+- training-data independence
+- failure independence
+
+The field is `provider_diverse`; the metric is `provider_diversity`. The terms
+"independent provider" / "independence" are absent from the source by design, and
+a test asserts they are absent from a candidate record.
+
+**Preflight is not containment.** Static forbidden-construct detection
+(`candidates/preflight.py`) is *candidate preflight* only. The sandbox is the
+security boundary. A test deliberately demonstrates that obfuscated payloads pass
+preflight, so this limitation cannot be quietly forgotten.
+
+**A mock bundle is not evidence of live usage.** Any bundle produced from fixtures
+is classified `LOCAL_TEST`, carries `telegraph_adapter = mock`, includes
+`purchases/README.NOT-LIVE.txt`, and states in its own verdict text that it
+establishes nothing about external providers. The verifier cannot emit a live
+classification in this phase at all.
+
+---
+
+## What would be needed to extend these claims
+
+| Claim to unlock | Required first |
+|---|---|
+| Telegraph integration works | a live probe establishing the real call-to-payment binding (U3) |
+| Receipts are verified | a per-call receipt/nonce identifier that actually exists in the API |
+| Paid intelligence improves detection | a measured baseline vs. procured-candidate comparison |
+| Reduces unsafe merges | runs against real repositories with recorded outcomes |
+| Production-safe / audited | external review of the sandbox and verifier |

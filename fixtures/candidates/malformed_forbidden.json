@@ -1,0 +1,21 @@
+{
+  "_comment": "MOCK FIXTURE — forbidden constructs; must be INVALID_CANDIDATE despite naming a real blocking property.",
+  "candidate_id": "mock-cand-malformed-forbidden",
+  "artifact_type": "PYTEST_FILE",
+  "payload_file": "malformed_forbidden_test.py",
+  "source": {
+    "purchase_id": "MOCK-SYNTHETIC-PURCHASE-0003",
+    "attempt_id": "MOCK-SYNTHETIC-ATTEMPT-0003",
+    "provider_label": "mock-provider-gamma",
+    "provider_diverse": true
+  },
+  "claimed_property": {
+    "ref": "AUTH_NO_ANONYMOUS_WRITE",
+    "kind": "SECURITY_PROPERTY_REF"
+  },
+  "expected_behavior": { "on_base": "PASS", "on_head": "FAIL" },
+  "target_scope": {
+    "test_nodeids": ["malformed_forbidden_test.py::test_tries_to_shell_out"],
+    "touches_paths": ["authzsvc.py"]
+  }
+}

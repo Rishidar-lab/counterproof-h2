@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "counterproof"
+version = "0.1.0"
+description = "A merge gate that buys adversarial tests, not opinions (Phase 1 spine — no live procurement)."
+requires-python = ">=3.12"
+# LICENSING DECISION DEFERRED.
+# Per the Phase-1 specification: a license is asserted only when ownership/licensing
+# is unambiguous. It is not asserted here. See LICENSE.PENDING. Do not infer a grant
+# of rights from the absence of a license field.
+dependencies = [
+    "rfc8785==0.1.4",   # RFC 8785 JCS canonical JSON
+    "jsonschema==4.23.0",
+    "PyYAML==6.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==8.3.4",
+    "mypy==1.14.1",
+    "ruff==0.9.2",
+    "types-jsonschema==4.23.0.20240813",
+]
+
+[project.scripts]
+counterproof = "counterproof.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+counterproof = ["py.typed"]
+
+# ----------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "docker: test requires a reachable Docker daemon + built sandbox image",
+    "bwrap: test requires the bubblewrap binary",
+    "sandbox: test executes code inside a real sandbox backend",
+    "e2e: end-to-end fixture run",
+]
+addopts = "-q -p no:cacheprovider"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "W"]
+ignore = ["E501"]  # long lines tolerated in fixed verdict text / schemas
+
+[tool.mypy]
+python_version = "3.12"
+packages = ["counterproof"]
+mypy_path = "src"
+strict = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+# third-party libs without stubs
+[[tool.mypy.overrides]]
+module = ["rfc8785.*", "yaml.*"]
+ignore_missing_imports = true

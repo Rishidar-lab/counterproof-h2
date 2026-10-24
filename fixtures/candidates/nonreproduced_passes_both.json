@@ -1,0 +1,21 @@
+{
+  "_comment": "MOCK FIXTURE — valid candidate with no differential; must not count against the patch.",
+  "candidate_id": "mock-cand-nonreproduced",
+  "artifact_type": "PYTEST_FILE",
+  "payload_file": "nonreproduced_passes_both_test.py",
+  "source": {
+    "purchase_id": "MOCK-SYNTHETIC-PURCHASE-0004",
+    "attempt_id": "MOCK-SYNTHETIC-ATTEMPT-0004",
+    "provider_label": "mock-provider-alpha",
+    "provider_diverse": true
+  },
+  "claimed_property": {
+    "ref": "DOC_READ_AFTER_WRITE",
+    "kind": "INVARIANT_REF"
+  },
+  "expected_behavior": { "on_base": "PASS", "on_head": "PASS" },
+  "target_scope": {
+    "test_nodeids": ["nonreproduced_passes_both_test.py::test_writer_still_can_write"],
+    "touches_paths": ["authzsvc.py"]
+  }
+}

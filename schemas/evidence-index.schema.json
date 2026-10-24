@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://counterproof.dev/schemas/evidence-index.schema.json",
+  "title": "EvidenceIndex",
+  "description": "Authoritative map of every evidence artifact in the bundle. VERDICT.json/VERDICT.md are derived outputs and are intentionally NOT indexed (they are secured by recomputation, which would otherwise be circular).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "run_id", "entries", "counts"],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "run_id": { "type": "string", "minLength": 1 },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "type", "schema", "hash", "trust", "stage"],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "type": { "type": "string" },
+          "schema": { "type": ["string", "null"] },
+          "hash": { "$ref": "#/$defs/hash" },
+          "trust": { "type": "string", "enum": ["TRUSTED", "UNTRUSTED"] },
+          "stage": {
+            "type": "string",
+            "enum": ["identity", "policy", "risk", "local_check", "procurement", "reproduction", "logs"]
+          }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["trusted", "untrusted", "total"],
+      "properties": {
+        "trusted": { "type": "integer", "minimum": 0 },
+        "untrusted": { "type": "integer", "minimum": 0 },
+        "total": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  }
+}

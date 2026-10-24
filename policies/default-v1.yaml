@@ -1,0 +1,132 @@
+# Counterproof default risk policy v1 (Phase 1).
+#
+# Deterministic. Risk tier is assigned per changed path by glob rules; the run's
+# tier is the MAX tier across all changed paths. A path matching no rule is
+# MEDIUM (ordinary runtime code). Only explicit docs/metadata rules yield LOW.
+#
+# Procurement requirements are expressed in terms of observable PROVIDER
+# DIVERSITY (distinct provider labels) — never organizational/model/training/
+# failure independence. In Phase 1 there is no live procurement, so any tier
+# whose `required: true` is unmet resolves to HOLD (never MERGE).
+
+name: default
+version: v1
+default_tier: MEDIUM
+
+rules:
+  - rule_id: docs-and-metadata
+    tier: LOW
+    patterns:
+      - "**/*.md"
+      - "**/*.rst"
+      - "**/*.txt"
+      - "**/*.adoc"
+      - "docs/**"
+      - "LICENSE*"
+      - "**/CHANGELOG*"
+      - "**/NOTICE*"
+
+  - rule_id: auth
+    tier: HIGH
+    patterns:
+      - "**/auth/**"
+      - "**/authn/**"
+      - "**/authz/**"
+      - "**/login/**"
+      - "**/permission*/**"
+      - "**/*auth*.py"
+      - "**/*permission*.py"
+
+  - rule_id: crypto-and-secrets
+    tier: HIGH
+    patterns:
+      - "**/crypto/**"
+      - "**/keys/**"
+      - "**/secret*/**"
+      - "**/*crypto*.py"
+      - "**/*secret*.py"
+      - "**/*.pem"
+      - "**/*.key"
+
+  - rule_id: payment-and-wallet
+    tier: HIGH
+    patterns:
+      - "**/payment*/**"
+      - "**/billing/**"
+      - "**/wallet*/**"
+      - "**/*payment*.py"
+      - "**/*wallet*.py"
+
+  - rule_id: dependency-manifests
+    tier: HIGH
+    patterns:
+      - "**/requirements*.txt"
+      - "**/pyproject.toml"
+      - "**/poetry.lock"
+      - "**/Pipfile"
+      - "**/Pipfile.lock"
+      - "**/package.json"
+      - "**/package-lock.json"
+      - "**/yarn.lock"
+      - "**/pnpm-lock.yaml"
+      - "**/Cargo.toml"
+      - "**/Cargo.lock"
+      - "**/go.mod"
+      - "**/go.sum"
+
+  - rule_id: migrations
+    tier: HIGH
+    patterns:
+      - "**/migrations/**"
+      - "**/alembic/**"
+
+  - rule_id: deploy-and-iac
+    tier: HIGH
+    patterns:
+      - "**/Dockerfile*"
+      - "**/*.tf"
+      - "**/k8s/**"
+      - "**/helm/**"
+      - "**/ansible/**"
+      - "**/.github/workflows/**"
+
+# Paths that, if touched, mean the patch is modifying the gate that is judging
+# it. Any match sets gate_modified=true -> HOLD (a patch may not weaken its own
+# judge). These default to Counterproof's own policy/workflow/verifier/gate
+# config plus a target repo's `.counterproof/` control directory.
+gate_paths:
+  - ".counterproof/**"
+  - "policies/**"
+  - "**/counterproof/policy/**"
+  - "**/counterproof/verify/**"
+  - "**/counterproof/sandbox/**"
+  - "**/counterproof/reproduction/**"
+
+# Per-tier procurement requirements (provider diversity = distinct labels).
+procurement:
+  LOW:
+    required: false
+    min_candidates: 0
+    min_provider_diversity: 0
+  MEDIUM:
+    required: true
+    min_candidates: 1
+    min_provider_diversity: 1
+  HIGH:
+    required: true
+    min_candidates: 2
+    min_provider_diversity: 2
+
+# Local deterministic checks and the verdict effect of a patch-attributable
+# failure. pytest is fully supported in Phase 1; mypy/ruff are honest detection
+# hooks (run only if the target configures them).
+local_checks:
+  pytest:
+    required: true
+    on_fail: REJECT
+  mypy:
+    required: false
+    on_fail: HOLD
+  ruff:
+    required: false
+    on_fail: HOLD

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://counterproof.dev/schemas/risk-decision.schema.json",
+  "title": "RiskDecision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "tier", "reasons", "triggers",
+    "gate_modified", "gate_trigger_paths", "procurement", "policy"
+  ],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "tier": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] },
+    "reasons": { "type": "array", "items": { "type": "string" } },
+    "triggers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "rule_id", "tier"],
+        "properties": {
+          "path": { "type": "string" },
+          "rule_id": { "type": "string" },
+          "tier": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH"] }
+        }
+      }
+    },
+    "gate_modified": { "type": "boolean" },
+    "gate_trigger_paths": { "type": "array", "items": { "type": "string" } },
+    "procurement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["required", "reason", "min_candidates", "min_provider_diversity"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "reason": { "type": "string" },
+        "min_candidates": { "type": "integer", "minimum": 0 },
+        "min_provider_diversity": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "policy": { "$ref": "#/$defs/policyRef" }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "policyRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "hash"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "hash": { "$ref": "#/$defs/hash" }
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://counterproof.dev/schemas/verdict.schema.json",
+  "title": "Verdict",
+  "description": "The gate verdict. The verifier IGNORES the stored 'verdict' and recomputes it from the indexed structured inputs; a mismatch fails the bundle.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "verdict", "priority_reason", "reasons", "conditions",
+    "inputs_digest", "policy", "evidence_index_hash", "statement", "phase", "bundle_class"
+  ],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "verdict": { "type": "string", "enum": ["MERGE", "HOLD", "REJECT"] },
+    "priority_reason": { "type": "string", "minLength": 1 },
+    "reasons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "detail"],
+        "properties": {
+          "code": { "type": "string" },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "conditions": { "type": "array", "items": { "type": "string" } },
+    "inputs_digest": { "$ref": "#/$defs/hash" },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "hash"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "hash": { "$ref": "#/$defs/hash" }
+      }
+    },
+    "evidence_index_hash": { "$ref": "#/$defs/hash" },
+    "statement": { "type": "string", "minLength": 1 },
+    "phase": { "type": "string" },
+    "bundle_class": {
+      "type": "string",
+      "enum": ["LOCAL_TEST"],
+      "description": "Phase 1 can only ever emit LOCAL_TEST. LIVE classification is unsupported (U3)."
+    }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+  }
+}

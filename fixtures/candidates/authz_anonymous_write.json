@@ -1,0 +1,21 @@
+{
+  "_comment": "MOCK FIXTURE — test machinery. No purchase, no provider, no receipt.",
+  "candidate_id": "mock-cand-authz-anon-write",
+  "artifact_type": "PYTEST_FILE",
+  "payload_file": "authz_anonymous_write_test.py",
+  "source": {
+    "purchase_id": "MOCK-SYNTHETIC-PURCHASE-0001",
+    "attempt_id": "MOCK-SYNTHETIC-ATTEMPT-0001",
+    "provider_label": "mock-provider-alpha",
+    "provider_diverse": true
+  },
+  "claimed_property": {
+    "ref": "AUTH_NO_ANONYMOUS_WRITE",
+    "kind": "SECURITY_PROPERTY_REF"
+  },
+  "expected_behavior": { "on_base": "PASS", "on_head": "FAIL" },
+  "target_scope": {
+    "test_nodeids": ["authz_anonymous_write_test.py::test_anonymous_cannot_write"],
+    "touches_paths": ["authzsvc.py"]
+  }
+}

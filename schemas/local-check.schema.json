@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://counterproof.dev/schemas/local-check.schema.json",
+  "title": "LocalChecks",
+  "description": "Collection of deterministic local checks (pytest fully supported; typecheck/lint are honest detection hooks).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "checks"],
+  "properties": {
+    "schema_version": { "const": "1" },
+    "checks": { "type": "array", "items": { "$ref": "#/$defs/check" } }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "exec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["exit_code", "duration_s", "stdout_hash", "stderr_hash", "truncated"],
+      "properties": {
+        "exit_code": { "type": ["integer", "null"] },
+        "duration_s": { "type": "number", "minimum": 0 },
+        "stdout_hash": { "$ref": "#/$defs/hash" },
+        "stderr_hash": { "$ref": "#/$defs/hash" },
+        "truncated": { "type": "boolean" }
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tool", "required", "applicable", "status", "head", "base", "note"],
+      "properties": {
+        "tool": { "type": "string", "enum": ["pytest", "mypy", "ruff"] },
+        "required": { "type": "boolean" },
+        "applicable": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": ["PASS", "FAIL", "FAIL_PREEXISTING", "ERROR", "NOT_APPLICABLE"]
+        },
+        "head": { "anyOf": [{ "$ref": "#/$defs/exec" }, { "type": "null" }] },
+        "base": { "anyOf": [{ "$ref": "#/$defs/exec" }, { "type": "null" }] },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}
