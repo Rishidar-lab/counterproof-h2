@@ -1,5 +1,14 @@
 # U3 live-probe attempt — 2026-10-24
 
+> **SUPERSEDED (endpoint discovery) — 2026-10-24.** The 502s below were against
+> `api.telegraphprotocol.com`, the **wrong host**. The live documented surface is
+> `devnode.telegraphprotocol.com`, which is **up**: discovery returns 200 and an
+> unpaid x402 **402 challenge** was captured (Base Sepolia USDC, 0.01, scheme
+> `exact`). See `U3_REVALIDATION_REPORT.md`. The **protocol-level** findings below
+> (receipt proves payment, not delivered bytes; binding must be client-side) remain
+> correct and are reinforced by the revalidation.
+
+
 **U3:** does the real Telegraph/x402 surface expose a per-call receipt/signal
 identifier, or a verifiable nonce relationship, that binds a specific *call* to a
 specific *payment*?

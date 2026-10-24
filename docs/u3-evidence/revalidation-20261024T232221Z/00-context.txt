@@ -1,0 +1,16 @@
+# U3 REVALIDATION — Phase A discovery
+# start: 2026-10-24T23:22:21Z
+# git: ca646d4c93f404341d15f9b5aeff7760117513a8
+# all requests read-only GET, no payment header, no credentials
+-------------------------------------------------------------
+[2026-10-24T23:22:21Z] GET https://devnode.telegraphprotocol.com/api/miners
+  status : HTTP/2 200
+  content-type: application/json
+  bytes  : 2896707
+  sha256 : 4d58a58aa4f93c6e2a5f0bf9c099b5800842d20372e430969826b9c9b6c556dd
+-------------------------------------------------------------
+[2026-10-24T23:22:24Z] GET https://devnode.telegraphprotocol.com/miner-dispatcher/openapi.json
+  status : HTTP/2 200
+  content-type: application/json; charset=utf-8
+  bytes  : 12209513
+  sha256 : f43fa9b3e46965cd614f62c4315e714a47ff13449c38b9e1146ce239a6e52882

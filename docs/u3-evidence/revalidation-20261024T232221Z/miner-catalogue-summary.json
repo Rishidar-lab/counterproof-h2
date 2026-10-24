@@ -1,0 +1,113 @@
+{
+  "captured": "see 00-context.txt",
+  "total_miners": 1918,
+  "all_active": [
+    "active"
+  ],
+  "protocols": {
+    "": 2,
+    "bittensor": 7,
+    "generic": 1909
+  },
+  "price_base_units": {
+    "min": 10000,
+    "max": 200000
+  },
+  "note": "min_price_usdc is integer base units; USDC has 6 decimals => floor 10000 = 0.01 USDC",
+  "selected_candidate": {
+    "id": "901",
+    "name": "Telegraph Groq LPU Miner",
+    "slug": "groq-llama31-instant-miner",
+    "min_price_usdc": 10000,
+    "base_url": "https://telegraph-miner-node.onrender.com",
+    "fee_address": "0x5658c7ca1f8c0f47cd1bafcb85c1873ed48d4080",
+    "wallet_address": "0x5658c7ca1f8c0f47cd1bafcb85c1873ed48d4080",
+    "endpoints": [
+      {
+        "path": "/chat",
+        "method": "POST"
+      }
+    ],
+    "signal_mapping": {
+      "confidence_field": "confidence",
+      "label_field": "output",
+      "reason_field": "reason"
+    },
+    "supported_intents": [
+      "CHAT_COMPLETION",
+      "LANGUAGE_GENERATION",
+      "TEXT_GENERATION"
+    ],
+    "input_schema": {
+      "properties": {
+        "max_tokens": {
+          "description": "Max tokens",
+          "type": "integer"
+        },
+        "messages": {
+          "description": "Chat messages",
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "model": {
+          "description": "Model id",
+          "type": "string"
+        },
+        "stream": {
+          "description": "Must be false / unused",
+          "type": "boolean"
+        },
+        "temperature": {
+          "description": "Sampling temperature",
+          "type": "number"
+        }
+      },
+      "required": [
+        "messages"
+      ],
+      "type": "object"
+    },
+    "output_schema": {
+      "properties": {
+        "choices": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "created": {
+          "type": "integer"
+        },
+        "id": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "object": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "usage": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "output",
+        "confidence",
+        "reason"
+      ],
+      "type": "object"
+    }
+  }
+}
