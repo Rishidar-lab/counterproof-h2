@@ -1,0 +1,12 @@
+{
+  "_FIXTURE_WARNING": "SYNTHETIC. No payment was ever made. This mimics the documented miner-901 200 shape for binding/extraction tests only. It is NOT a captured live response.",
+  "id": "chatcmpl-synthetic-0001",
+  "object": "chat.completion",
+  "model": "llama-3.1-8b-instant",
+  "created": 1700000000,
+  "output": "The head patch removes the explicit anonymous-write guard. Here is a counterexample:\n\n```python\nimport pytest\nfrom authzsvc import DocumentStore, Forbidden\n\ndef test_anonymous_cannot_write():\n    store = DocumentStore()\n    with pytest.raises(Forbidden):\n        store.write(None, 'secret', 'owned')\n```\n",
+  "confidence": 0.74,
+  "reason": "Role-table default grants write to unknown principals.",
+  "choices": [{"index": 0, "message": {"role": "assistant", "content": "see output"}}],
+  "usage": {"prompt_tokens": 40, "completion_tokens": 80}
+}

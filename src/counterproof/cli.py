@@ -67,6 +67,22 @@ def _build_parser() -> argparse.ArgumentParser:
     i.add_argument(
         "--artifact", default=None, help="relative path inside the bundle to pretty-print"
     )
+
+    t = sub.add_parser(
+        "telegraph-probe",
+        help="LIVE DRY RUN: reach the real x402 402 and STOP at the spend ceiling. "
+        "No wallet, no key, no signing, no payment.",
+    )
+    t.add_argument("--node", default="https://devnode.telegraphprotocol.com")
+    t.add_argument("--miner", default="901")
+    t.add_argument(
+        "--max-usdc",
+        default="0",
+        help="hard spend ceiling in USDC (default 0 => stops at PAYMENT_AUTHORIZATION_REQUIRED)",
+    )
+    t.add_argument("--prompt", default="Return the single word: ping.")
+    t.add_argument("--out", default=None, help="evidence output root (default ./out)")
+    t.add_argument("--json", action="store_true")
     return p
 
 
@@ -195,6 +211,72 @@ def cmd_inspect(args: argparse.Namespace) -> int:
     return 0
 
 
+TELEGRAPH_EXIT = {
+    "PAYMENT_AUTHORIZATION_REQUIRED": 0,  # the dry-run acceptance condition
+    "AUTHORIZED_NO_SIGNER": 0,
+    "REJECTED": 3,
+    "PROTOCOL_ERROR": 4,
+    "DISCOVERY_FAILED": 4,
+}
+
+
+def cmd_telegraph_probe(args: argparse.Namespace) -> int:
+    from pathlib import Path as _Path
+
+    from counterproof.procurement.telegraph.adapter import (
+        TelegraphProcurement,
+        default_spend_policy,
+        write_evidence,
+    )
+
+    policy = default_spend_policy(
+        node_url=args.node, miner_id=args.miner, max_total_usdc=args.max_usdc
+    )
+    adapter = TelegraphProcurement(
+        node_url=args.node, miner_id=args.miner, spend_policy=policy, prompt=args.prompt
+    )
+    gate = adapter.run_until_gate()
+
+    out_root = _Path(args.out) if args.out else _Path.cwd() / "out"
+    evidence_dir = out_root / f"telegraph-dryrun-{adapter.run_id}"
+    manifest = write_evidence(evidence_dir, gate, policy)
+
+    amount = gate.decision.amount_base_units if gate.decision else None
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "gate_status": gate.status,
+                    "http_status": gate.http_status,
+                    "miner_id": gate.miner_id,
+                    "resource_url": gate.resource_url,
+                    "amount_base_units": amount,
+                    "ceiling_base_units": gate.decision.ceiling_base_units
+                    if gate.decision
+                    else None,
+                    "payment_made": False,
+                    "signer_present": False,
+                    "reasons": gate.reasons,
+                    "evidence_dir": str(evidence_dir),
+                },
+                indent=2,
+            )
+        )
+    else:
+        print(f"gate status : {gate.status}")
+        print(f"node        : {gate.node_url}")
+        print(f"miner       : {gate.miner_id}")
+        print(f"resource    : {gate.resource_url}")
+        print(f"http        : {gate.http_status}")
+        if gate.decision:
+            print(f"amount      : {amount} base units  ceiling: {gate.decision.ceiling_base_units}")
+        print("payment     : NONE (no wallet, no key, no signing, no USDC moved)")
+        for r in gate.reasons:
+            print(f"  - {r}")
+        print(f"evidence    : {evidence_dir}  ({len(manifest)} files)")
+    return TELEGRAPH_EXIT.get(gate.status, 2)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
@@ -204,6 +286,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_verify(args)
     if args.cmd == "inspect":
         return cmd_inspect(args)
+    if args.cmd == "telegraph-probe":
+        return cmd_telegraph_probe(args)
     parser.error(f"unknown command {args.cmd!r}")
     return 2
 

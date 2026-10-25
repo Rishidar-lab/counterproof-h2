@@ -1,0 +1,39 @@
+{
+  "captured_at": "2026-10-24T23:54:55Z",
+  "decision": {
+    "amount_base_units": 10000,
+    "authorized": false,
+    "ceiling_base_units": 0,
+    "reasons": [
+      "no spend authorized (max_total_usdc=0); 10000 base units would be required"
+    ],
+    "status": "PAYMENT_AUTHORIZATION_REQUIRED"
+  },
+  "discovery": {
+    "http_status": 200,
+    "miner_count": 1918,
+    "snapshot_hash": "sha256:4d58a58aa4f93c6e2a5f0bf9c099b5800842d20372e430969826b9c9b6c556dd",
+    "url": "https://devnode.telegraphprotocol.com/api/miners"
+  },
+  "gate_status": "PAYMENT_AUTHORIZATION_REQUIRED",
+  "git_commit": "9a8fd36377460a8ed1008eb84ff0942bcd9e9397",
+  "http_status": 402,
+  "miner_id": "901",
+  "node_url": "https://devnode.telegraphprotocol.com",
+  "payment_made": false,
+  "reasons": [
+    "no spend authorized (max_total_usdc=0); 10000 base units would be required"
+  ],
+  "resource_url": "https://devnode.telegraphprotocol.com/miner-dispatcher/v1/901/chat",
+  "schema": "cp-telegraph-dryrun-1",
+  "signer_present": false,
+  "spend_policy": {
+    "ceiling_base_units": 0,
+    "expected_asset": "0x036CbD53842c5426634e7929541eC2318f3dCF7e",
+    "expected_network": "eip155:84532",
+    "expected_pay_to": "0x5a2324aA18613FAD4e44bDF0d6c73Ec1f6D87ff8",
+    "intended_resource_url": "https://devnode.telegraphprotocol.com/miner-dispatcher/v1/901/chat",
+    "max_total_usdc": "0",
+    "selected_miner_id": "901"
+  }
+}

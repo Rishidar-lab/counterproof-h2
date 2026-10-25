@@ -1,0 +1,7 @@
+{
+  "_FIXTURE_WARNING": "SYNTHETIC. No payment made. Prose with NO extractable pytest, for the 'unsupported prose' boundary test.",
+  "output": "I think the patch looks a bit risky around authorization but I cannot be sure. You should review it carefully.",
+  "confidence": 0.3,
+  "reason": "low confidence",
+  "choices": [{"index": 0, "message": {"role": "assistant", "content": "see output"}}]
+}
