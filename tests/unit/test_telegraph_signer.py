@@ -158,21 +158,37 @@ def test_signature_is_bound_to_the_exact_message():
 
     # the honest message recovers to the signer
     honest = eip3009.Authorization(
-        auth["from"], auth["to"], auth["value"], auth["validAfter"], auth["validBefore"], auth["nonce"]
+        auth["from"],
+        auth["to"],
+        auth["value"],
+        auth["validAfter"],
+        auth["validBefore"],
+        auth["nonce"],
     )
     td_honest = eip3009.typed_data(
-        domain_name="USDC", domain_version="2", chain_id=84532,
-        verifying_contract=USDC, authorization=honest,
+        domain_name="USDC",
+        domain_version="2",
+        chain_id=84532,
+        verifying_contract=USDC,
+        authorization=honest,
     )
     assert eip3009.recover(td_honest, signature).lower() == prep.signer_address.lower()
 
     # a message with a different value does NOT recover to the signer
     tampered = eip3009.Authorization(
-        auth["from"], auth["to"], "999999999", auth["validAfter"], auth["validBefore"], auth["nonce"]
+        auth["from"],
+        auth["to"],
+        "999999999",
+        auth["validAfter"],
+        auth["validBefore"],
+        auth["nonce"],
     )
     td_tampered = eip3009.typed_data(
-        domain_name="USDC", domain_version="2", chain_id=84532,
-        verifying_contract=USDC, authorization=tampered,
+        domain_name="USDC",
+        domain_version="2",
+        chain_id=84532,
+        verifying_contract=USDC,
+        authorization=tampered,
     )
     assert eip3009.recover(td_tampered, signature).lower() != prep.signer_address.lower()
 
