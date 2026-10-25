@@ -82,6 +82,24 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     t.add_argument("--prompt", default="Return the single word: ping.")
     t.add_argument("--out", default=None, help="evidence output root (default ./out)")
+    t.add_argument(
+        "--signer-env",
+        default=None,
+        metavar="VAR",
+        help="env var holding the payer private key (never a CLI arg). Enables EIP-3009 signing "
+        "when the ceiling authorizes a payment.",
+    )
+    t.add_argument(
+        "--ephemeral-signer",
+        action="store_true",
+        help="generate an unfunded throwaway Base Sepolia key in-memory (never persisted) to "
+        "exercise the full signer path without a real wallet.",
+    )
+    t.add_argument(
+        "--allow-broadcast",
+        action="store_true",
+        help="REFUSED in this phase: broadcast is not implemented; signing stops before any send.",
+    )
     t.add_argument("--json", action="store_true")
     return p
 
@@ -212,8 +230,9 @@ def cmd_inspect(args: argparse.Namespace) -> int:
 
 
 TELEGRAPH_EXIT = {
-    "PAYMENT_AUTHORIZATION_REQUIRED": 0,  # the dry-run acceptance condition
+    "PAYMENT_AUTHORIZATION_REQUIRED": 0,  # the Phase-2 dry-run acceptance condition
     "AUTHORIZED_NO_SIGNER": 0,
+    "SIGNED_PAYMENT_READY_BUT_BROADCAST_DISABLED": 0,  # the Phase-2.5 acceptance condition
     "REJECTED": 3,
     "PROTOCOL_ERROR": 4,
     "DISCOVERY_FAILED": 4,
@@ -221,13 +240,24 @@ TELEGRAPH_EXIT = {
 
 
 def cmd_telegraph_probe(args: argparse.Namespace) -> int:
+    import json as _json
     from pathlib import Path as _Path
 
     from counterproof.procurement.telegraph.adapter import (
+        STATUS_AUTHORIZED_NO_SIGNER,
         TelegraphProcurement,
+        _git_commit,
         default_spend_policy,
         write_evidence,
     )
+
+    if args.allow_broadcast:
+        print(
+            "counterproof: REFUSING -- broadcast is not implemented in this phase; "
+            "no payment can be sent. Re-run without --allow-broadcast.",
+            file=sys.stderr,
+        )
+        return 5
 
     policy = default_spend_policy(
         node_url=args.node, miner_id=args.miner, max_total_usdc=args.max_usdc
@@ -241,11 +271,58 @@ def cmd_telegraph_probe(args: argparse.Namespace) -> int:
     evidence_dir = out_root / f"telegraph-dryrun-{adapter.run_id}"
     manifest = write_evidence(evidence_dir, gate, policy)
 
+    final_status = gate.status
+    signer_address: str | None = None
+
+    # If the ceiling authorized a payment, exercise the full SIGNER path but STOP
+    # before broadcast. eth-account is imported lazily so the core never needs it.
+    if gate.status == STATUS_AUTHORIZED_NO_SIGNER and (args.ephemeral_signer or args.signer_env):
+        from counterproof.procurement.telegraph.payer.exact_evm import (
+            ExactEvmPayer,
+            KeyProvider,
+            PayerError,
+        )
+        from counterproof.procurement.telegraph.payment_machine import PaymentMachine
+
+        machine = PaymentMachine.load_or_init(adapter.run_id, evidence_dir / "payment_state.json")
+        if machine.requires_human_review():
+            print(
+                "counterproof: a payment was already attempted; human review required.",
+                file=sys.stderr,
+            )
+            return 6
+        kp = (
+            KeyProvider.ephemeral_throwaway()
+            if args.ephemeral_signer
+            else KeyProvider(env_var=args.signer_env)
+        )
+        payer = ExactEvmPayer(kp, allow_broadcast=False)
+        assert gate.challenge is not None and gate.decision is not None  # implied by AUTHORIZED
+        try:
+            prepared = payer.prepare(
+                challenge=gate.challenge,
+                decision=gate.decision,
+                request_bytes=gate.request_bytes or b"",
+                run_id=adapter.run_id,
+                git_commit=_git_commit(),
+            )
+        except PayerError as exc:
+            print(f"counterproof: payer refused -- {exc}", file=sys.stderr)
+            machine.record_authorization_required()
+            return 3
+        machine.record_signed_broadcast_disabled()
+        (evidence_dir / "SIGNED_PAYMENT.safe.json").write_text(
+            _json.dumps(prepared.safe_metadata, indent=2, sort_keys=True), encoding="utf-8"
+        )
+        final_status = prepared.status
+        signer_address = prepared.signer_address
+
     amount = gate.decision.amount_base_units if gate.decision else None
     if args.json:
         print(
             json.dumps(
                 {
+                    "final_status": final_status,
                     "gate_status": gate.status,
                     "http_status": gate.http_status,
                     "miner_id": gate.miner_id,
@@ -254,8 +331,9 @@ def cmd_telegraph_probe(args: argparse.Namespace) -> int:
                     "ceiling_base_units": gate.decision.ceiling_base_units
                     if gate.decision
                     else None,
+                    "signer_address": signer_address,
                     "payment_made": False,
-                    "signer_present": False,
+                    "broadcast": False,
                     "reasons": gate.reasons,
                     "evidence_dir": str(evidence_dir),
                 },
@@ -263,6 +341,7 @@ def cmd_telegraph_probe(args: argparse.Namespace) -> int:
             )
         )
     else:
+        print(f"final status: {final_status}")
         print(f"gate status : {gate.status}")
         print(f"node        : {gate.node_url}")
         print(f"miner       : {gate.miner_id}")
@@ -270,11 +349,13 @@ def cmd_telegraph_probe(args: argparse.Namespace) -> int:
         print(f"http        : {gate.http_status}")
         if gate.decision:
             print(f"amount      : {amount} base units  ceiling: {gate.decision.ceiling_base_units}")
-        print("payment     : NONE (no wallet, no key, no signing, no USDC moved)")
+        if signer_address:
+            print(f"signer      : {signer_address}  (throwaway/unfunded; key never persisted)")
+        print("payment     : NONE (no broadcast, no USDC moved)")
         for r in gate.reasons:
             print(f"  - {r}")
         print(f"evidence    : {evidence_dir}  ({len(manifest)} files)")
-    return TELEGRAPH_EXIT.get(gate.status, 2)
+    return TELEGRAPH_EXIT.get(final_status, 2)
 
 
 def main(argv: list[str] | None = None) -> int:

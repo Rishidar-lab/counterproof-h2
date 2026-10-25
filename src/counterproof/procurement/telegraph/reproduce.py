@@ -1,23 +1,22 @@
-"""Purchased-prose reproduction boundary (Phase 2).
+"""Purchased-prose reproduction boundary (Phase 2.5 decision semantics).
 
     purchased prose -> candidate counterclaim -> local reproduction -> disposition
 
-The miner's words never set a verdict directly. A purchased counterclaim is only
-admissible as blocking if Counterproof reproduces a differential locally, using
-the SAME sandbox mechanics and classifier as the Phase-1 engine. The disposition
-is one of REJECT / HOLD only — a purchased claim can never produce MERGE.
+The paid miner is UNTRUSTED evidence. Two rules are absolute:
 
-Outcome rules (from the Phase-2 brief):
-  - reproduced blocking contradiction  -> REJECT
-  - reproduced behavioural disagreement -> HOLD
-  - flaky / indeterminate               -> HOLD
-  - unsupported prose (no test)         -> HOLD  (conservative default; configurable)
-  - malformed / irrelevant candidate    -> REJECT
-  - valid test that does NOT reproduce  -> REJECT  (a paid, non-reproducible claim
-                                                    does not clear the patch)
+    absence of a reproduced contradiction  !=  evidence the patch is bad
+    bad miner output                       !=  REJECT of the candidate patch
 
-This module reuses the Phase-1 sandbox primitives; it does NOT touch the core
-candidate schema or the deterministic verdict engine.
+So a purchased claim can move the candidate patch toward REJECT in exactly ONE
+situation: the miner supplied a concrete counterexample that Counterproof
+translated into a local executable case which deterministically fails against the
+patch (head) and passes against the baseline (base), for a repository-registered
+blocking property. Everything else is inadmissible (discarded, no effect) or, when
+OUR sandbox/infrastructure failed, indeterminate (HOLD — never evidence against
+the patch).
+
+The existing baseline/local deterministic verifier remains authoritative; this
+boundary never overrides it and never touches the core candidate schema.
 """
 
 from __future__ import annotations
@@ -33,13 +32,27 @@ from counterproof.procurement.telegraph.mapping import ExtractedCounterclaim
 from counterproof.properties import resolve as resolve_property
 from counterproof.reproduction import classifier as cls
 from counterproof.reproduction.classifier import ReproClassification
-from counterproof.sandbox.classify_origin import RunOutcome, classify_run
+from counterproof.sandbox.classify_origin import (
+    CANDIDATE,
+    INFRASTRUCTURE,
+    RunOutcome,
+    classify_run,
+)
 from counterproof.sandbox.limits import SandboxLimits
 from counterproof.sandbox.runner import SandboxBackend
 from counterproof.sandbox.workspace import git_snapshot, make_harness_dir, parse_harness
 
-REJECT = "REJECT"
-HOLD = "HOLD"
+# ---- purchased-claim outcome classes (admissibility of the MINER's claim)
+REPRODUCED_CONTRADICTION = "REPRODUCED_CONTRADICTION"
+UNREPRODUCED_CLAIM = "UNREPRODUCED_CLAIM"
+MALFORMED_CLAIM = "MALFORMED_CLAIM"
+IRRELEVANT_CLAIM = "IRRELEVANT_CLAIM"
+REPRODUCTION_ERROR = "REPRODUCTION_ERROR"
+
+# ---- how a purchased claim may move the PATCH verdict (if at all)
+EFFECT_REJECT = "CONTRIBUTES_REJECT"  # ONLY a reproduced blocking contradiction
+EFFECT_HOLD = "CONTRIBUTES_HOLD"  # reproduced behavioural, or our own infra error
+EFFECT_NONE = "INADMISSIBLE_NO_EFFECT"  # discarded: never moves the patch verdict
 
 PURCHASED_TEST_NAME = "cp_purchased_test.py"
 REPEATS = 3
@@ -47,39 +60,119 @@ REPEATS = 3
 
 @dataclass(frozen=True)
 class PurchasedDisposition:
-    disposition: str  # REJECT | HOLD  (never MERGE, by construction)
+    outcome_class: str
+    candidate_effect: str  # EFFECT_REJECT | EFFECT_HOLD | EFFECT_NONE
+    admissible: bool  # True only for a REPRODUCED_CONTRADICTION
     reason: str
     classification: str | None  # the underlying reproduction classification, if run
+
+    @property
+    def can_reject_patch(self) -> bool:
+        return self.candidate_effect == EFFECT_REJECT
 
 
 def purchased_disposition(
     extracted: ExtractedCounterclaim,
     repro: ReproClassification | None,
-    *,
-    unsupported_prose: str = HOLD,
 ) -> PurchasedDisposition:
-    """Pure mapping from (extraction, reproduction) to a REJECT/HOLD disposition."""
+    """Map (extraction, reproduction) to a disposition.
+
+    GUARANTEE: EFFECT_REJECT is reachable ONLY from a reproduced BLOCKING
+    contradiction. No malformed / irrelevant / unreproduced / flaky / infra result
+    can ever yield EFFECT_REJECT.
+    """
     if not extracted.has_test:
-        return PurchasedDisposition(unsupported_prose, f"unsupported prose: {extracted.note}", None)
+        return PurchasedDisposition(
+            MALFORMED_CLAIM,
+            EFFECT_NONE,
+            False,
+            f"no usable test in miner output: {extracted.note}",
+            None,
+        )
     if repro is None:
-        return PurchasedDisposition(REJECT, "extracted a test but it was never reproduced", None)
+        return PurchasedDisposition(
+            REPRODUCTION_ERROR,
+            EFFECT_HOLD,
+            False,
+            "a test was extracted but reproduction did not run (infrastructure)",
+            None,
+        )
 
     c = repro.classification
+    origin = repro.origin
+    diff = repro.differential
+
     if c == cls.REPRODUCED_BLOCKING:
         return PurchasedDisposition(
-            REJECT, "reproduced blocking counterexample across base/head", c
+            REPRODUCED_CONTRADICTION,
+            EFFECT_REJECT,
+            True,
+            "reproduced a blocking contradiction: passes base, fails head, registered property",
+            c,
         )
     if c == cls.REPRODUCED_BEHAVIORAL:
-        return PurchasedDisposition(HOLD, "reproduced behavioural disagreement", c)
+        return PurchasedDisposition(
+            REPRODUCED_CONTRADICTION,
+            EFFECT_HOLD,
+            True,
+            "reproduced a behavioural disagreement (non-blocking property): needs human judgement",
+            c,
+        )
     if c == cls.FLAKY:
-        return PurchasedDisposition(HOLD, "purchased test was flaky/indeterminate", c)
+        if origin == INFRASTRUCTURE:
+            return PurchasedDisposition(
+                REPRODUCTION_ERROR,
+                EFFECT_HOLD,
+                False,
+                "sandbox/infrastructure was flaky/indeterminate: not evidence about the patch",
+                c,
+            )
+        return PurchasedDisposition(
+            UNREPRODUCED_CLAIM,
+            EFFECT_NONE,
+            False,
+            "miner's test was non-deterministic across repeats: discarded",
+            c,
+        )
     if c == cls.INVALID_CANDIDATE:
         return PurchasedDisposition(
-            REJECT, "purchased test malformed/irrelevant (invalid candidate)", c
+            MALFORMED_CLAIM,
+            EFFECT_NONE,
+            False,
+            "miner's test was malformed/forbidden/uncollectable: discarded",
+            c,
         )
     if c == cls.NON_REPRODUCED:
-        return PurchasedDisposition(REJECT, "paid claim did not reproduce a differential", c)
-    return PurchasedDisposition(REJECT, f"unrecognized classification {c!r}", c)
+        if origin == CANDIDATE:
+            return PurchasedDisposition(
+                MALFORMED_CLAIM,
+                EFFECT_NONE,
+                False,
+                "miner's test errored at head for its own reasons: discarded",
+                c,
+            )
+        if diff.get("base_all_pass"):
+            return PurchasedDisposition(
+                UNREPRODUCED_CLAIM,
+                EFFECT_NONE,
+                False,
+                "no differential: the claimed defect did not manifest between base and head",
+                c,
+            )
+        return PurchasedDisposition(
+            IRRELEVANT_CLAIM,
+            EFFECT_NONE,
+            False,
+            "test fails at base as well: unrelated to the candidate diff",
+            c,
+        )
+    return PurchasedDisposition(
+        REPRODUCTION_ERROR,
+        EFFECT_HOLD,
+        False,
+        f"unrecognized classification {c!r}",
+        c,
+    )
 
 
 def reproduce_locally(

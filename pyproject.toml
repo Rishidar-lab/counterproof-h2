@@ -18,11 +18,17 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# The exact-EVM payer signer is isolated behind this extra. The core, mock path,
+# and the discovery/challenge/policy/binding/adapter modules do NOT require it.
+payer = [
+    "eth-account==0.13.4",
+]
 dev = [
     "pytest==8.3.4",
     "mypy==1.14.1",
     "ruff==0.9.2",
     "types-jsonschema==4.23.0.20240813",
+    "eth-account==0.13.4",
 ]
 
 [project.scripts]
@@ -63,5 +69,6 @@ warn_unused_ignores = true
 disallow_untyped_defs = true
 # third-party libs without stubs
 [[tool.mypy.overrides]]
-module = ["rfc8785.*", "yaml.*"]
+module = ["rfc8785.*", "yaml.*", "eth_account.*", "eth_utils.*", "eth_keys.*"]
 ignore_missing_imports = true
+implicit_reexport = true
