@@ -1,15 +1,33 @@
 # Counterproof
 
-**A merge gate that buys adversarial tests, not opinions.**
+**Counterproof is an adversarial verification agent for AI-generated code. It buys
+falsifiable counterexamples from Telegraph, then independently reproduces them
+before allowing them to influence a software decision.**
 
-Before an AI coding agent merges its own patch, Counterproof can procure external
-attempts to break it — and grants authority only to failures that reproduce
-locally.
+> **Intelligence is purchased. Truth is reproduced.**
 
-> **Phase 1 status.** External procurement is **not implemented**. In this phase
-> candidate counterexamples come only from clearly-marked local fixtures
-> (`telegraph_adapter = mock`), and the offline verifier **refuses** to classify
-> any bundle as live. Phase 1 exists to build the deterministic evidence/verdict
+A purchased counterexample is never trusted. It can move a patch toward REJECT in
+exactly one situation: Counterproof turned it into a local executable that passes
+on the base revision and fails on the head revision, deterministically, for a
+property the repository itself declared. Everything else a provider can send —
+nonsense, a non-reproducing claim, malformed code — is discarded and cannot
+reject the patch. The deterministic local verifier remains authoritative.
+
+Counterproof does **not** claim to prove code correct, eliminate hallucinations,
+guarantee security, or offer "trustless" verification. It reproduces specific
+falsifiable counterexamples and records independently-verifiable evidence.
+
+**No real payment has ever been made.** Through Phase 2.5 the full x402 / EIP-3009
+payer is built and a real payment authorization is constructed and locally
+verified, but broadcast is disabled and no wallet is funded. See
+[docs/TELEGRAPH_INTEGRATION.md](docs/TELEGRAPH_INTEGRATION.md).
+
+---
+
+> **Historical Phase 1 note.** The paragraphs below describe the Phase-1 spine.
+> External procurement was not implemented then; candidate counterexamples came
+> only from clearly-marked local fixtures (`telegraph_adapter = mock`). Phase 1
+> built the deterministic evidence/verdict
 > spine *first*, so that Telegraph later becomes an adapter plugged into a working
 > system rather than the foundation everything depends on.
 >

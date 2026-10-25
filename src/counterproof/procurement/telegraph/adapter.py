@@ -83,6 +83,23 @@ class GateResult:
     reasons: list[str] = field(default_factory=list)
 
 
+def default_engine_spend_policy(
+    *,
+    node_url: str = OBSERVED["node_url"],
+    max_total_usdc: Decimal | str | float = Decimal(0),
+) -> SpendPolicy:
+    """Spend policy for ENGINE-routed requests (/engine/v1/ask). Same pinned
+    network/asset/payTo as DIRECT (observed identical); only the resource differs."""
+    return SpendPolicy(
+        selected_miner_id="ENGINE",
+        expected_network=OBSERVED["network"],
+        expected_asset=OBSERVED["asset"],
+        expected_pay_to=OBSERVED["pay_to"],
+        intended_resource_url=f"{node_url.rstrip('/')}/engine/v1/ask",
+        max_total_usdc=Decimal(str(max_total_usdc)),
+    )
+
+
 def default_spend_policy(
     *,
     node_url: str = OBSERVED["node_url"],
@@ -227,6 +244,76 @@ class TelegraphProcurement:
             challenge=challenge,
             decision=decision,
             request_bytes=request_bytes,
+            response_headers=resp.headers,
+            reasons=list(decision.reasons),
+        )
+
+    def run_engine_until_gate(
+        self, *, query: str, intent: str, timeout: float = 30.0
+    ) -> GateResult:
+        """ENGINE routing: express a falsification intent to /engine/v1/ask, reach the
+        402, validate against the spend policy, and STOP. No miner discovery; no signer.
+        """
+        from counterproof.procurement.telegraph.routing import engine_request
+
+        routed = engine_request(self.node_url, query, intent, max_tokens=self.max_tokens)
+        resp = self.http.request(
+            "POST",
+            routed.resource_url,
+            headers={"Content-Type": "application/json"},
+            body=routed.request_bytes,
+            timeout=timeout,
+        )
+        if resp.status != 402:
+            return GateResult(
+                status=STATUS_PROTOCOL_ERROR,
+                node_url=self.node_url,
+                miner_id="ENGINE",
+                resource_url=routed.resource_url,
+                discovery=None,
+                miner=None,
+                http_status=resp.status,
+                challenge=None,
+                decision=None,
+                request_bytes=routed.request_bytes,
+                response_headers=resp.headers,
+                reasons=[f"expected HTTP 402 from unpaid engine request, got {resp.status}"],
+            )
+        try:
+            challenge = parse_payment_required(resp.header("payment-required"))
+        except ChallengeError as exc:
+            return GateResult(
+                status=STATUS_PROTOCOL_ERROR,
+                node_url=self.node_url,
+                miner_id="ENGINE",
+                resource_url=routed.resource_url,
+                discovery=None,
+                miner=None,
+                http_status=resp.status,
+                challenge=None,
+                decision=None,
+                request_bytes=routed.request_bytes,
+                response_headers=resp.headers,
+                reasons=[f"malformed engine 402 challenge: {exc}"],
+            )
+        decision = self.spend_policy.authorize(challenge, "ENGINE", routed.resource_url)
+        if decision.status == REJECTED:
+            status = STATUS_REJECTED
+        elif decision.status == AUTHORIZED:
+            status = STATUS_AUTHORIZED_NO_SIGNER
+        else:
+            status = STATUS_PAYMENT_AUTH_REQUIRED
+        return GateResult(
+            status=status,
+            node_url=self.node_url,
+            miner_id="ENGINE",
+            resource_url=routed.resource_url,
+            discovery=None,
+            miner={"routing": routed.descriptor},
+            http_status=resp.status,
+            challenge=challenge,
+            decision=decision,
+            request_bytes=routed.request_bytes,
             response_headers=resp.headers,
             reasons=list(decision.reasons),
         )

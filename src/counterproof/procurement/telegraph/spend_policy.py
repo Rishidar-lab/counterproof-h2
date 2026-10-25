@@ -60,7 +60,15 @@ class SpendPolicy:
                 f"miner mismatch: got {miner_id!r}, policy pinned {self.selected_miner_id!r}"
             )
 
-        evm = challenge.accept_for_network(self.expected_network)
+        # Prefer a supported exact accept that carries an asset; this ignores a
+        # sibling unsupported accept (e.g. an asset-less `escrow` accept observed
+        # on the Engine route) rather than letting it shadow the usable one.
+        evm = challenge.accept_for_network(
+            self.expected_network, scheme="exact", require_asset=True
+        )
+        if evm is None:
+            # fall back to any accept on the network so the failure reason is specific
+            evm = challenge.accept_for_network(self.expected_network)
         if evm is None:
             hard.append(f"no accept for expected network {self.expected_network!r}")
             return SpendDecision(REJECTED, False, None, None, ceiling, hard)

@@ -100,8 +100,24 @@ jobs:
       - name: Forbidden independence vocabulary must be absent from source
         run: |
           if grep -rniE 'independent[_ -]?provider|provider[_ -]?independen' \
-               src/ schemas/ policies/ fixtures/ 2>/dev/null; then
+               src/ schemas/ policies/ fixtures/ benchmark/ 2>/dev/null; then
             echo "Amendment 1 violation: use provider_diverse / provider diversity"
             exit 1
           fi
           echo "ok: no independence vocabulary in source"
+
+      - name: Mutation benchmark (computed, not manufactured)
+        run: |
+          .venv/bin/python benchmark/run_benchmark.py "$RUNNER_TEMP/bench" "$RUNNER_TEMP/bench-out"
+          test -f "$RUNNER_TEMP/bench-out/benchmark.json"
+
+      - name: Evidence-DAG verifier smoke
+        run: |
+          .venv/bin/python - <<'PY'
+          from counterproof.evidence.dag import EvidenceGraph, PATCH, DECISION, verify_graph
+          g = EvidenceGraph("ci")
+          g.add("p", type=PATCH, content=b"x", timestamp="t")
+          g.add("d", type=DECISION, content=b"MERGE", timestamp="t", parents=["p"])
+          assert verify_graph(g.to_json()) == [], "intact graph should verify"
+          print("evidence-dag verify: ok")
+          PY

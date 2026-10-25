@@ -42,9 +42,22 @@ class X402Challenge:
     resource: dict[str, Any]
     accepts: tuple[Accept, ...]
 
-    def accept_for_network(self, network: str) -> Accept | None:
-        matches = [a for a in self.accepts if a.network == network]
-        return matches[0] if len(matches) == 1 else (matches[0] if matches else None)
+    def accepts_for_network(self, network: str) -> list[Accept]:
+        return [a for a in self.accepts if a.network == network]
+
+    def accept_for_network(
+        self, network: str, *, scheme: str | None = None, require_asset: bool = False
+    ) -> Accept | None:
+        """Pick one accept for a network, optionally constrained to a scheme and to
+        having an asset. Prefers the constrained match so an unsupported sibling
+        accept (e.g. an asset-less ``escrow`` accept) cannot shadow the usable one.
+        """
+        matches = self.accepts_for_network(network)
+        if scheme is not None:
+            matches = [a for a in matches if a.scheme == scheme]
+        if require_asset:
+            matches = [a for a in matches if a.asset]
+        return matches[0] if matches else None
 
 
 def _require(cond: bool, msg: str) -> None:
@@ -74,13 +87,17 @@ def parse_payment_required(header_value: str | None) -> X402Challenge:
     accepts: list[Accept] = []
     for i, a in enumerate(raw_accepts):
         _require(isinstance(a, dict), f"accepts[{i}] is not an object")
-        for k in ("scheme", "network", "asset", "amount", "payTo"):
+        # Required on every accept regardless of scheme. `asset` is NOT required:
+        # some schemes (e.g. "escrow") legitimately omit it. Keep such accepts
+        # (asset="") so one unsupported accept cannot blind us to a supported one;
+        # the spend policy selects the supported exact+asset accept.
+        for k in ("scheme", "network", "amount", "payTo"):
             _require(k in a, f"accepts[{i}] missing {k}")
         accepts.append(
             Accept(
                 scheme=str(a["scheme"]),
                 network=str(a["network"]),
-                asset=str(a["asset"]),
+                asset=str(a.get("asset", "")),
                 amount=str(a["amount"]),
                 pay_to=str(a["payTo"]),
                 extra=dict(a.get("extra", {})),

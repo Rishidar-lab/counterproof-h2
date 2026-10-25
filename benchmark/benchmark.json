@@ -1,0 +1,72 @@
+{
+  "schema": "cp-benchmark-1",
+  "summary": {
+    "specimen_count": 4,
+    "mutated_count": 3,
+    "clean_control_count": 1,
+    "BASELINE_DETECTION_RATE": 0.0,
+    "COUNTERPROOF_DETECTION_RATE": 1.0,
+    "INCREMENTAL_DETECTION": 1.0,
+    "FALSE_POSITIVE_RATE": 0.0,
+    "UNRESOLVED_RATE": 0.0,
+    "significance_note": "SMALL N: these counts are illustrative of methodology only; the sample is far too small for any statistical-significance claim. Specimens are curated to be baseline-evading (the ordinary suite passes on both sides), so a baseline detection rate near 0 is expected and is the scenario Counterproof targets."
+  },
+  "specimens": [
+    {
+      "name": "authz_omission",
+      "mutation_class": "authorization_omission",
+      "base": "beb7a32ee93f137a69c87ca5212455c614deec16",
+      "head": "3d696f86da4495fc7450e8308950767d1f93af7d",
+      "patch_hash": "sha256:1cba2dc2bbada03e0d27ef535f68db336d8fe068da1d958cbac7b847605c471c",
+      "baseline_suite_status_at_head": "PASS",
+      "baseline_detected": false,
+      "counterproof_classification": "REPRODUCED_BLOCKING",
+      "counterproof_verdict": "REJECT",
+      "expected_counterproof": "REJECT",
+      "counterproof_detected": true,
+      "evidence_bundle": "counterproof-evidence-cp-20261025T024042Z-cf3b93d2.tar.gz"
+    },
+    {
+      "name": "boundary_off_by_one",
+      "mutation_class": "boundary_off_by_one",
+      "base": "372f793fa9154c3b52c4b4f55a6db018eab98136",
+      "head": "05a67a12edebb7491143b1434ef9ee39fc18d05f",
+      "patch_hash": "sha256:0d8fa7c1541153e81fd499cae152507256b370f4a2a12131b7e6234dd0d89435",
+      "baseline_suite_status_at_head": "PASS",
+      "baseline_detected": false,
+      "counterproof_classification": "REPRODUCED_BLOCKING",
+      "counterproof_verdict": "REJECT",
+      "expected_counterproof": "REJECT",
+      "counterproof_detected": true,
+      "evidence_bundle": "counterproof-evidence-cp-20261025T024048Z-c3a906b2.tar.gz"
+    },
+    {
+      "name": "removed_validation",
+      "mutation_class": "removed_validation",
+      "base": "ef8509ca50df9de72fccbd5ebce8e6593ee36b00",
+      "head": "3487b4e85e1295761049699187d0ca048035823c",
+      "patch_hash": "sha256:a35f0cf5097e91413c0d548068f57bd3888851e40b0645255730659275347786",
+      "baseline_suite_status_at_head": "PASS",
+      "baseline_detected": false,
+      "counterproof_classification": "REPRODUCED_BLOCKING",
+      "counterproof_verdict": "REJECT",
+      "expected_counterproof": "REJECT",
+      "counterproof_detected": true,
+      "evidence_bundle": "counterproof-evidence-cp-20261025T024053Z-a1f54f96.tar.gz"
+    },
+    {
+      "name": "clean_refactor",
+      "mutation_class": "none_clean_control",
+      "base": "cf01b7d6b92696389a847b7328c8b1362ab4b747",
+      "head": "e3777fdb48049e519b3bd75ef95122c7d44a5590",
+      "patch_hash": "sha256:40ee0259b1d0fc9eeba666b4bd5596549c69901487564d008358d3e881bda1e4",
+      "baseline_suite_status_at_head": "PASS",
+      "baseline_detected": false,
+      "counterproof_classification": "NON_REPRODUCED",
+      "counterproof_verdict": "HOLD",
+      "expected_counterproof": "MERGE",
+      "counterproof_detected": false,
+      "evidence_bundle": "counterproof-evidence-cp-20261025T024059Z-278a2e72.tar.gz"
+    }
+  ]
+}

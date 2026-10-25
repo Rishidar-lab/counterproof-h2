@@ -1,0 +1,31 @@
+# Phase 3N Telegraph fact-check  2026-10-25T00:59:34Z  node=https://devnode.telegraphprotocol.com
+  GET /api/miners -> HTTP 200, miners=1918
+  code/review-ish intents (count):
+      13  AGENT_TASK
+      20  ASSET_RESERVE_ATTESTATION
+      12  CODE_GENERATION
+      16  CODE_PATCH_VERIFY
+      13  CODE_REVIEW
+      17  EMAIL_SECURITY
+      18  FACT_CHECK
+      13  LLM_OUTPUT_EVALUATION
+      21  SECURITY_REVIEW
+      16  TASK_COMPLETION
+      13  TASK_EXECUTION_QUALITY
+      35  VULNERABILITY_TRIAGE
+  openapi HTTP 200
+  total paths: 2244
+  paths containing 'ask': 7 -> ['/v1/302/taskqual', '/v1/7426/agent-task', '/v1/7427/task-complete', '/v1/7442/task-quality', '/v1/84532/api/telegraph/ask', '/v1/900/ask']
+  paths containing 'engine': 0 -> []
+  paths containing 'intent': 1 -> ['/v1/5530/v1/intent']
+  paths containing 'route': 1 -> ['/v1/9002/route-eta']
+  paths containing 'falsif': 0 -> []
+  paths containing 'dispatch': 0 -> []
+  POST /miner-dispatcher/v1/900/ask -> 402  payment-required_hdr=1
+  POST /engine/v1/ask -> 402  payment-required_hdr=1
+  POST /api/telegraph/ask -> 404  payment-required_hdr=0
+  POST /miner-dispatcher/v1/84532/api/telegraph/ask -> 402  payment-required_hdr=1
+evidence dir: docs/u3-evidence/phase3n-factcheck-20261025T005934Z
+# raw dumps removed for public-repo readiness (reproducible via the documented GETs):
+#   miners.json sha256=a132983a9f5ea01766353bcb58708bbab2e7397a3f37f0cc03bd3ab352f33d5e size=2896707
+#   openapi.json sha256=f43fa9b3e46965cd614f62c4315e714a47ff13449c38b9e1146ce239a6e52882 size=12209513

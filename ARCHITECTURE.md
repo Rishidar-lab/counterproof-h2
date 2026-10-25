@@ -222,3 +222,34 @@ logs/run.log                   TRUSTED   logs
   has to trust a self-report.
 - **Run identity** (`run_id`, timestamps) intentionally varies per run; it is not
   part of any reproducibility claim.
+
+---
+
+## Phase 3 additions (competitive hardening)
+
+```
+src/counterproof/
+├── verification/
+│   ├── differential.py   3B: base/head differential primitive (4 classes + REPRODUCTION_ERROR),
+│   │                         N-run stability, explicit policy threshold
+│   ├── minimize.py       3C: deterministic ddmin counterexample reduction (oracle owns execution)
+│   ├── expand.py         3D: seeded local adversarial-variant generator (no external model)
+│   ├── voi.py            3E: transparent verification-need score + procurement decision
+│   ├── aggregate.py      3G: multi-claim aggregation over reproduced facts (not votes)
+│   ├── economics.py      3J: per-provider empirical yield with sample counts, low_sample guard
+│   └── dashboard.py      3K: status object that separates purchased intelligence from verified evidence
+├── evidence/dag.py       3I: evidence DAG + verify_graph (run-root digest, tamper detection)
+└── procurement/telegraph/
+    └── routing.py        3F: DIRECT vs ENGINE routing (same downstream path)
+
+benchmark/                3H: curated baseline-evading mutation specimens + runner -> benchmark.json / BENCHMARK.md
+```
+
+New CLI: `counterproof telegraph-probe --mode {direct,engine}` (3F), `counterproof
+verify-evidence <EVIDENCE_DAG.json>` (3I).
+
+The target data flow — candidate patch → deterministic baseline → uncertainty
+assessment (VoI) → procurement decision → Telegraph intelligence (DIRECT/ENGINE) →
+normalized falsifiable claim → local reproduction (differential) → evidence DAG →
+admission decision — is realised across these modules without changing the Phase-1
+deterministic verifier, which remains authoritative.

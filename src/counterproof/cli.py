@@ -74,7 +74,17 @@ def _build_parser() -> argparse.ArgumentParser:
         "No wallet, no key, no signing, no payment.",
     )
     t.add_argument("--node", default="https://devnode.telegraphprotocol.com")
-    t.add_argument("--miner", default="901")
+    t.add_argument(
+        "--mode",
+        default="direct",
+        choices=["direct", "engine"],
+        help="DIRECT: explicit miner + exact route. ENGINE: Telegraph LLM-routed /engine/v1/ask.",
+    )
+    t.add_argument("--miner", default="901", help="direct mode only")
+    t.add_argument("--intent", default="CODE_PATCH_VERIFY", help="engine mode falsification intent")
+    t.add_argument(
+        "--query", default="Find a counterexample for this patch.", help="engine mode query"
+    )
     t.add_argument(
         "--max-usdc",
         default="0",
@@ -101,6 +111,14 @@ def _build_parser() -> argparse.ArgumentParser:
         help="REFUSED in this phase: broadcast is not implemented; signing stops before any send.",
     )
     t.add_argument("--json", action="store_true")
+
+    ve = sub.add_parser(
+        "verify-evidence",
+        help="verify an evidence DAG (EVIDENCE_DAG.json): structure, run-root, and "
+        "per-node content digests against artifacts in the same directory.",
+    )
+    ve.add_argument("graph", help="path to EVIDENCE_DAG.json")
+    ve.add_argument("--json", action="store_true")
     return p
 
 
@@ -247,6 +265,7 @@ def cmd_telegraph_probe(args: argparse.Namespace) -> int:
         STATUS_AUTHORIZED_NO_SIGNER,
         TelegraphProcurement,
         _git_commit,
+        default_engine_spend_policy,
         default_spend_policy,
         write_evidence,
     )
@@ -259,13 +278,20 @@ def cmd_telegraph_probe(args: argparse.Namespace) -> int:
         )
         return 5
 
-    policy = default_spend_policy(
-        node_url=args.node, miner_id=args.miner, max_total_usdc=args.max_usdc
-    )
-    adapter = TelegraphProcurement(
-        node_url=args.node, miner_id=args.miner, spend_policy=policy, prompt=args.prompt
-    )
-    gate = adapter.run_until_gate()
+    if args.mode == "engine":
+        policy = default_engine_spend_policy(node_url=args.node, max_total_usdc=args.max_usdc)
+        adapter = TelegraphProcurement(
+            node_url=args.node, miner_id="ENGINE", spend_policy=policy, prompt=args.prompt
+        )
+        gate = adapter.run_engine_until_gate(query=args.query, intent=args.intent)
+    else:
+        policy = default_spend_policy(
+            node_url=args.node, miner_id=args.miner, max_total_usdc=args.max_usdc
+        )
+        adapter = TelegraphProcurement(
+            node_url=args.node, miner_id=args.miner, spend_policy=policy, prompt=args.prompt
+        )
+        gate = adapter.run_until_gate()
 
     out_root = _Path(args.out) if args.out else _Path.cwd() / "out"
     evidence_dir = out_root / f"telegraph-dryrun-{adapter.run_id}"
@@ -358,6 +384,53 @@ def cmd_telegraph_probe(args: argparse.Namespace) -> int:
     return TELEGRAPH_EXIT.get(final_status, 2)
 
 
+def cmd_verify_evidence(args: argparse.Namespace) -> int:
+    from pathlib import Path as _Path
+
+    from counterproof.evidence.dag import verify_graph
+
+    gp = _Path(args.graph)
+    try:
+        graph = json.loads(gp.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"counterproof: cannot read evidence graph: {exc}", file=sys.stderr)
+        return 2
+
+    base = gp.parent
+
+    def resolver(node_id: str) -> bytes | None:
+        # resolve a node's bound content if an artifact file of that name exists
+        for cand in (base / node_id, base / f"{node_id}.json", base / "nodes" / node_id):
+            if cand.is_file():
+                return cand.read_bytes()
+        return None
+
+    findings = verify_graph(graph, resolver=resolver)
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "ok": not findings,
+                    "run_id": graph.get("run_id"),
+                    "run_root_digest": graph.get("run_root_digest"),
+                    "findings": findings,
+                },
+                indent=2,
+            )
+        )
+    else:
+        print(f"run_id    : {graph.get('run_id')}")
+        print(f"run_root  : {graph.get('run_root_digest')}")
+        print(f"nodes     : {len(graph.get('nodes', []))}")
+        if findings:
+            print("findings  :")
+            for f in findings:
+                print(f"  [TAMPER] {f}")
+        else:
+            print("findings  : none (evidence graph intact)")
+    return 0 if not findings else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
@@ -369,6 +442,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_inspect(args)
     if args.cmd == "telegraph-probe":
         return cmd_telegraph_probe(args)
+    if args.cmd == "verify-evidence":
+        return cmd_verify_evidence(args)
     parser.error(f"unknown command {args.cmd!r}")
     return 2
 

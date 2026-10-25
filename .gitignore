@@ -22,3 +22,6 @@ runs/
 
 # OS
 .DS_Store
+
+# benchmark run bundles (large; contain absolute snapshot paths)
+benchmark/runs/
