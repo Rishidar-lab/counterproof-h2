@@ -12,9 +12,26 @@ Anything that is not a clean project-attributable PASS/FAIL on BOTH sides (a
 sandbox/harness error, a timeout, a malformed-candidate error) is
 REPRODUCTION_ERROR and is NEVER collapsed into evidence about the patch.
 
-Repeated execution produces N paired runs. A reproduced contradiction is
-admissible only if it is stable enough per an EXPLICIT policy threshold
-(``min_consistent_fraction``), not a hardcoded universal constant.
+Repeated execution produces N paired runs. The v1 ``aggregate`` admits a
+contradiction per an EXPLICIT policy threshold (``min_consistent_fraction``);
+it is retained for diagnostics and historical v1 artifacts.
+
+V2 ADMISSION (ARCHITECTURE_SPEC §10) uses ``aggregate_strict`` instead: exactly
+``repeats`` executions per side, paired by index, every pair complete and in the
+same class. There is no ``min(len(base), len(head))`` truncation, no majority
+vote, no fractional admission and no outcome-dependent retry. Any missing,
+mixed, errored or truncated pair makes the whole differential
+``REPRODUCTION_ERROR`` / unstable, which the verdict engine treats as
+unresolved (HOLD), never as evidence about the patch.
+
+Name mapping (F1 Task 3 asked for these labels; the canonical names are the
+existing ones, so semantics stay explicit):
+
+    BASE_PASS_HEAD_FAIL -> REPRODUCED_CONTRADICTION
+    BASE_PASS_HEAD_PASS -> NO_CONTRADICTION
+    BASE_FAIL_HEAD_FAIL -> NON_SPECIFIC_FAILURE
+    BASE_FAIL_HEAD_PASS -> SUPPORTIVE_PATCH_EVIDENCE
+    NOT_REPRODUCED      -> REPRODUCTION_ERROR (no decisive, stable, complete pairing)
 """
 
 from __future__ import annotations
@@ -35,6 +52,96 @@ REPRODUCTION_ERROR = "REPRODUCTION_ERROR"
 DETERMINISTIC = "DETERMINISTIC"
 FLAKY = "FLAKY"
 UNREPRODUCED = "UNREPRODUCED"
+
+# Task-3 label aliases -> canonical outcome names (explicit, documented above).
+DIFFERENTIAL_ALIASES: dict[str, str] = {
+    "BASE_PASS_HEAD_FAIL": REPRODUCED_CONTRADICTION,
+    "BASE_PASS_HEAD_PASS": NO_CONTRADICTION,
+    "BASE_FAIL_HEAD_FAIL": NON_SPECIFIC_FAILURE,
+    "BASE_FAIL_HEAD_PASS": SUPPORTIVE_PATCH_EVIDENCE,
+    "NOT_REPRODUCED": REPRODUCTION_ERROR,
+}
+OUTCOMES = frozenset(
+    {
+        REPRODUCED_CONTRADICTION,
+        NO_CONTRADICTION,
+        NON_SPECIFIC_FAILURE,
+        SUPPORTIVE_PATCH_EVIDENCE,
+        REPRODUCTION_ERROR,
+    }
+)
+
+# V2 strict reason codes
+R_REPEAT_COUNT = "REPEAT_COUNT_MISMATCH"
+R_PAIR_ERROR = "PAIR_EXECUTION_ERROR"
+R_MIXED = "MIXED_PAIR_CLASSES"
+R_STABLE = "STABLE"
+
+V2_REPEATS = 3
+
+
+def classify_statuses(base_status: str, head_status: str) -> str:
+    """Classify one pair from strict per-run statuses (``PASS``/``FAIL``/``ERROR``)."""
+    if base_status not in ("PASS", "FAIL") or head_status not in ("PASS", "FAIL"):
+        return REPRODUCTION_ERROR
+    return {
+        ("PASS", "PASS"): NO_CONTRADICTION,
+        ("FAIL", "FAIL"): NON_SPECIFIC_FAILURE,
+        ("FAIL", "PASS"): SUPPORTIVE_PATCH_EVIDENCE,
+        ("PASS", "FAIL"): REPRODUCED_CONTRADICTION,
+    }[(base_status, head_status)]
+
+
+@dataclass(frozen=True)
+class StrictDifferential:
+    outcome: str
+    stable: bool
+    complete: bool
+    pairs: list[dict[str, object]] = field(default_factory=list)
+    reason_codes: list[str] = field(default_factory=list)
+
+    def to_json(self) -> dict[str, object]:
+        return {
+            "outcome": self.outcome,
+            "stable": self.stable,
+            "complete": self.complete,
+            "reason_codes": list(self.reason_codes),
+        }
+
+
+def aggregate_strict(
+    base_statuses: list[str], head_statuses: list[str], *, repeats: int = V2_REPEATS
+) -> StrictDifferential:
+    """V2 admission: exactly ``repeats`` per side, all pairs complete and identical."""
+    pairs: list[dict[str, object]] = []
+    reasons: list[str] = []
+    complete = len(base_statuses) == repeats and len(head_statuses) == repeats
+    if not complete:
+        reasons.append(R_REPEAT_COUNT)
+    n = min(len(base_statuses), len(head_statuses))
+    for i in range(n):
+        cls = classify_statuses(base_statuses[i], head_statuses[i])
+        pairs.append(
+            {
+                "repeat": i,
+                "base_status": base_statuses[i],
+                "head_status": head_statuses[i],
+                "pair_class": cls,
+            }
+        )
+    classes = [str(p["pair_class"]) for p in pairs]
+    if any(c == REPRODUCTION_ERROR for c in classes):
+        reasons.append(R_PAIR_ERROR)
+    distinct = set(classes)
+    if len(distinct) > 1:
+        reasons.append(R_MIXED)
+    stable = complete and len(distinct) == 1 and REPRODUCTION_ERROR not in distinct
+    if stable:
+        reasons.append(R_STABLE)
+        outcome = classes[0]
+    else:
+        outcome = REPRODUCTION_ERROR
+    return StrictDifferential(outcome, stable, complete, pairs, reasons)
 
 
 @dataclass(frozen=True)

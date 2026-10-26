@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://counterproof.dev/schemas/v2/expansion-record.schema.json",
+  "title": "ExpansionRecord (V2)",
+  "description": "Bounded, seeded local adversarial expansion (ARCHITECTURE_SPEC §11): each derived variant is a materialized executable input with explicit provenance to its parent candidate, independently reproduced on BASE/HEAD. Generated, executed and reproduced counts are kept separate; a failed variant never affects the parent's evidence.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "schema_id", "parent_candidate_id", "parent_payload_sha256",
+    "parent_reproduction_hash", "seed", "generator_version", "budget", "variants", "counts",
+    "elapsed_s", "stop_reason", "evidence_hash"
+  ],
+  "properties": {
+    "schema_version": { "const": "2" },
+    "schema_id": { "const": "cp-expansion-record-v2" },
+    "parent_candidate_id": { "$ref": "#/$defs/boundedId" },
+    "parent_payload_sha256": { "$ref": "#/$defs/hash" },
+    "parent_reproduction_hash": { "$ref": "#/$defs/hash" },
+    "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+    "generator_version": { "const": "1" },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_variants", "max_seconds"],
+      "properties": {
+        "max_variants": { "type": "integer", "minimum": 0, "maximum": 16 },
+        "max_seconds": { "type": "number", "minimum": 0, "maximum": 120 }
+      }
+    },
+    "variants": {
+      "type": "array", "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["variant_id", "kind", "location", "payload_sha256", "status", "reproduction_hash", "classification"],
+        "properties": {
+          "variant_id": { "$ref": "#/$defs/boundedId" },
+          "kind": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$" },
+          "location": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["lineno", "col"],
+            "properties": {
+              "lineno": { "type": "integer", "minimum": 1 },
+              "col": { "type": "integer", "minimum": 0 }
+            }
+          },
+          "payload_sha256": { "$ref": "#/$defs/hash" },
+          "status": { "type": "string", "enum": ["EXECUTED", "REPRODUCED", "INVALID", "DEDUPLICATED", "ERROR", "SKIPPED_BUDGET"] },
+          "reproduction_hash": { "anyOf": [{ "$ref": "#/$defs/hash" }, { "type": "null" }] },
+          "classification": {
+            "anyOf": [
+              { "type": "string", "enum": ["REPRODUCED_CONTRADICTION", "NO_CONTRADICTION", "NON_SPECIFIC_FAILURE", "SUPPORTIVE_PATCH_EVIDENCE", "REPRODUCTION_ERROR"] },
+              { "type": "null" }
+            ]
+          }
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generated", "deduplicated", "invalid", "executed", "reproduced", "errors", "skipped_budget"],
+      "properties": {
+        "generated": { "type": "integer", "minimum": 0 },
+        "deduplicated": { "type": "integer", "minimum": 0 },
+        "invalid": { "type": "integer", "minimum": 0 },
+        "executed": { "type": "integer", "minimum": 0 },
+        "reproduced": { "type": "integer", "minimum": 0 },
+        "errors": { "type": "integer", "minimum": 0 },
+        "skipped_budget": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "elapsed_s": { "type": "number", "minimum": 0 },
+    "stop_reason": { "type": "string", "enum": ["EXHAUSTED", "VARIANT_BUDGET", "TIME_BUDGET"] },
+    "evidence_hash": { "$ref": "#/$defs/hash" }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "boundedId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://counterproof.dev/schemas/v2/decision-core.schema.json",
+  "title": "DecisionCore (V2)",
+  "description": "The pure verdict output (ARCHITECTURE_SPEC §10, §12): decision, enumerated reasons, discarded evidence, and the digest of the verified local inputs it was computed from. It contains no index or DAG hash so it can itself be a DAG node without a hash cycle.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "schema_id", "decision", "reasons", "discarded", "inputs_digest", "context_hash", "statement"],
+  "properties": {
+    "schema_version": { "const": "2" },
+    "schema_id": { "const": "cp-decision-core-v2" },
+    "decision": { "type": "string", "enum": ["MERGE", "HOLD", "REJECT"] },
+    "reasons": {
+      "type": "array", "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "detail"],
+        "properties": {
+          "code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{0,63}$" },
+          "detail": { "type": "string", "maxLength": 1024 }
+        }
+      }
+    },
+    "discarded": {
+      "type": "array", "maxItems": 256,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ref", "code"],
+        "properties": {
+          "ref": { "type": "string", "maxLength": 256 },
+          "code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{0,63}$" }
+        }
+      }
+    },
+    "inputs_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "context_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "statement": { "type": "string", "minLength": 1, "maxLength": 8192 }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://counterproof.dev/schemas/v2/disposition.schema.json",
+  "title": "CandidateDisposition (V2)",
+  "description": "Exactly one disposition per received candidate (ARCHITECTURE_SPEC §10, §12), including rejected ones. State follows RECEIVED -> EXTRACTED -> VALIDATED -> REPRODUCING -> DISPOSITION with MALFORMED and REPRODUCTION_ERROR exits.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "schema_id", "candidate_id", "candidate_hash", "state", "classification", "disposition", "reason_codes", "reproduction_hash"],
+  "properties": {
+    "schema_version": { "const": "2" },
+    "schema_id": { "const": "cp-disposition-v2" },
+    "candidate_id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" },
+    "candidate_hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "state": { "type": "string", "enum": ["MALFORMED", "REPRODUCTION_ERROR", "REPRODUCED"] },
+    "classification": {
+      "anyOf": [
+        { "type": "string", "enum": ["REPRODUCED_CONTRADICTION", "NO_CONTRADICTION", "NON_SPECIFIC_FAILURE", "SUPPORTIVE_PATCH_EVIDENCE", "REPRODUCTION_ERROR"] },
+        { "type": "null" }
+      ]
+    },
+    "disposition": {
+      "anyOf": [
+        { "type": "string", "enum": ["REPRODUCED_BLOCKING", "REPRODUCED_BEHAVIORAL", "NOT_CONTRADICTED", "SUPPORTIVE", "NON_SPECIFIC", "UNRESOLVED"] },
+        { "type": "null" }
+      ]
+    },
+    "reason_codes": { "type": "array", "maxItems": 32, "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{0,63}$" } },
+    "reproduction_hash": { "anyOf": [{ "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }, { "type": "null" }] }
+  }
+}

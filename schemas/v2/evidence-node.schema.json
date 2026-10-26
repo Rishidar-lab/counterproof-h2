@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://counterproof.dev/schemas/v2/evidence-node.schema.json",
+  "title": "EvidenceNode (V2)",
+  "description": "One schema-checked node of the evidence DAG (ARCHITECTURE_SPEC §12): stable id, type, trust class, context binding, bounded relative artifact path, size, content hash, UTC capture time, sorted unique parents, a canonical payload summary and the node_hash derived over all of it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "schema_id", "node_id", "type", "trust", "context_hash", "path", "size",
+    "content_sha256", "captured_at", "parents", "payload", "node_hash"
+  ],
+  "properties": {
+    "schema_version": { "const": "2" },
+    "schema_id": { "const": "cp-evidence-node-v2" },
+    "node_id": { "$ref": "#/$defs/nodeId" },
+    "type": {
+      "type": "string",
+      "enum": [
+        "RUN_CONTEXT", "PATCH", "POLICY", "REGISTRY", "ENVIRONMENT", "BASELINE_RUN",
+        "PROCUREMENT_DECISION", "DISCOVERY", "SELECTION", "TELEGRAPH_REQUEST", "X402_CHALLENGE",
+        "PAYMENT_AUTHORIZATION", "PAYMENT_RECEIPT", "PURCHASED_RESPONSE", "NORMALIZED_CLAIM",
+        "TRUSTED_ORACLE", "EXECUTION", "REPRODUCTION", "REDUCTION_TRIAL", "MINIMIZED_WITNESS",
+        "TRANSFORM", "DERIVED_TEST", "EXPANSION", "DISPOSITION", "PROCUREMENT_SUMMARY", "DECISION"
+      ]
+    },
+    "trust": { "type": "string", "enum": ["TRUSTED", "UNTRUSTED"] },
+    "context_hash": { "$ref": "#/$defs/hash" },
+    "path": { "anyOf": [{ "$ref": "#/$defs/relpath" }, { "type": "null" }] },
+    "size": { "type": "integer", "minimum": 0 },
+    "content_sha256": { "$ref": "#/$defs/hash" },
+    "captured_at": { "$ref": "#/$defs/rfc3339" },
+    "parents": { "type": "array", "maxItems": 256, "uniqueItems": true, "items": { "$ref": "#/$defs/nodeId" } },
+    "payload": { "type": "object" },
+    "node_hash": { "$ref": "#/$defs/hash" }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "nodeId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._:-]{0,159}$" },
+    "relpath": { "type": "string", "minLength": 1, "maxLength": 512, "pattern": "^(?!/)(?!.*(^|/)\\.\\.(/|$))(?!.*//)[A-Za-z0-9][A-Za-z0-9._/-]*$" },
+    "rfc3339": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" }
+  }
+}

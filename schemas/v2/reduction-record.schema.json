@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://counterproof.dev/schemas/v2/reduction-record.schema.json",
+  "title": "ReductionRecord (V2)",
+  "description": "Bounded local minimization of a reproduced witness (ARCHITECTURE_SPEC §11): ordered trials, budget, stop reason, the preserved original hash and the separately recorded minimized form. A minimized form is 'accepted' only if a final confirmation reproduction succeeded. The result is a bounded reduction, never a claim of global minimality.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "schema_id", "candidate_id", "parent_reproduction_hash", "original_sha256",
+    "original_size_units", "algorithm", "algorithm_version", "budget", "trials",
+    "trials_executed", "invalid_trials", "elapsed_s", "stop_reason", "minimized_sha256",
+    "minimized_size_units", "confirmed", "confirmation_reproduction_hash", "accepted",
+    "evidence_hash"
+  ],
+  "properties": {
+    "schema_version": { "const": "2" },
+    "schema_id": { "const": "cp-reduction-record-v2" },
+    "candidate_id": { "$ref": "#/$defs/boundedId" },
+    "parent_reproduction_hash": { "$ref": "#/$defs/hash" },
+    "original_sha256": { "$ref": "#/$defs/hash" },
+    "original_size_units": { "type": "integer", "minimum": 0 },
+    "algorithm": { "const": "ddmin-lines" },
+    "algorithm_version": { "const": "1" },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["max_trials", "max_seconds"],
+      "properties": {
+        "max_trials": { "type": "integer", "minimum": 0, "maximum": 32 },
+        "max_seconds": { "type": "number", "minimum": 0, "maximum": 120 }
+      }
+    },
+    "trials": {
+      "type": "array", "maxItems": 34,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["index", "payload_sha256", "size_units", "result", "reproduction_hash"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 0 },
+          "payload_sha256": { "$ref": "#/$defs/hash" },
+          "size_units": { "type": "integer", "minimum": 0 },
+          "result": { "type": "string", "enum": ["REPRODUCED", "NOT_REPRODUCED", "INVALID", "ERROR"] },
+          "reproduction_hash": { "anyOf": [{ "$ref": "#/$defs/hash" }, { "type": "null" }] }
+        }
+      }
+    },
+    "trials_executed": { "type": "integer", "minimum": 0 },
+    "invalid_trials": { "type": "integer", "minimum": 0 },
+    "elapsed_s": { "type": "number", "minimum": 0 },
+    "stop_reason": {
+      "type": "string",
+      "enum": ["ONE_MINIMAL", "NO_REDUCTION", "TRIAL_BUDGET", "TIME_BUDGET", "ORIGINAL_NOT_REPRODUCED", "CONFIRMATION_FAILED", "ORACLE_CHANGED"]
+    },
+    "minimized_sha256": { "anyOf": [{ "$ref": "#/$defs/hash" }, { "type": "null" }] },
+    "minimized_size_units": { "type": ["integer", "null"], "minimum": 0 },
+    "confirmed": { "type": "boolean" },
+    "confirmation_reproduction_hash": { "anyOf": [{ "$ref": "#/$defs/hash" }, { "type": "null" }] },
+    "accepted": { "type": "boolean" },
+    "evidence_hash": { "$ref": "#/$defs/hash" }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "boundedId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" }
+  }
+}

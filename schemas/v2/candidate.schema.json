@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://counterproof.dev/schemas/v2/candidate.schema.json",
+  "title": "CandidateV2 (canonical candidate counterexample)",
+  "description": "The bounded, canonical representation of an UNTRUSTED candidate (ARCHITECTURE_SPEC §4, §10). It carries only what is needed to reproduce a claim. There is deliberately NO verdict, confidence, ranking, approval or receipt field: additionalProperties=false makes any such field a schema violation, so provider text cannot carry authority into the verifier.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "schema_id", "candidate_id", "source", "extraction", "raw_payload_sha256",
+    "claimed_property", "claim", "reproduction", "scope", "base_sha", "head_sha", "slot_id",
+    "candidate_hash"
+  ],
+  "properties": {
+    "schema_version": { "const": "2" },
+    "schema_id": { "const": "cp-candidate-v2" },
+    "candidate_id": { "$ref": "#/$defs/boundedId" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type", "purchase_id", "delivery_id", "provider_id", "synthetic", "live",
+        "paid_verified", "parent_candidate_id"
+      ],
+      "properties": {
+        "type": { "type": "string", "enum": ["MOCK_FIXTURE", "TELEGRAPH_DELIVERY", "LOCAL_DERIVED", "OPERATOR"] },
+        "purchase_id": { "anyOf": [{ "$ref": "#/$defs/boundedOpaque" }, { "type": "null" }] },
+        "delivery_id": { "anyOf": [{ "$ref": "#/$defs/boundedOpaque" }, { "type": "null" }] },
+        "provider_id": { "anyOf": [{ "$ref": "#/$defs/boundedOpaque" }, { "type": "null" }] },
+        "synthetic": { "type": "boolean" },
+        "live": { "type": "boolean" },
+        "paid_verified": { "type": "boolean" },
+        "parent_candidate_id": { "anyOf": [{ "$ref": "#/$defs/boundedId" }, { "type": "null" }] }
+      }
+    },
+    "extraction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method", "version"],
+      "properties": {
+        "method": { "type": "string", "pattern": "^[a-z][a-z0-9_-]{0,63}$" },
+        "version": { "type": "string", "minLength": 1, "maxLength": 32 }
+      }
+    },
+    "raw_payload_sha256": { "$ref": "#/$defs/hash" },
+    "claimed_property": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ref", "kind"],
+      "properties": {
+        "ref": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "kind": {
+          "type": "string",
+          "enum": ["INVARIANT_REF", "EXISTING_TEST_REF", "SECURITY_PROPERTY_REF", "BEHAVIORAL_EXPECTATION"]
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["on_base", "on_head", "prose_sha256"],
+      "properties": {
+        "on_base": { "type": "string", "enum": ["PASS", "FAIL", "ERROR", "UNKNOWN"] },
+        "on_head": { "type": "string", "enum": ["PASS", "FAIL", "ERROR", "UNKNOWN"] },
+        "prose_sha256": { "anyOf": [{ "$ref": "#/$defs/hash" }, { "type": "null" }] }
+      }
+    },
+    "reproduction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "filename", "payload_sha256", "payload_size", "oracle_ref", "input"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["PYTEST_FILE", "ORACLE_INPUT"] },
+        "filename": { "anyOf": [{ "type": "string", "pattern": "^[A-Za-z0-9_]{1,64}\\.py$" }, { "type": "null" }] },
+        "payload_sha256": { "$ref": "#/$defs/hash" },
+        "payload_size": { "type": "integer", "minimum": 0, "maximum": 262144 },
+        "oracle_ref": { "anyOf": [{ "type": "string", "minLength": 1, "maxLength": 128 }, { "type": "null" }] },
+        "input": { "type": ["object", "null"] }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["touches_paths", "test_nodeids"],
+      "properties": {
+        "touches_paths": { "type": "array", "maxItems": 256, "items": { "type": "string", "maxLength": 512 } },
+        "test_nodeids": { "type": "array", "maxItems": 256, "items": { "type": "string", "maxLength": 512 } }
+      }
+    },
+    "base_sha": { "$ref": "#/$defs/sha1" },
+    "head_sha": { "$ref": "#/$defs/sha1" },
+    "slot_id": { "anyOf": [{ "$ref": "#/$defs/boundedId" }, { "type": "null" }] },
+    "candidate_hash": { "$ref": "#/$defs/hash" }
+  },
+  "$defs": {
+    "hash": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+    "sha1": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "boundedId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" },
+    "boundedOpaque": { "type": "string", "minLength": 1, "maxLength": 256 }
+  }
+}
