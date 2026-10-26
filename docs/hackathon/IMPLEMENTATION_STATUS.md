@@ -1,0 +1,200 @@
+# Counterproof — implementation status at architecture freeze
+
+Inspected commit: `a96eff5a56d7641c00237fb8a9bd387ee523f14e`.
+Assessment date: 2026-10-26 UTC. Initial worktree clean. Only the three
+`docs/hackathon/` specification documents were added in this run; no implementation,
+configuration, fixture, or test source was changed. No live signing, funding,
+paid network request, deployment, or remote publication was performed. Existing
+signer tests exercised offline signatures with test keys.
+
+Status is against [ARCHITECTURE_SPEC.md](ARCHITECTURE_SPEC.md), not merely whether
+a similarly named file exists. `GREEN` = implemented and tested within the stated
+scope; `AMBER` = partial; `RED` = absent; `BLOCKED` = an identified external
+dependency prevents that acceptance milestone. Missing code is RED/AMBER, not an
+external blocker. These are architecture interpretations based on the files and
+test observations below, not a claim of an external security audit.
+
+## Observed validation
+
+The existing whole suite was run, without changing it:
+
+```text
+2026-10-26T02:39:45Z
+COMMAND: .venv/bin/python -m pytest -ra --basetemp=/home/parzival/counterproof-architecture-20261026-0HMPP9/pytest
+502 passed in 149.11s (0:02:29)
+EXIT_CODE: 0
+2026-10-26T02:42:15Z
+```
+
+This is an excerpt, not a replacement for raw output. Full stdout/stderr and
+timestamps: [pytest.log](/home/parzival/counterproof-architecture-20261026-0HMPP9/pytest.log).
+No failures or skips were reported. Lint, format and type checks were not rerun
+for this documentation-only change. `docs/PHASE3_REPORT.md` separately reports
+502 passing tests and clean static checks at its historical checkpoint; those
+are historical claims, not fresh observations of static checks here.
+
+The passing tests cover the implemented fixture/offline behavior. They do not
+prove live settlement, the new V2 contract, crash/concurrency safety, or a useful
+paid provider response. A synthetic receipt string used by tests is not a
+transaction receipt verified on-chain.
+
+## Required components (all 20 requirements)
+
+Paths in this table are relative to the repository root.
+
+| # | Required component | Status | Observed implementation/tests | Missing acceptance evidence or work |
+|---|---|---|---|---|
+| 1 | Verification-need engine | AMBER | `src/counterproof/verification/voi.py`; `tests/unit/test_verification_core.py` tests transparent score/threshold | `pipeline.py` never calls `assess`; combine with mandatory policy requirements and persist decisions |
+| 2 | Telegraph intent selection | AMBER | `procurement/telegraph/routing.py` constructs engine intent requests; `tests/unit/test_telegraph_routing.py` | Deterministic intent fallback, capability/schema filtering, decision integration; no fabricated mapper for code intent |
+| 3 | Provider/miner discovery | AMBER | `discovery.py` captures/hashes catalogue bytes and selects explicit active ID; adapter/routing tests; historical discovery artifacts | Current schema/freshness/origin validation, intent-aware selection and provider identity accounting in run flow |
+| 4 | x402 challenge handling | AMBER | `challenge.py` parses base64 402; `test_telegraph_spend_policy.py`, `test_telegraph_adapter.py` | Exact V2/types/duplicate keys/header rules, bounded offers, mandatory resource, supported transfer-method checks |
+| 5 | Strict network and token validation | AMBER | `spend_policy.py` pins chain/asset/payee; payer separately hardcodes Sepolia; wrong-chain/token/payee tests pass | RPC chain/token/domain checks, configurable independently pinned profiles, origin/SSRF validation, zero/negative/stale edge cases |
+| 6 | EIP-3009 authorization | AMBER | `payer/eip3009.py`, `payer/exact_evm.py`; full local signing/recovery and mutation tests in `test_telegraph_signer.py` | On-chain token-domain compatibility, strict approved immutable tuple, restart-safe nonce binding and secret-safe representations |
+| 7 | Payment state machine | AMBER | `payment_machine.py` persists seven states; transition/restart tests | Transactional persistence, complete legal transition table, identity validation, journal, concurrency and recovery semantics |
+| 8 | Duplicate-payment prevention | AMBER | In-memory `_paid` guard in `adapter.execute_paid`; attempted-state check in `begin_attempt` | Unified durable guard across processes/runs/output directories, nonce uniqueness, budgets; backward setters currently bypass terminality |
+| 9 | Ambiguous-broadcast handling | AMBER | ATTEMPTED/AMBIGUOUS states block ordinary `begin_attempt`; restart tests | Actual paid transport integration, nonce/receipt reconciliation and safe no-exposure proof; no reset path |
+| 10 | Counterexample extraction | AMBER | `mapping.py` extracts fenced pytest from output/choices; purchased-prose tests | Versioned supported paid response contract, structured oracle inputs and candidate V2; live candidate rejected by current mock-only schema |
+| 11 | Deterministic BASE/HEAD differential verification | AMBER | `reproduction/engine.py` executes three times per side; integration/adversarial suite passes; `verification/differential.py` has tested classifier | End-to-end paid candidate path, exact environment content identity, strict repeat/report completeness, trusted semantic oracle and no permissive thresholds |
+| 12 | Counterexample minimization | AMBER | `verification/minimize.py` has tested ddmin with injected pure test oracles | Wire real sandbox oracle, trial/time budgets, correct original hash on failure, final confirmation and artifacts; no global-minimality claim |
+| 13 | Adversarial test expansion | AMBER | `verification/expand.py` generates seeded values; unit tests pass | Materialize concrete input changes, replay BASE/HEAD, preserve assertion/oracle, record generated vs executed vs reproduced counts |
+| 14 | Evidence DAG | AMBER | `evidence/dag.py`, `verify-evidence` CLI; `test_evidence_dag.py` | Pipeline integration, mandatory content resolution, bounded safe paths, typed edges, semantic verdict recomputation |
+| 15 | Immutable evidence hashes | AMBER | JCS + SHA-256 and index/bundle checks implemented/tested in `evidence/*`, hashing/evidence/tamper tests | Write-once content storage, independently retained roots, DAG/bundle integration; hashes do not make storage immutable |
+| 16 | Transaction receipt recording | AMBER | `binding.py` stores raw receipt headers and local request/response hashes; adapter unit tests | Strict receipt schema, RPC receipt/log/finality validation, real tx capture; no verified settlement record exists in inspected evidence |
+| 17 | Judge-visible spend panel | RED | `verification/dashboard.py` only returns a Python dictionary; its data-model test passes | No rendered panel, history ledger, verified spend totals or transaction links |
+| 18 | Base Sepolia/mainnet configuration separation | RED | Sepolia constants in `adapter.py` and `payer/exact_evm.py`; payer refuses other chains | Explicit validated profiles, token/domain/RPC/recipient/price-source config, separate wallet namespaces, mainnet disabled by default |
+| 19 | Complete auditability | AMBER | v1 manifests, raw streams, canonical index and recomputed verdict tested | One integrated live trace including slots, ledger, settlement, reduction, expansion and DAG; paid-prose helper records stdout only |
+| 20 | Fail-closed behavior where safety uncertain | AMBER | Sandbox absence, malformed fixture candidates, core HOLD gates and live-bundle refusal tested | New live boundaries, missing-content rejection, report completeness, durable uncertain payment, safe V2 admission |
+
+`procurement/telegraph/*` and `verification/*` references above are under
+`src/counterproof/` unless otherwise stated. No required end-to-end live
+component is marked GREEN solely on the strength of unit helpers.
+
+## Reusable GREEN foundations (narrow claims)
+
+| Foundation | Status | Evidence and precise scope |
+|---|---|---|
+| Commit-to-commit patch identity | GREEN | `identity/patch.py`, `tests/unit/test_patch_identity.py`; fixed raw diff hash, dirty-tree separation |
+| Existing fixture reproduction mechanism | GREEN | `reproduction/engine.py`, `tests/integration/test_reproduction.py`; three clean snapshots per side and tested fixture classifications |
+| Implemented sandbox isolation controls | GREEN | `sandbox/runner.py`, `tests/adversarial/test_sandbox_isolation.py`; scope is the controls in `SECURITY.md`, with memory/PID guarantees for Docker only |
+| Canonical artifact hashing | GREEN | `evidence/hashing.py`, `tests/unit/test_hashing.py`; raw and JCS SHA-256 primitives, not proof of historical authenticity |
+| v1 bundle integrity/recomputation | GREEN | `verify/bundle.py`, `tests/adversarial/test_tamper.py`; supported LOCAL_TEST bundles and tested tamper cases |
+| Offline EIP-3009 signing primitive | GREEN | `test_telegraph_signer.py`; typed-data signing, recovery and field mutation tests; not contract acceptance or settlement |
+| Pure VoI/differential/ddmin/variant helpers | GREEN | `tests/unit/test_verification_core.py`; tested inputs only, not integrated operational guarantees |
+
+Keep these mechanisms. Make targeted correctness changes where the V2 contract
+requires them; do not rewrite working components for style or rename phases as
+a substitute for implementation.
+
+## Specific gaps that control the implementation order
+
+1. **No integrated live run.** `pipeline.run_gate` instantiates only
+   `MockFixtureProcurement`/`NoProcurement`, forces `telegraph_enabled=False` and
+   builds LOCAL_TEST bundles. `candidates/validate.py` and
+   `schemas/candidate.schema.json` permit only mock candidates. The pure verdict
+   and offline verifier intentionally reject claims of live support. Wiring
+   requires versioned contracts and verified facts, not changing a boolean.
+2. **State can move backward.** `record_not_authorized`,
+   `record_authorization_required` and `record_signed_broadcast_disabled` call
+   unrestricted `_set`. `_persist` uses `Path.write_text`, without an atomic
+   cross-process transaction or durable uniqueness constraints. `load_or_init`
+   accepts the stored run ID without binding it to the caller's request. The
+   existing tests exercise `begin_attempt` refusal, not all reset/concurrency
+   paths. This is a source-inspection finding, not a live double-spend claim.
+3. **Separate guards are not composed.** `adapter.execute_paid` uses `_paid` and
+   an injected callable, without consulting `PaymentMachine`. CLI signing writes
+   the ready state; broadcast is explicitly refused. No transaction lookup/RPC
+   reconciliation implementation was found in inspected `src/` and `tests/`.
+4. **Challenge parsing is permissive.** It accepts any integer version, coerces
+   fields with `str`/`int`, permits absent resource URLs, and has no receipt-age
+   check. `SpendPolicy.authorize` does not compare its `resource_url` argument
+   directly to the configured URL. `Accept.extra` remains mutable. The normalized
+   challenge digest omits `maxTimeoutSeconds`. `http.py` silently slices oversized
+   bodies and lacks a target-origin policy. New negative tests must cover these.
+5. **Recovery is not token validation.** The signer takes domain name/version
+   from the challenge and proves recovery locally. It does not establish that
+   the deployed USDC domain matches. The signer overwrites `assetTransferMethod`
+   with `eip3009`; explicit incompatible methods must instead be rejected.
+   Only a nonce hash is exported, limiting later on-chain lookup. The
+   `PreparedPayment` dataclass's default repr can expose a usable header even
+   though the key-provider repr is redacted.
+6. **Receipt capture is not payment verification.** `extract_receipt` records
+   nullable raw strings. The text saying a receipt "proves payment" is too broad
+   for an unvalidated header. No observed funded wallet or paid transaction is
+   established by this review. Do not repeat old reports' workspace-wide claim
+   that no suitable key exists: this run did not search unrelated credentials.
+7. **Property naming is weaker than property proof.** `properties.resolve`
+   checks registered kind/name, not assertion meaning. Registry bytes currently
+   come from HEAD. The V2 contract pins authoritative oracle semantics before
+   the patch and makes arbitrary purchased pytest diagnostic until confirmed.
+8. **Execution completeness needs strengthening.** `differential.aggregate`
+   pairs only `min(len(base),len(head))` and permits fractional thresholds.
+   `classify_from_report` treats exit 0 as PASS without positive test/report
+   evidence and exit 1 without a report as PROJECT failure. Existing tests do
+   not establish the stricter V2 admission contract.
+9. **DAG checking can be structural only.** `verify_graph` skips missing resolver
+   bytes and relies on metadata for contradiction ancestry; the CLI constructs
+   file paths from node IDs. Neither validates an integrated run graph. The
+   stronger missing-content, safe-path and semantic rules are proposed work.
+10. **Environment identities and augmentation are incomplete.** Sandbox
+    descriptors use an image tag or Python executable path, not full contents.
+    ddmin has no execution budget; expansion returns values, not executed cases.
+    `procurement/telegraph/reproduce.py` preserves only purchased stdout,
+    unlike the core reproduction engine's stderr/report records.
+
+These interpretations supersede overbroad readiness language in historical
+phase reports for planning purposes. They do not retroactively change the
+historical fixture results or assert that every hypothetical attack was tested.
+
+## External acceptance dependencies
+
+| Milestone/dependency | Status | Resolution/evidence required |
+|---|---|---|
+| First authorized live settlement | BLOCKED | Complete RED/AMBER payment prerequisites first; then operator-provided dedicated funded testnet signer/budget and separate authority to execute it |
+| Exact useful paid provider response | BLOCKED | Official supported schema or captured authorized delivery; missing provider/input mapping must not be invented |
+| Verified engine provider attribution | BLOCKED | Actual returned provider metadata/official contract; null cannot count as provider diversity |
+| Mainnet live readiness | BLOCKED | Official supported Telegraph endpoint/payee plus independently verified mainnet token/domain/RPC/profile and operator budget |
+| Event-period submission evidence | BLOCKED | H2 activity/transaction evidence during the event window; October dry runs are preparatory evidence only |
+
+The first four are unresolved prerequisites, not claims of an upstream outage.
+No wallet-funding inspection or present-day live Telegraph endpoint probe was
+performed in this architecture run. Historical endpoint observations remain
+dated observations in `docs/u3-evidence/` and `docs/TELEGRAPH_INTEGRATION.md`.
+
+## Source provenance and raw artifacts
+
+Repository evidence: `README.md`, `ARCHITECTURE.md`, `SECURITY.md`, `CLAIMS.md`,
+`docs/EVIDENCE_MODEL.md`, `docs/TELEGRAPH_INTEGRATION.md`, phase reports,
+`pyproject.toml`, `.github/workflows/ci.yml`, the specific source/test files cited
+above, and `benchmark/BENCHMARK.md`. Their raw contents remain at the inspected
+commit. The initial tree was inspected to depth two; subsequent reads were
+restricted to relevant verifier, payment, Telegraph, policy, schema and tests.
+
+Public primary sources were fetched read-only on 2026-10-26 UTC. Full HTTP
+headers and response bodies are preserved in the session scratch directory
+`/home/parzival/counterproof-architecture-20261026-0HMPP9/`, outside the repo:
+
+| Artifact | URL | Raw body SHA-256 |
+|---|---|---|
+| `rules.html`, `rules.headers` | `https://hackathon.telegraphprotocol.com/rules` | `3857a670c76f24eda176608cc2cced7b728490aed0dd733bdd5d7dde8903e439` |
+| `model-economy.html`, `model-economy.headers` | `https://hackathon.telegraphprotocol.com/missions/model-economy` | `612647c90e9d18efc4653e05d867c58829ad2ca4f5b193c52d7aeeffd3050ea3` |
+| `exact-evm.md`, `exact-evm.headers` | `https://raw.githubusercontent.com/x402-foundation/x402/main/specs/schemes/exact/scheme_exact_evm.md` | `186111e25a5bdd5be839635ba1c441885567de09b57bdd93f78e465ca3b8e792` |
+
+The fetched rules supersede a stale search snippet, specifically its claim of a
+week-two automatic disqualification. Sources and user-required controls are
+separated in [TELEGRAPH_REQUIREMENTS.md](TELEGRAPH_REQUIREMENTS.md). Recheck current
+official rules before submission; neither an October snapshot nor a search
+snippet fixes future competition policy.
+
+## Downstream first files
+
+In order: add `src/counterproof/procurement/telegraph/config.py` and explicit
+profiles under `config/telegraph/`; extend `src/counterproof/schemas/loader.py`
+with new V2 schemas; repair `src/counterproof/procurement/telegraph/payment_machine.py`
+and add `ledger.py`; then harden `challenge.py`, `spend_policy.py`, `http.py`,
+`payer/eip3009.py`, and `payer/exact_evm.py`. Corresponding test files are the
+existing `tests/unit/test_telegraph_{payment_machine,spend_policy,signer,adapter}.py`
+plus focused ledger/config tests. Do not start by enabling `--allow-broadcast`.
+
+The exact ten-step order and STOP conditions are normative in sections 14–15 of
+[ARCHITECTURE_SPEC.md](ARCHITECTURE_SPEC.md). Overall: **AMBER architecture
+foundation; not ready to spend or submit as an integrated live product.**
