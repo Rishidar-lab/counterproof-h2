@@ -131,3 +131,64 @@ classification in this phase at all.
 | Paid intelligence improves detection | a measured baseline vs. procured-candidate comparison |
 | Reduces unsafe merges | runs against real repositories with recorded outcomes |
 | Production-safe / audited | external review of the sandbox and verifier |
+
+---
+
+# CLAIMS.md — Season II addendum (2026-10-31)
+
+Status of the *procurement* path added on top of the Phase-1 spine. Same rule:
+anything not listed as Supported is not claimed.
+
+## Supported (implemented and tested, offline or unpaid-live)
+
+1. **Counterproof validates a live Telegraph quote against a pinned protocol
+   profile and signs it without spending.** The real devnode was reached, the real
+   402 was parsed, chain/token/payee/domain/resource/amount/freshness all matched
+   the pin, and an EIP-3009 authorization was produced and locally recovered.
+   *Observed 2026-10-31 (UT`, unpaid).* Tests: `tests/unit/test_job_profile_extract.py`.
+2. **A provider's words cannot decide a verdict.** The response is parsed into a
+   bounded action; only a sandbox BASE-vs-HEAD reproduction produces a
+   `CONFIRMED`/`REJECTED`, and the provider's own `verdict`/`confidence` are
+   recorded and not consulted.
+   Tests: `tests/integration/test_procure_offline.py`.
+3. **A non-reproducing purchase is rejected, not forwarded.** The demo `negative`
+   case yields `REJECTED` with patch effect `NO_EFFECT`.
+   Tests: same file; pure mapping in `tests/unit/test_paid_settlement_bundle.py`.
+4. **At-most-once spend is durable.** Purchase identity excludes run ids and paths;
+   the attempt is committed before the send; a re-run with the same epoch does not
+   submit again; a new epoch is a new slot.
+   Tests: `tests/unit/test_payment_ledger.py`,
+   `tests/integration/test_procure_offline.py`.
+5. **Evidence is re-verifiable offline and tamper-evident.** `verify-job`
+   recomputes every artifact hash and re-derives the verdict from the recorded
+   verification result.
+   Tests: `tests/unit/test_paid_settlement_bundle.py`,
+   `tests/integration/test_procure_offline.py`.
+6. **Settlement is only claimed from chain observation** (pinned chain id, receipt
+   status 1, finalized head, matching `AuthorizationUsed` **and** `Transfer` logs);
+   anything else stays `UNKNOWN`.
+   Tests: `tests/unit/test_paid_settlement_bundle.py`.
+
+## Not (yet) claimed
+
+1. ❌ **"A real payment has been made."** The wallet exists and is unfunded; no
+   send has happened. Any statement about a real transaction is future tense.
+2. ❌ **"The purchased intelligence found a real bug."** The offline demo's
+   provider response is synthetic; only a live run can show that.
+3. ❌ **"Mainnet works."** A mainnet profile exists; nothing has been signed or
+   settled there.
+4. ❌ **"Provider quality is measured."** One live purchase is one sample.
+5. ❌ **"Receipts prove the response."** A receipt proves a transfer; the response
+   bytes are bound only by Counterproof's own capture digest.
+6. ❌ **"Guaranteed no double-spend."** It is at-most-once *submission* under a
+   durable ledger, not proof against a malicious token or a second machine sharing
+   the same wallet.
+7. ❌ **"The demo's positive case proves Telegraph beats a local model."** The
+   fixture proves the mechanism.
+
+## Vocabulary
+
+`provider diversity` remains the only independence-shaped word. The new path adds
+`CONFIRMED | REJECTED | INCONCLUSIVE | ERROR` as the vocabulary for the verdict
+about *purchased intelligence*, and keeps `MERGE | HOLD | REJECT` strictly for the
+underlying v1 gate.

@@ -297,3 +297,43 @@ Both sandbox backends (docker, bubblewrap) were available on the test host, so
 no sandbox-marked test was skipped.
 
 Static gates: `ruff check .`, `ruff format --check .`, `mypy` (strict) all clean.
+
+
+---
+
+## Addendum 2026-10-31 — H2 procurement + verification path implemented
+
+Written after the event window was defined but before it opened. No payment has
+been made. Base commit: the one whose message reads *"feat: implement deterministic
+differential verification core"*, plus the uncommitted-then-committed work of this
+run (see git log).
+
+Implemented on top of the F1 layer, following ARCHITECTURE_SPEC §14 steps 1-9
+(step 10, the authorized live acceptance, is still outstanding):
+
+| Step | Status | Where |
+|---|---|---|
+| 1 V2 contracts and profiles | PARTIAL | `procurement/telegraph/config.py`, `config/telegraph/*.yaml` (profiles, pins, redaction). Payment record schemas are implemented as strict dataclasses rather than new JSON schemas. |
+| 2 Durable ledger/state machine | DONE | `procurement/telegraph/ledger.py` (SQLite, `synchronous=FULL`, `BEGIN IMMEDIATE`, legal-transition table, reservations, nonce uniqueness, hash-linked event log, export) |
+| 3 Strict transport/challenge/signer | DONE (this path) | `service.validate_quote` (profile pinning, resource/domain/freshness/ceiling), payer gains profile-driven chain/asset/domain and a public nonce |
+| 4 One-shot paid transport + reconciliation | DONE | `paid.py` (single submission, receipt claims with PRESENT/NOT_PROVIDED/UNPARSEABLE), `settlement.py` (chain id, receipt status, finalized head, AuthorizationUsed + Transfer log matching) |
+| 5 Need/discovery/intent/provider integration | PARTIAL | deterministic intent/provider selection, engine direct-route request builder, selection evidence. The VoI/risk tier is not yet wired to the purchase decision. |
+| 6 Candidate/property/reproduction integration | PARTIAL | provider text -> constrained action -> `reproduce_locally` against BASE/HEAD with the BASE-pinned registry; the V2 `oracles.py`/`orchestrator.py` are still not the path used by `procure` |
+| 7 Minimization and expansion | NOT WIRED | libraries exist and are tested; `procure` does not call them |
+| 8 DAG, offline verifier, live verdict adapter | PARTIAL | a v1-style job bundle with manifest + recomputed verdict exists (`evidence/jobbundle.py`, `counterproof verify-job`); the V2 evidence DAG is not used by the new path |
+| 9 Spend report and E2E acceptance | PARTIAL | `counterproof ledger` (text/JSON), no rendered HTML panel yet; offline E2E tests exist |
+| 10 Authorized live acceptance | PENDING | wallet created 2026-10-31, unfunded |
+
+Live-vs-doc drift found and recorded: the devnode moved from Base Sepolia
+(`eip155:84532`, USDC `0x036CbD…`, payee `0x5a2324…`) to **Ethereum Sepolia**
+(`eip155:11155111`, test USDC `0xcc194e…`, payee `0x3624EB…`), and the catalogue's
+intent labels are now suffixed (`SECURITY_REVIEW_GENERAL`,
+`CODE_PATCH_VERIFY_GENERAL`). Both are captured in
+`config/telegraph/sepolia.yaml` with the observation date, and the older contract
+is preserved as `config/telegraph/base-sepolia-historical.yaml` (typo: see the
+file). A challenge that disagrees with the pin is a STOP, never an automatic
+adoption.
+
+New commands: `counterproof doctor`, `procure` (dry run by default, `--live`
+requires `COUNTERPROOF_ENABLE_REAL_PURCHASE=true`), `verify-job`, `ledger`,
+`demo`; `scripts/demo.sh`, `scripts/h2_run.sh`, `scripts/h2_wallet.sh`.

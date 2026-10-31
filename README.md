@@ -17,10 +17,49 @@ Counterproof does **not** claim to prove code correct, eliminate hallucinations,
 guarantee security, or offer "trustless" verification. It reproduces specific
 falsifiable counterexamples and records independently-verifiable evidence.
 
-**No real payment has ever been made.** Through Phase 2.5 the full x402 / EIP-3009
-payer is built and a real payment authorization is constructed and locally
-verified, but broadcast is disabled and no wallet is funded. See
-[docs/TELEGRAPH_INTEGRATION.md](docs/TELEGRAPH_INTEGRATION.md).
+**No real payment has been made yet.** The full x402 / EIP-3009 payer is built, a
+real payment authorization is constructed and locally verified against the live
+node, and the paid-submission path now exists behind an explicit switch; the H2
+testnet wallet was created 2026-10-31 and awaits funding. See
+[docs/TELEGRAPH_INTEGRATION.md](docs/TELEGRAPH_INTEGRATION.md) and
+[MANUAL_ACTION_REQUIRED.md](MANUAL_ACTION_REQUIRED.md).
+
+---
+
+## Season II: buy intelligence, then verify it (new)
+
+The Phase-1 spine below is unchanged. On top of it, a full procurement +
+independent-verification path now exists:
+
+```bash
+counterproof doctor                                   # what is usable right now (unpaid)
+./scripts/demo.sh                                     # offline end-to-end demo, spends nothing
+./scripts/h2_run.sh                                   # dry run against the LIVE node
+./scripts/h2_run.sh --live                            # ONE bounded testnet purchase
+counterproof verify-job evidence/h2/<dir>             # offline: recompute hashes + verdict
+counterproof ledger                                   # durable payment state
+```
+
+What a live run does, in order: exact patch identity → intent selection →
+Telegraph discovery and deterministic provider selection → one unsigned request →
+HTTP 402 → validation against a pinned profile (chain, token, payee, EIP-712
+domain, resource, amount, freshness) → durable budget reservation → EIP-3009
+authorization signed and locally recovered → durable attempt marker → **exactly one**
+paid submission → receipt *claims* → read-only chain reconciliation → the
+provider's text parsed into a constrained action → 3×BASE + 3×HEAD sandbox runs →
+`CONFIRMED | REJECTED | INCONCLUSIVE | ERROR` → sealed, re-verifiable evidence
+bundle.
+
+The provider's `verdict` and `confidence` are recorded and then ignored. Only a
+locally reproduced contradiction can move anything, and only a reproduced
+*blocking* one may reject a patch.
+
+* [docs/TELEGRAPH_H2_ALIGNMENT.md](docs/TELEGRAPH_H2_ALIGNMENT.md) — track, mission, Intent, why Telegraph is load-bearing
+* [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — pipeline diagram and module map
+* [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md) — spend guards, idempotency, secret handling
+* [docs/EVIDENCE_FORMAT.md](docs/EVIDENCE_FORMAT.md) — bundle layout and what `verify-job` checks
+* [docs/DEMO.md](docs/DEMO.md) — a reviewer's five minutes
+* [docs/LIMITATIONS.md](docs/LIMITATIONS.md) — everything this does *not* claim
 
 ---
 
@@ -116,6 +155,11 @@ written by us. See [CLAIMS.md](CLAIMS.md).
 | `counterproof run` | run the gate, emit an evidence bundle, print the verdict |
 | `counterproof verify <bundle>` | offline: re-validate every hash and **recompute** the verdict |
 | `counterproof inspect <bundle>` | list indexed artifacts with trust/stage, or pretty-print one |
+| `counterproof doctor` | environment / profile / ledger / sandbox / reachability check (unpaid) |
+| `counterproof procure` | one full job: buy candidate intelligence, reproduce it locally, seal evidence |
+| `counterproof verify-job <dir>` | offline: recompute every hash and re-derive the verdict |
+| `counterproof ledger` | show the durable payment ledger |
+| `counterproof demo` | offline end-to-end demo over a frozen session |
 
 `--candidate-fixture` is explicitly test machinery. There is deliberately no
 production-looking `--mock-telegraph` option.

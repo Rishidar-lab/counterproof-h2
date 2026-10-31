@@ -1,5 +1,19 @@
 # Telegraph integration
 
+> **2026-10-31 update (live drift).** The devnode has moved off Base Sepolia. The
+> live 402 now offers **`eip155:11155111` (Ethereum Sepolia)** with a test USDC
+> (`0xcc194e1a843B658526D0D5C431f670028582Ae17`, name `USD Coin`, version `2`) and
+> node payee `0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b`. The catalogue's intent
+> labels are now family-suffixed (`SECURITY_REVIEW_GENERAL`,
+> `CODE_PATCH_VERIFY_GENERAL`, …) and `/engine/v1/ask/{minerId}` is the funded
+> direct route. The live contract is pinned in
+> [../config/telegraph/sepolia.yaml](../config/telegraph/sepolia.yaml); the older
+> Base Sepolia contract is retained as
+> [../config/telegraph/base-sepolia-historical.yaml](../config/telegraph/base-sepolia-historical.yaml).
+> Everything below describes the Phase-2/2.5 capture and is kept for provenance.
+> A challenge that disagrees with the pin is a STOP, never an automatic adoption —
+> see [SECURITY_MODEL.md](SECURITY_MODEL.md).
+
 Governing boundary: **Intelligence is purchased. Truth is reproduced.**
 
 This document records the LIVE, observed Telegraph behaviour (not assumptions) and
@@ -78,7 +92,15 @@ miner exists (`5530 Telegraph Verity Intelligence`).
 
 ## The one future paid experiment
 
-A single real paid probe needs: a dedicated, faucet-funded **Base Sepolia** key via
-`--signer-env` (never a CLI arg; never a reused project key), explicit
-authorization, and the broadcast step (deliberately unbuilt). One call costs
-**0.01 testnet USDC ≈ $0**.
+**Status 2026-10-31:** the broadcast step is now built
+(`procurement/telegraph/paid.py` + `service.release_purchase`), the durable ledger
+exists, and the wallet does too. The remaining step is funding it:
+
+```bash
+scripts/h2_wallet.sh --fund-cmd   # prints address + funding commands
+scripts/h2_run.sh --live          # ONE purchase, then local verification
+```
+
+A single real paid probe costs **0.01 test USDC of the Sepolia test token ≈ $0**
+real money, plus a faucet step for gas to mint. See
+[DEMO.md](DEMO.md) and [SECURITY_MODEL.md](SECURITY_MODEL.md).
