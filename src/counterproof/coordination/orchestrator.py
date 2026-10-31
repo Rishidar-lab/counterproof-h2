@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Any
 
 from counterproof.coordination import funding as F
+from counterproof.coordination import sentinel as S
 from counterproof.coordination import taxonomy as T
 from counterproof.coordination.evidence import COORDINATION_ROOT, CoordinationEvidence
 from counterproof.coordination.intent import DRY_RUN, QUALIFYING, Bindings, build_intent
@@ -156,6 +157,11 @@ def _env(name: str, default: str | None = None, *, lower: bool = False) -> str |
     if val is None:
         return None
     return val.lower() if lower else val
+
+
+def _env_flag(name: str) -> bool:
+    val = (os.environ.get(name) or "").strip().lower()
+    return val not in ("", "0", "false", "no")
 
 
 def _sentinel_present(path: str | Path) -> dict[str, Any] | None:
@@ -371,6 +377,42 @@ def run_coordination(
             capability="export COUNTERPROOF_ENABLE_REAL_PURCHASE=true",
             intervention=T.OTHER,
         )
+
+    # One-shot qualifying guard, enforced here as well as in the runner script: a
+    # machine-verifiable QUALIFYING completion for this epoch stops the run before
+    # anything signs or spends. Force only unlocks a *different* explicit epoch —
+    # it can never bypass a valid qualifying sentinel for the same epoch.
+    if opts.live and opts.purpose == QUALIFYING:
+        decision = S.gate(
+            opts.sentinel_path,
+            epoch=epoch,
+            force=_env_flag("COUNTERPROOF_FORCE_QUALIFYING"),
+            explicit_epoch=bool(opts.epoch) or _env("COUNTERPROOF_ACQUISITION_EPOCH") is not None,
+            archive=True,
+        )
+        if decision.blocked:
+            journal.append(
+                actor=ORCHESTRATOR,
+                event="QUALIFYING_SENTINEL_BLOCK",
+                human_intervention=T.OTHER,
+                detail=decision.reason,
+                data={"state": decision.state, "epoch": epoch},
+            )
+            machine.move("AUTONOMY_BOUNDARY", decision.reason, human_intervention=T.OTHER)
+            return _finish_boundary(
+                ev,
+                machine,
+                journal,
+                intent,
+                job,
+                profile,
+                opts,
+                stage="QUALIFYING_SENTINEL",
+                reason=decision.reason,
+                tried=[],
+                capability=decision.guidance or "inspect the sentinel state",
+                intervention=T.OTHER,
+            )
 
     ledger = L.Ledger(Path(opts.ledger_path or profile.ledger_path))
     ledger.register_budget_epoch(
@@ -815,6 +857,8 @@ def run_coordination(
             notes=["durable at-most-once: nothing was re-sent"],
             reason="slot already attempted",
             window=window_label,
+            in_window=in_window,
+            ledger=ledger,
             sentinel_path=opts.sentinel_path,
             slot_already_released=True,
         )
@@ -1199,6 +1243,8 @@ def run_coordination(
         notes=[],
         reason=finality_doc["verdict"],
         window=window_label,
+        in_window=in_window,
+        ledger=ledger,
         sentinel_path=opts.sentinel_path,
     )
 
@@ -1286,6 +1332,8 @@ def _finalize(
     window: str,
     slot_already_released: bool = False,
     sentinel_path: str | Path | None = None,
+    in_window: bool = False,
+    ledger: L.Ledger | None = None,
 ) -> CoordinationResult:
     if verification is not None and not (ev.path("verification/result.json")).exists():
         ev.write_json("verification/result.json", verification, role="verification-verdict")
@@ -1364,40 +1412,61 @@ def _finalize(
     metrics_doc["coordination_result"] = reconciliation.coordination_result
     ev.write_json("autonomy_metrics.json", metrics_doc, role="metrics")
 
-    # the sentinel is written only by a QUALIFYING run whose payment was confirmed
+    # The sentinel is written ONLY by a QUALIFYING run that ran inside the event
+    # window and whose payment is confirmed under policy — whether this run
+    # observed the settlement, or an earlier attempt's durable ledger row already
+    # says SETTLED/CONSUMED. A validation run never touches this file.
     sentinel_written = False
-    # The qualifying purchase counts as done when THIS run confirmed the settlement,
-    # or when the slot was already released in an earlier attempt (a retry must not
-    # buy again, and the sentinel is what stops the timer).
-    qualifying_done = intent.purpose == QUALIFYING and (
-        reconciliation.payment_status == "CONFIRMED" or slot_already_released
-    )
-    if qualifying_done:
-        _write_sentinel(
-            sentinel_path or SENTINEL,
-            {
-                "schema": "cp-h2-coordination-complete-v1",
-                "completed_at": utc_now_iso(),
-                "coordination_id": intent.coordination_id,
-                "job_id": job.job_id,
-                "intent_hash": intent.intent_hash(),
-                "purchase_id": purchase_id,
-                "settlement": reconciliation.payment_status,
-                "slot_already_released_in_earlier_attempt": slot_already_released,
-                "coordination_result": reconciliation.coordination_result,
-                "verdict": verdict,
-                "evidence_dir": str(ev.dir),
-                "git_commit": profile.provenance_commit(),
-            },
-        )
+    settlement: tuple[str, str] | None = None
+    if intent.purpose == QUALIFYING and in_window:
+        if reconciliation.payment_status == "CONFIRMED":
+            settlement = ("CONFIRMED", "observed")
+        elif slot_already_released and ledger is not None and purchase_id:
+            rec = ledger.purchase(purchase_id)
+            if rec is not None and rec.state in (L.SETTLED, L.CONSUMED):
+                settlement = ("CONFIRMED", "durable_ledger")
+
+    sentinel_target = sentinel_path or SENTINEL
+    sentinel_doc: dict[str, Any] | None = None
+    if settlement is not None:
+        sentinel_doc = {
+            "schema": S.SCHEMA_V2,
+            "run_class": "QUALIFYING",
+            "acquisition_epoch": intent.epoch,
+            "event_window_start": EVENT_WINDOW_START.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "event_window_end": EVENT_WINDOW_END.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "completed_at": utc_now_iso(),
+            "event_window_validated": True,
+            "coordination_id": intent.coordination_id,
+            "job_id": job.job_id,
+            "intent_hash": intent.intent_hash(),
+            "purchase_id": purchase_id,
+            "purchase_count": 1,
+            "settlement": settlement[0],
+            "settlement_source": settlement[1],
+            "slot_already_released_in_earlier_attempt": slot_already_released,
+            "coordination_result": reconciliation.coordination_result,
+            "verdict": verdict,
+            "evidence_dir": str(ev.dir.resolve()),
+            "git_commit": profile.provenance_commit(),
+            "manifest_sha256": None,  # filled after the evidence bundle is sealed
+        }
+        _write_sentinel(sentinel_target, sentinel_doc)
         sentinel_written = True
         journal.append(
             actor=ORCHESTRATOR,
             event="SENTINEL_WRITTEN",
-            detail=f"{sentinel_path or SENTINEL}",
+            detail=f"{sentinel_target}",
+            data={"epoch": intent.epoch, "settlement_source": settlement[1]},
         )
 
     manifest = ev.finalize(verdict_doc=verdict_doc, reconciliation=reconciliation_doc)
+    if sentinel_written and sentinel_doc is not None:
+        # Re-seal the marker with the bundle digest. Written before finalize (so a
+        # crash cannot lose the slot) and rewritten atomically after (so the
+        # predicate has the manifest to reconcile against).
+        sentinel_doc["manifest_sha256"] = manifest.get("manifest_sha256")
+        _write_sentinel(sentinel_target, sentinel_doc)
     return CoordinationResult(
         coordination_id=intent.coordination_id,
         directory=ev.dir,
@@ -1408,5 +1477,5 @@ def _finalize(
         purchase_id=purchase_id,
         manifest=manifest,
         metrics=metrics_doc,
-        notes=notes + ([f"sentinel written: {SENTINEL}"] if sentinel_written else []),
+        notes=notes + ([f"sentinel written: {sentinel_target}"] if sentinel_written else []),
     )

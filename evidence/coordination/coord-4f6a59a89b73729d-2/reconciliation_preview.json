@@ -1,0 +1,35 @@
+{
+  "authorization_hash": null,
+  "coordination_id": "coord-4f6a59a89b73729d",
+  "coordination_result": "HUMAN_INTERVENTION_REQUIRED",
+  "expected_amount": "10000",
+  "expected_network": "eip155:11155111",
+  "expected_provider": null,
+  "findings": [
+    "intent was never frozen (stopped before provider binding); using the pre-binding record",
+    "missing authorization.json",
+    "missing payment_observation.json",
+    "no provider_response.json (nothing delivered)"
+  ],
+  "intelligence_received": false,
+  "intent_hash": "sha256:90964946a452a4a873e7d360a7a5d869b53f96bd094bb7948236ee6495f8a33b",
+  "local_verification": null,
+  "mismatches": [],
+  "observed_amount": null,
+  "observed_network": null,
+  "observed_provider": null,
+  "payment_status": "NOT_OBSERVED",
+  "provider_claims": {
+    "bound_intent": "SECURITY_REVIEW_GENERAL",
+    "bound_provider": null,
+    "envelope_intent": null,
+    "envelope_provider": null,
+    "receipt_intent": null,
+    "receipt_provider": null
+  },
+  "provider_response_hash": null,
+  "reason": "autonomy boundary at BROADCAST_GATE: LIVE_GATE_CLOSED",
+  "recomputed_from_evidence": true,
+  "reconciled_at": "2026-10-31T19:19:30Z",
+  "schema": "cp-coordination-reconciliation-v1"
+}

@@ -128,6 +128,20 @@ def _open_live_gate(monkeypatch):
     `test_live_gate_is_enforced_before_anything_happens`.
     """
     monkeypatch.setenv("COUNTERPROOF_ENABLE_REAL_PURCHASE", "true")
+    # Pin the sentinel gate clock inside the event window so these deterministic
+    # tests do not depend on the wall clock. `run_coordination` still uses the
+    # patched O.in_event_window / O.event_window_label below.
+    monkeypatch.setenv("COUNTERPROOF_NOW", "2026-11-01T00:05:00Z")
+
+
+IN_WINDOW = "2026-11-01T00:05:00Z"
+
+
+def patch_window(monkeypatch):
+    """Make an offline run believe it is inside the real event window."""
+    monkeypatch.setattr(O, "in_event_window", lambda *a, **k: True)
+    monkeypatch.setattr(O, "event_window_label", lambda *a, **k: "IN_EVENT_WINDOW")
+    monkeypatch.setattr(O, "utc_now_iso", lambda: IN_WINDOW)
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -282,9 +296,11 @@ def test_live_gate_is_enforced_before_anything_happens(demo_repo, tmp_path, monk
 
 
 def test_qualifying_run_writes_the_one_shot_sentinel(demo_repo, tmp_path, monkeypatch):
-    """A QUALIFYING run inside the window must write the sentinel exactly once."""
+    """A QUALIFYING run inside the window must write the machine-verifiable v2 sentinel."""
+    from counterproof.coordination import sentinel as S
+
     patch_runtime(monkeypatch)
-    monkeypatch.setattr(O, "in_event_window", lambda *a, **k: True)  # pretend the window is open
+    patch_window(monkeypatch)
     session = OfflineSession.load(REPO_ROOT / "fixtures" / "h2" / "offline_positive.json")
     sentinel = tmp_path / "sentinel.json"
     o = opts(
@@ -302,6 +318,140 @@ def test_qualifying_run_writes_the_one_shot_sentinel(demo_repo, tmp_path, monkey
     assert res.result in (T.AUTONOMOUS_SUCCESS, T.AUTONOMOUS_SUCCESS_WITH_RECOVERY)
     assert sentinel.is_file(), "the qualifying run must mark completion"
     doc = json.loads(sentinel.read_text())
+    assert doc["schema"] == "cp-h2-coordination-complete-v2"
+    assert doc["run_class"] == "QUALIFYING"
+    assert doc["acquisition_epoch"] == "it-epoch"
+    assert doc["event_window_validated"] is True
     assert doc["coordination_id"] == res.coordination_id
     assert doc["settlement"] == "CONFIRMED"
+    assert doc["coordination_result"] == T.AUTONOMOUS_SUCCESS
     assert doc["evidence_dir"]
+    assert doc["manifest_sha256"], "the marker is sealed with the bundle digest"
+    ok, failures = S.is_qualifying(doc, expected_epoch="it-epoch")
+    assert ok, failures
+    assert S.load(sentinel).state == S.QUALIFYING
+
+
+def test_second_qualifying_invocation_spends_zero(demo_repo, tmp_path, monkeypatch):
+    """Scheduler/service invoked twice after a qualifying success: the 2nd spends zero."""
+    from counterproof.coordination import sentinel as S
+
+    patch_runtime(monkeypatch)
+    patch_window(monkeypatch)
+    session = OfflineSession.load(REPO_ROOT / "fixtures" / "h2" / "offline_positive.json")
+    sentinel = tmp_path / "sentinel.json"
+    o = opts(
+        tmp_path,
+        repo=demo_repo["path"],
+        base=demo_repo["base"],
+        head=demo_repo["head"],
+        live=True,
+        purpose="QUALIFYING",
+        sentinel_path=str(sentinel),
+    )
+    first_client = ReplayHttpClient(session)
+    first = O.run_coordination(o, http=first_client)
+    assert first.result in (T.AUTONOMOUS_SUCCESS, T.AUTONOMOUS_SUCCESS_WITH_RECOVERY)
+    assert [c[2] for c in first_client.calls].count(True) == 1
+
+    # The runner's own gate blocks the second invocation before anything happens.
+    decision = S.gate(sentinel, epoch="it-epoch", now=S.parse_timestamp(IN_WINDOW))
+    assert decision.blocked and decision.state == S.QUALIFYING
+    assert "same epoch" in decision.reason
+
+    second_client = ReplayHttpClient(session)
+    second = O.run_coordination(o, http=second_client)
+    assert second.result == T.HUMAN_INTERVENTION_REQUIRED  # a guard result, not a rerun
+    assert second.verdict == "INCONCLUSIVE"
+    assert "qualifying sentinel" in " ".join(second.notes).lower()
+    # zero network, zero attempts, zero spend
+    assert second_client.calls == []
+    assert second.metrics.get("counts", {}).get("payment_attempts", 0) == 0
+
+
+def test_offline_run_uses_isolated_state_and_leaves_production_untouched(
+    demo_repo, tmp_path, monkeypatch
+):
+    """Regression: a pytest run must never write /home/.../counterproof/state/."""
+    from counterproof.coordination import sentinel as S
+
+    patch_runtime(monkeypatch)
+    patch_window(monkeypatch)
+    session = OfflineSession.load(REPO_ROOT / "fixtures" / "h2" / "offline_positive.json")
+    monkeypatch.chdir(tmp_path)
+
+    repo_state = REPO_ROOT / "state" / "h2_coordination_complete.json"
+    before = repo_state.read_bytes() if repo_state.is_file() else None
+
+    o = opts(
+        tmp_path,
+        repo=demo_repo["path"],
+        base=demo_repo["base"],
+        head=demo_repo["head"],
+        live=True,
+        purpose="QUALIFYING",
+    )
+    o.sentinel_path = "state/h2_coordination_complete.json"  # the production default, cwd-relative
+    res = O.run_coordination(o, http=ReplayHttpClient(session))
+    assert res.result in (T.AUTONOMOUS_SUCCESS, T.AUTONOMOUS_SUCCESS_WITH_RECOVERY)
+
+    tmp_state = tmp_path / "state" / "h2_coordination_complete.json"
+    assert tmp_state.is_file(), "the run's state must land in the isolated cwd"
+    assert S.load(tmp_state).state == S.QUALIFYING
+    written = tmp_state.read_bytes()
+
+    # A validation run (no QUALIFYING purpose) must not touch the marker at all.
+    o2 = opts(
+        tmp_path,
+        repo=demo_repo["path"],
+        base=demo_repo["base"],
+        head=demo_repo["head"],
+        live=True,
+        purpose="VALIDATION",
+        out_root=str(tmp_path / "coord2"),
+        ledger_path=str(tmp_path / "l2.sqlite3"),
+    )
+    o2.sentinel_path = "state/h2_coordination_complete.json"
+    O.run_coordination(o2, http=ReplayHttpClient(session))
+    assert tmp_state.read_bytes() == written
+    assert not (tmp_path / "state" / "history").exists(), "nothing was archived"
+
+    after = repo_state.read_bytes() if repo_state.is_file() else None
+    assert after == before, "production state/h2_coordination_complete.json was modified"
+
+
+def test_qualifying_sentinel_survives_deletion_of_slot_and_blocks_via_gate(
+    demo_repo, tmp_path, monkeypatch
+):
+    """A present qualifying sentinel is what the timer checks; the ledger is the backstop."""
+    from counterproof.coordination import sentinel as S
+
+    patch_runtime(monkeypatch)
+    patch_window(monkeypatch)
+    session = OfflineSession.load(REPO_ROOT / "fixtures" / "h2" / "offline_positive.json")
+    sentinel = tmp_path / "sentinel.json"
+    o = opts(
+        tmp_path,
+        repo=demo_repo["path"],
+        base=demo_repo["base"],
+        head=demo_repo["head"],
+        live=True,
+        purpose="QUALIFYING",
+        sentinel_path=str(sentinel),
+    )
+    O.run_coordination(o, http=ReplayHttpClient(session))
+
+    # Remove the sentinel only: a retry must find the durable slot already released,
+    # confirm it through the ledger, and rewrite the same qualifying marker without
+    # a second send.
+    sentinel.unlink()
+    retry_client = ReplayHttpClient(session)
+    retry = O.run_coordination(o, http=retry_client)
+    assert retry.notes and "nothing was re-sent" in " ".join(retry.notes)
+    assert [c[2] for c in retry_client.calls].count(True) == 0
+    assert sentinel.is_file(), "the retry must re-derive and re-seal the marker"
+    doc = json.loads(sentinel.read_text())
+    assert doc["settlement"] == "CONFIRMED"
+    assert doc["settlement_source"] == "durable_ledger"
+    ok, failures = S.is_qualifying(doc, expected_epoch="it-epoch")
+    assert ok, failures

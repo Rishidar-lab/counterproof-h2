@@ -73,6 +73,15 @@ That is the whole remaining procedure. It performs exactly ONE purchase
 (≈0.01 test USDC, real money cost ≈ $0), uses the purchased intelligence for a
 real local verification, and seals an evidence bundle.
 
+There is also an armed one-shot systemd timer
+(`counterproof-h2-qualifying.timer`, `00:07 UTC`) which performs a *coordination*
+qualifying purchase once the window is open. It writes the qualifying sentinel; a
+later qualifying coordination invocation for the same epoch is then blocked with
+**zero** additional spend. (The manual `scripts/h2_run.sh` above is the separate
+`procure` path and does not consult that sentinel.) The pre-event validation
+marker is archived to `state/history/` and can never consume the slot — see
+[state/README.md](state/README.md).
+
 | | |
 |---|---|
 | ceiling per call | `per_call_cap_usdc: "0.01"` in `config/telegraph/sepolia.yaml` |

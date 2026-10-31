@@ -1,0 +1,15 @@
+{
+  "buyer_gas_required_wei": "0",
+  "calculated_not_guessed": true,
+  "gas_price_wei": 21,
+  "gas_units_assumed": 70000,
+  "margin_token_atomic": "2000",
+  "rationale": {
+    "buyer_gas": "0: the x402 'exact' scheme is settled by the facilitator, so the buyer only signs an EIP-3009 authorization and never submits a transaction",
+    "sponsor_gas": "one token-mint transaction at the observed gas price, times a 1.5 safety multiplier",
+    "token": "pinned per-call ceiling + 20% margin (dynamic pricing can quote above the miner floor; the ceiling is the maximum this run may ever pay)"
+  },
+  "required_token_atomic": "12000",
+  "schema": "cp-resource-requirements-v1",
+  "sponsor_gas_estimate_wei": "2205000"
+}

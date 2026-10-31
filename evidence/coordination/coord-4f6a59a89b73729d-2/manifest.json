@@ -1,0 +1,74 @@
+{
+  "artifact_count": 9,
+  "artifacts": [
+    {
+      "path": "REPORT.md",
+      "role": "report",
+      "sha256": "5d5f6a948deb906e486c686605ce36a281f7ca7289deb57dfc5c5ab0869b38df",
+      "size": 2295,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "autonomy_metrics.json",
+      "role": "metrics",
+      "sha256": "40315040757c3842fc64c88f638cca2245e7b65e09772587c1b79e97a7c13d71",
+      "size": 1769,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "coordination_intent.pre_binding.json",
+      "role": "intent-pre-binding",
+      "sha256": "a4d5d355eb54b896747dbbe4c2b0799dbbeb7807b16acf30e3c7f62c0273de13",
+      "size": 1303,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "coordination_trace.jsonl",
+      "role": "journal",
+      "sha256": "1fa70b7b2fe993605cbd24b5d2a253e708dcf8961a30479dcaada6cd0ffbf242",
+      "size": 4601,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "reconciliation.json",
+      "role": "reconciliation",
+      "sha256": "c680efb52445089cc31e1f986522df136d45c937ee6f75b4bfab0c67c92638fa",
+      "size": 1256,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "reconciliation_preview.json",
+      "role": "reconciliation-preview",
+      "sha256": "43bd83532d20ab0c3990090a28f7100e037cbf48cc08534a6fdc8ee0e879fc45",
+      "size": 1224,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "run_context.json",
+      "role": "run-context",
+      "sha256": "62026f05eb69d3545ae210715eccf90002c42c3205cf9f4ae266dccfc73421fc",
+      "size": 1056,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "verdict.json",
+      "role": "verdict",
+      "sha256": "bf831d253d6dc38f99e741570a9dc395e5b4d77507f4ce9bff59a0ef472cd256",
+      "size": 404,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "verification/result.json",
+      "role": "verification-verdict",
+      "sha256": "e5031fb80b3c6c48c6dcf9dced333a2b2a14da8be749597a6dd4c020b50e9f03",
+      "size": 73,
+      "trust": "TRUSTED"
+    }
+  ],
+  "git_commit": "e408a5785e9ed458501b903d5f9de336da120377",
+  "git_dirty": null,
+  "job_id": "coord-4f6a59a89b73729d",
+  "manifest_sha256": "e5f2d4802b38ed8a1db2b1a2bbd3495f62e751b60217482a5db8001dcaafa322",
+  "schema": "cp-job-evidence-manifest-v1",
+  "written_at": "2026-10-31T19:19:30Z"
+}

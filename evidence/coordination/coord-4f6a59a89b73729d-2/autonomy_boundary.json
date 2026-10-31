@@ -1,0 +1,11 @@
+{
+  "attempts": [],
+  "capability_required": "export COUNTERPROOF_ENABLE_REAL_PURCHASE=true",
+  "is_a_result": true,
+  "limitation": "IMPLEMENTATION",
+  "note": "an external system legitimately requires human interaction; this is recorded as a research result, not worked around",
+  "reason": "LIVE_GATE_CLOSED",
+  "recorded_at": "2026-10-31T19:19:30Z",
+  "schema": "cp-autonomy-boundary-v1",
+  "stage": "BROADCAST_GATE"
+}

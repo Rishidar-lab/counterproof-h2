@@ -1,0 +1,61 @@
+{
+  "autonomy_boundaries": [
+    {
+      "capability_required": "export COUNTERPROOF_ENABLE_REAL_PURCHASE=true"
+    }
+  ],
+  "coordination_id": "coord-4f6a59a89b73729d",
+  "coordination_result": "HUMAN_INTERVENTION_REQUIRED",
+  "counts": {
+    "actual_payments": 0,
+    "autonomous_transitions": 2,
+    "duplicate_payments": 0,
+    "events": 7,
+    "human_required_transitions": 1,
+    "payment_attempts": 0,
+    "reconciliation_mismatches": 0,
+    "recovery_attempts": 0,
+    "recovery_failures": 0,
+    "recovery_successes": 0,
+    "transitions": 3
+  },
+  "failure_classes": {
+    "HUMAN_DEPENDENCY": 2
+  },
+  "final_state": "EVIDENCE_FINALIZED",
+  "generated_at": "2026-10-31T19:19:30Z",
+  "human_interventions": [
+    {
+      "category": "OTHER",
+      "detail": "--live given but COUNTERPROOF_ENABLE_REAL_PURCHASE is not true",
+      "event": "LIVE_GATE_CLOSED",
+      "sequence": 3
+    },
+    {
+      "category": "OTHER",
+      "detail": "live gate closed",
+      "event": "STATE_AUTONOMY_BOUNDARY",
+      "sequence": 4
+    },
+    {
+      "category": "OTHER",
+      "detail": "stage=BROADCAST_GATE reason=LIVE_GATE_CLOSED",
+      "event": "AUTONOMY_BOUNDARY_RECORDED",
+      "sequence": 5
+    }
+  ],
+  "ratio_definition": "autonomous_transitions / total_transitions over journaled state changes; an experiment-specific engineering metric, not a measure of intelligence",
+  "schema": "cp-autonomy-metrics-v1",
+  "spend": {
+    "funding_gas_wei": "0",
+    "funding_provisioned_atomic": "0",
+    "note": "testnet only; no production revenue implied",
+    "purchase_atomic": "0"
+  },
+  "timing": {
+    "duration_seconds": 0.0,
+    "finished_at": "2026-10-31T19:19:30Z",
+    "started_at": "2026-10-31T19:19:30Z"
+  },
+  "transition_autonomy_ratio": 0.6666666666666666
+}

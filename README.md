@@ -143,7 +143,7 @@ purchased intelligence locally, reconciles intent vs settlement vs result, and s
 a hash-chained trace plus autonomy metrics.
 
 ```bash
-./scripts/h2_autonomous_coordination.sh --status   # sentinel + window
+./scripts/h2_autonomous_coordination.sh --status   # window + sentinel classification
 ./scripts/h2_autonomous_coordination.sh            # dry run against the live node
 ./scripts/h2_autonomous_coordination.sh --live     # ONE real testnet purchase
 ```

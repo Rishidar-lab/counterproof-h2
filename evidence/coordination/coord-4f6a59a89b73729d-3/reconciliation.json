@@ -1,0 +1,34 @@
+{
+  "authorization_hash": "sha256:5f84a56ef60aa9f1a42253ed88f246027a02e9fb6e740f75a928eaef57c5ff79",
+  "coordination_id": "coord-4f6a59a89b73729d",
+  "coordination_result": "INCONCLUSIVE",
+  "expected_amount": "10000",
+  "expected_network": "eip155:11155111",
+  "expected_provider": "5530",
+  "findings": [
+    "missing payment_observation.json",
+    "no provider_response.json (nothing delivered)"
+  ],
+  "intelligence_received": false,
+  "intent_hash": "sha256:6d341107da8351ae8c78d1f8e179f266de0269930679f40c2a47ea059a3abfdc",
+  "journal_chain_findings": [],
+  "local_verification": null,
+  "mismatches": [],
+  "observed_amount": null,
+  "observed_network": null,
+  "observed_provider": null,
+  "payment_status": "NOT_SUBMITTED",
+  "provider_claims": {
+    "bound_intent": "SECURITY_REVIEW_GENERAL",
+    "bound_provider": "5530",
+    "envelope_intent": null,
+    "envelope_provider": null,
+    "receipt_intent": null,
+    "receipt_provider": null
+  },
+  "provider_response_hash": null,
+  "reason": "dry run: quote validated and signed; nothing submitted",
+  "recomputed_from_evidence": true,
+  "reconciled_at": "2026-10-31T19:20:12Z",
+  "schema": "cp-coordination-reconciliation-v1"
+}

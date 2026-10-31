@@ -7,9 +7,11 @@ After=network-online.target
 
 [Service]
 Type=oneshot
-# no secrets are ever interpolated into the unit
+# no secrets are ever interpolated into the unit; no FORCE flag is needed for the
+# normal path — the sentinel alone decides whether this epoch is already consumed
 Environment=COUNTERPROOF_ENABLE_REAL_PURCHASE=true
+Environment=COUNTERPROOF_ACQUISITION_EPOCH=h2-qualifying-1
 WorkingDirectory=/home/parzival/counterproof
 ExecStart=/home/parzival/counterproof/scripts/h2_autonomous_coordination.sh --live
-# the script enforces: window guard, sentinel, ceilings, at-most-once
+# the script enforces: window guard, qualifying sentinel, ceilings, at-most-once
 TimeoutStartSec=1800
