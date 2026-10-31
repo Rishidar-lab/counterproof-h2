@@ -6,6 +6,22 @@ faucets require a browser.
 
 ---
 
+## Why the funding step could not be automated (checked, not assumed)
+
+Two faucet attempts were probed on 2026-10-31:
+
+* `sepolia-faucet.pk910.de` (PoW, no login): `POST /api/startSession` returns
+  `{"status":"failed","failedCode":"INVALID_CAPTCHA"}` — a custom captcha token is
+  required, produced by an in-browser script (`faucets.pk910.de/captcha/...`).
+* `faucet.quicknode.com`: the documented API path `api.faucet.quicknode.com/v1/faucet/*`
+  answered `403 Invalid Request`; the site's own `llms-full.txt` states
+  "Automated/bot requests (will be blocked by reCAPTCHA)".
+
+So the wallet stays unfunded until a browser is used once. Everything downstream of
+funding is automated.
+
+---
+
 ## The one action
 
 Fund the dedicated H2 testnet wallet with a little Sepolia ETH and 0.01+ test USDC.
