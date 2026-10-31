@@ -119,6 +119,67 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     ve.add_argument("graph", help="path to EVIDENCE_DAG.json")
     ve.add_argument("--json", action="store_true")
+
+    # ---- H2 procurement surface -------------------------------------------
+    d = sub.add_parser(
+        "doctor",
+        help="check runtime, profile, ledger, signer, sandbox and Telegraph reachability. "
+        "Spends nothing.",
+    )
+    d.add_argument("--profile", default="config/telegraph/sepolia.yaml")
+    d.add_argument("--ledger", default=None)
+    d.add_argument("--repo", default=None, help="optional target repo to check for a registry")
+    d.add_argument("--offline", action="store_true", help="skip the live discovery probe")
+    d.add_argument("--json", action="store_true")
+
+    pr = sub.add_parser(
+        "procure",
+        help="run ONE full Counterproof job: buy candidate intelligence, then independently "
+        "reproduce it locally. Dry run by default.",
+    )
+    pr.add_argument("--repo", required=True)
+    pr.add_argument("--base", required=True)
+    pr.add_argument("--head", required=True)
+    pr.add_argument(
+        "--claim",
+        required=True,
+        help="the software claim / bug report / security hypothesis under test",
+    )
+    pr.add_argument("--profile", default="config/telegraph/sepolia.yaml")
+    pr.add_argument("--out-root", default="evidence/jobs")
+    pr.add_argument("--live", action="store_true", help="release a real (testnet) payment")
+    pr.add_argument("--provider", default=None, help="pin a provider id (else profile priority)")
+    pr.add_argument("--intent", default=None, help="override the profile's intent preference")
+    pr.add_argument("--max-usdc", default=None, help="per-call ceiling override, e.g. 0.01")
+    pr.add_argument("--epoch", default=None, help="acquisition epoch (default epoch-1)")
+    pr.add_argument("--signer-env", default=None, help="env var holding the payer key")
+    pr.add_argument("--signer-file", default=None, help="file holding the payer key (outside git)")
+    pr.add_argument("--ephemeral-signer", action="store_true", help="throwaway in-memory key")
+    pr.add_argument("--sandbox", default="auto", choices=["auto", "docker", "bubblewrap"])
+    pr.add_argument("--ledger", default=None, help="ledger sqlite path")
+    pr.add_argument("--replay", default=None, help="offline session fixture (no network)")
+    pr.add_argument("--h2", action="store_true", help="also write the H2_RUN.md judge narrative")
+    pr.add_argument("--json", action="store_true")
+
+    vj = sub.add_parser(
+        "verify-job",
+        help="offline: recompute every artifact hash and re-derive the verdict from evidence.",
+    )
+    vj.add_argument("dir")
+    vj.add_argument("--json", action="store_true")
+
+    lg = sub.add_parser("ledger", help="show the durable payment ledger (no wallet needed)")
+    lg.add_argument("--ledger", default="evidence/ledger/payments.sqlite3")
+    lg.add_argument("--json", action="store_true")
+
+    dm = sub.add_parser(
+        "demo",
+        help="offline end-to-end demo over a frozen session: spends nothing, needs no network.",
+    )
+    dm.add_argument("--out-root", default="evidence/demo")
+    dm.add_argument("--repo", default=None, help="demo repository path (built if absent)")
+    dm.add_argument("--keep-repo", action="store_true")
+    dm.add_argument("--json", action="store_true")
     return p
 
 
@@ -385,11 +446,9 @@ def cmd_telegraph_probe(args: argparse.Namespace) -> int:
 
 
 def cmd_verify_evidence(args: argparse.Namespace) -> int:
-    from pathlib import Path as _Path
-
     from counterproof.evidence.dag import verify_graph
 
-    gp = _Path(args.graph)
+    gp = Path(args.graph)
     try:
         graph = json.loads(gp.read_text(encoding="utf-8"))
     except Exception as exc:
@@ -431,6 +490,206 @@ def cmd_verify_evidence(args: argparse.Namespace) -> int:
     return 0 if not findings else 1
 
 
+PROCURE_EXIT = {"CONFIRMED": 0, "INCONCLUSIVE": 10, "REJECTED": 20, "ERROR": 30}
+
+
+def cmd_doctor(args: argparse.Namespace) -> int:
+    from counterproof.doctor import doctor_json, render, run_doctor
+
+    report = run_doctor(
+        profile_path=args.profile,
+        ledger_path=args.ledger,
+        target_repo=args.repo,
+        do_network=not args.offline,
+    )
+    print(doctor_json(report) if args.json else render(report))
+    return 0 if not report.failed else 2
+
+
+def cmd_procure(args: argparse.Namespace) -> int:
+    from counterproof.procure import ProcureError, ProcureOptions, procure
+
+    opts = ProcureOptions(
+        repo=args.repo,
+        base=args.base,
+        head=args.head,
+        claim=args.claim,
+        profile_path=args.profile,
+        out_root=args.out_root,
+        live=bool(args.live),
+        provider_pin=args.provider,
+        intent=args.intent,
+        max_usdc=args.max_usdc,
+        epoch=args.epoch,
+        signer_env=args.signer_env,
+        signer_file=args.signer_file,
+        sandbox=args.sandbox,
+        h2_label=bool(args.h2),
+        ledger_path=args.ledger,
+        ephemeral_signer=bool(args.ephemeral_signer),
+    )
+    http = None
+    if args.replay:
+        from counterproof.procurement.telegraph.offline import OfflineSession, ReplayHttpClient
+
+        http = ReplayHttpClient(OfflineSession.load(args.replay))
+    try:
+        result = procure(opts, http=http)
+    except ProcureError as exc:
+        print(f"counterproof: {exc}", file=sys.stderr)
+        return 2
+
+    if args.json:
+        print(json.dumps(result.summary(), indent=2, sort_keys=True))
+    else:
+        print(f"job       : {result.job_id}")
+        print(f"state     : {result.state}")
+        print(f"purchase  : {result.purchase_id}")
+        print(f"verdict   : {result.verdict} (about the purchased intelligence)")
+        print(f"patch     : {result.patch_effect}")
+        for n in result.notes:
+            print(f"  note: {n}")
+        print(f"evidence  : {result.job_dir}")
+        if result.manifest:
+            print(f"manifest  : sha256:{result.manifest.get('manifest_sha256')}")
+        print()
+        print(f"next: counterproof verify-job {result.job_dir}")
+    return PROCURE_EXIT.get(result.verdict or "ERROR", 2)
+
+
+def cmd_verify_job(args: argparse.Namespace) -> int:
+    from counterproof.evidence.jobbundle import verify_job_bundle
+
+    rep = verify_job_bundle(args.dir)
+    if args.json:
+        print(json.dumps(rep.as_dict(), indent=2, sort_keys=True))
+    else:
+        print(f"job                : {rep.job_id}")
+        print(f"artifacts checked  : {rep.checked}")
+        print(f"stored verdict     : {rep.stored_verdict}")
+        print(f"recomputed verdict : {rep.recomputed_verdict}")
+        if rep.findings:
+            print("findings           :")
+            for f in rep.findings:
+                print(f"  [TAMPER] {f}")
+        else:
+            print("findings           : none (every hash and the verdict recompute)")
+    return 0 if rep.ok else 1
+
+
+def cmd_ledger(args: argparse.Namespace) -> int:
+    from counterproof.procurement.telegraph.ledger import Ledger
+
+    led = Ledger(args.ledger)
+    if args.json:
+        print(json.dumps(led.export(), indent=2, sort_keys=True))
+    else:
+        b = led.budget_summary()
+        print(f"ledger     : {args.ledger}")
+        print(
+            f"epoch      : {b['wallet_epoch']}  reserved={b['reserved_atomic']}  consumed={b['consumed_atomic']}"
+        )
+        print(f"events ok  : {not led.verify_event_chain()}")
+        print(f"{'PURCHASE':<26} {'STATE':<22} {'AMOUNT':<8} PROVIDER")
+        for p in led.purchases():
+            print(
+                f"{p['purchase_id'][:24]:<26} {p['state']:<22} "
+                f"{p['amount_atomic'] or '-':<8} {p['provider'] or '-'}"
+            )
+    led.close()
+    return 0
+
+
+def cmd_demo(args: argparse.Namespace) -> int:
+    """Offline end-to-end demo: no network, no money, real code path."""
+    import subprocess as _sp
+
+    repo_root = Path(__file__).resolve().parents[2]
+    out_root = Path(args.out_root)
+    out_root.mkdir(parents=True, exist_ok=True)
+
+    repo = Path(args.repo) if args.repo else out_root / "_demo_repo"
+    if not (repo / ".git").is_dir():
+        _sp.run(
+            [sys.executable, str(repo_root / "fixtures" / "make_demo_repo.py"), str(repo)],
+            check=True,
+            capture_output=True,
+        )
+    revs = (
+        _sp.run(
+            ["git", "-C", str(repo), "rev-list", "--reverse", "HEAD"],
+            capture_output=True,
+            check=True,
+        )
+        .stdout.decode()
+        .split()
+    )
+    base, head = revs[0], revs[1]
+
+    from counterproof.procure import ProcureOptions, procure
+    from counterproof.procurement.telegraph.offline import OfflineSession, ReplayHttpClient
+
+    cases = [
+        ("positive", "fixtures/h2/offline_positive.json", "CONFIRMED", "REJECT"),
+        ("negative", "fixtures/h2/offline_negative.json", "REJECTED", "NO_EFFECT"),
+    ]
+    import os
+
+    os.environ.setdefault("COUNTERPROOF_ENABLE_REAL_PURCHASE", "true")
+    results = []
+    ok = True
+    for name, fixture, want_verdict, want_effect in cases:
+        session = OfflineSession.load(repo_root / fixture)
+        ledger = out_root / f"{name}" / "ledger.sqlite3"
+        opts = ProcureOptions(
+            repo=str(repo),
+            base=base,
+            head=head,
+            claim=(
+                "The refactor of _can_write silently allows anonymous and unknown principals "
+                "to write documents (AUTH_NO_ANONYMOUS_WRITE)."
+            ),
+            profile_path=str(repo_root / "config" / "telegraph" / "sepolia.yaml"),
+            out_root=str(out_root / name),
+            live=True,
+            sandbox="auto",
+            ephemeral_signer=True,
+            ledger_path=str(ledger),
+            epoch=f"demo-{name}",
+        )
+        try:
+            res = procure(opts, http=ReplayHttpClient(session))
+        except Exception as exc:
+            print(f"[{name}] FAILED to run: {exc!r}", file=sys.stderr)
+            ok = False
+            continue
+        good = res.verdict == want_verdict and res.patch_effect == want_effect
+        ok = ok and good
+        results.append(
+            {
+                "case": name,
+                "fixture": fixture,
+                "verdict": res.verdict,
+                "expected_verdict": want_verdict,
+                "patch_effect": res.patch_effect,
+                "expected_patch_effect": want_effect,
+                "evidence_dir": str(res.job_dir),
+                "matches_expectation": good,
+            }
+        )
+        print(
+            f"[{name}] verdict={res.verdict} patch={res.patch_effect} -> {'OK' if good else 'UNEXPECTED'}"
+        )
+
+    if args.json:
+        print(json.dumps({"cases": results, "ok": ok}, indent=2, sort_keys=True))
+    else:
+        print()
+        print("Offline demo (no network, no spend). Evidence written under", out_root)
+        print("A SYNTHETIC transport was used; the sandbox execution is real.")
+    return 0 if ok else 2
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
@@ -444,6 +703,16 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_telegraph_probe(args)
     if args.cmd == "verify-evidence":
         return cmd_verify_evidence(args)
+    if args.cmd == "doctor":
+        return cmd_doctor(args)
+    if args.cmd == "procure":
+        return cmd_procure(args)
+    if args.cmd == "verify-job":
+        return cmd_verify_job(args)
+    if args.cmd == "ledger":
+        return cmd_ledger(args)
+    if args.cmd == "demo":
+        return cmd_demo(args)
     parser.error(f"unknown command {args.cmd!r}")
     return 2
 

@@ -1,0 +1,107 @@
+{
+  "challenge": {
+    "accepts": [
+      {
+        "amount": "10000",
+        "asset": "0xcc194e1a843B658526D0D5C431f670028582Ae17",
+        "extra": {
+          "name": "USD Coin",
+          "version": "2"
+        },
+        "maxTimeoutSeconds": 60,
+        "network": "eip155:11155111",
+        "payTo": "0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b",
+        "scheme": "exact"
+      },
+      {
+        "amount": "10000",
+        "extra": {
+          "resource": "/v1/ask",
+          "signWith": "personal_sign (EIP-191)"
+        },
+        "network": "eip155:11155111",
+        "payTo": "0x3624eb012b5e998bb57b6be6c9cfc9c4bc5eb99b",
+        "scheme": "escrow"
+      }
+    ],
+    "error": "Payment required",
+    "resource": {
+      "description": "Payment required for LLM-routed inference.",
+      "mimeType": "application/json",
+      "url": "/v1/ask/5530"
+    },
+    "x402Version": 2
+  },
+  "label": "SYNTHETIC replayed session \u2014 provider proposes a reproducing counterexample",
+  "miners": [
+    {
+      "activation_status": "active",
+      "base_url": "https://telegraph-verity-intelligence-api.onrender.com",
+      "description": "Evidence-grounded intelligence provider (replayed descriptor).",
+      "endpoints": [
+        {
+          "description": "unified intent endpoint",
+          "method": "POST",
+          "path": "/v1/intent"
+        }
+      ],
+      "fee_address": "0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b",
+      "id": "5530",
+      "input_schema": {
+        "properties": {
+          "input": {
+            "type": "object"
+          },
+          "intent": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "intent",
+          "input"
+        ]
+      },
+      "kind": "miner",
+      "min_price_usdc": 10000,
+      "name": "Telegraph Verity Intelligence",
+      "protocol": "generic",
+      "slug": "telegraph-verity-intelligence",
+      "supported_intents": [
+        "SECURITY_REVIEW_GENERAL",
+        "CODE_REVIEW_GENERAL"
+      ],
+      "wallet_address": "0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b"
+    }
+  ],
+  "node_url": "https://devnode.telegraphprotocol.com",
+  "paid_headers": {
+    "x-telegraph-receipt": "eyJyZWNlaXB0X2hhc2giOiAiMHhhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiYWJhYmFiIiwgInJhaWwiOiAieDQwMiIsICJwYXllciI6ICIweDExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTEiLCAibWluZXIiOiAiNTUzMCIsICJpbnRlbnQiOiAiU0VDVVJJVFlfUkVWSUVXIiwgImFtb3VudF91dXNkYyI6ICIxMDAwMCIsICJlcG9jaF9pZCI6IDEsICJzZXR0bGVtZW50IjogIm9uY2hhaW4iLCAiY2hhaW4iOiAiZWlwMTU1OjExMTU1MTExIiwgInR4X2hhc2giOiAiMHhjZGNkY2RjZGNkY2RjZGNkY2RjZGNkY2RjZGNkY2RjZGNkY2RjZGNkY2RjZGNkY2RjZGNkY2RjZGNkY2RjZGNkIiwgInRpbWVzdGFtcCI6IDE3OTMyNTAwMDB9"
+  },
+  "paid_response": {
+    "answer": {
+      "counterexample": "```python\n\"\"\"Provider-proposed counterexample (replayed session).\n\nPasses at BASE (the guard rejects anonymous/unknown principals) and fails at HEAD\n(the refactor defaults absent principals to writer).\n\"\"\"\n\nimport pytest\n\nfrom authzsvc import DocumentStore, Forbidden\n\n\ndef test_anonymous_cannot_write_AUTH_NO_ANONYMOUS_WRITE():\n    store = DocumentStore()\n    for principal in (None, \"anonymous\", \"unknown-principal\"):\n        with pytest.raises(Forbidden):\n            store.write(principal, \"secret\", \"owned\")\n        assert store.read(\"secret\") is None\n```",
+      "issues": [
+        "CWE-862 Missing Authorization"
+      ],
+      "summary": "The refactor drops the explicit anonymous/unknown guard."
+    },
+    "confidence": 0.8,
+    "evidence": [
+      "authzsvc.py role lookup defaults to writer"
+    ],
+    "intent": "SECURITY_REVIEW",
+    "retrieved_at": "2026-10-31T12:50:00Z",
+    "uncertainty": [
+      "provider text is a hypothesis until reproduced"
+    ],
+    "verdict": "Needs changes"
+  },
+  "paid_status": 200,
+  "recorded_from": "devnode.telegraphprotocol.com contract observed 2026-10-31",
+  "schema": "cp-offline-session-v1",
+  "signal": {
+    "signal_hash": "0xefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefefef",
+    "synthetic": true
+  },
+  "synthetic": true
+}

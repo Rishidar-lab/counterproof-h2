@@ -1,0 +1,78 @@
+# Counterproof Telegraph profile — LIVE testnet, observed 2026-10-31.
+#
+# This file is a PIN, not documentation. Every field below was observed on the
+# live devnode and then frozen; a later challenge that disagrees is a STOP.
+#
+# Live drift recorded here: the devnode moved from Base Sepolia (eip155:84532,
+# USDC 0x036CbD…, payee 0x5a2324…), which the Phase-2/2.5 evidence captured, to
+# Ethereum Sepolia (eip155:11155111) with a test USDC and a new node payee.
+# Source: https://docs.telegraphprotocol.com/docs/using/x402-inference
+# Verified on-chain: the token's DOMAIN_SEPARATOR() equals the EIP-712 domain
+# separator computed from (domain_name, domain_version, chain_id, token).
+#
+# No secret lives in this file.
+
+schema: cp-telegraph-profile-v1
+name: sepolia
+label: "Ethereum Sepolia testnet — test USDC; no production revenue demonstrated"
+observed_at: "2026-10-31T12:45:00Z"
+notes: >-
+  Live devnode testnet profile. chain 11155111, test USDC, node payee pinned from
+  the observed 402. Token decimals 6, EIP-712 domain name/version observed in the
+  challenge `extra` and confirmed against the deployed token's DOMAIN_SEPARATOR().
+
+chain_id: 11155111
+network: "eip155:11155111"
+node_url: "https://devnode.telegraphprotocol.com"
+allowed_origins:
+  - "https://devnode.telegraphprotocol.com"
+
+token_address: "0xcc194e1a843B658526D0D5C431f670028582Ae17"
+token_symbol: "USDC"
+token_decimals: 6
+domain_name: "USD Coin"
+domain_version: "2"
+
+pay_to: "0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b"
+explorer_tx_prefix: "https://sepolia.etherscan.io/tx"
+rpc_url: "https://ethereum-sepolia-rpc.publicnode.com"
+finality: rpc_finalized_tag
+
+# Narrowest-first live intent preference. SECURITY_REVIEW_GENERAL is primary for
+# the shipped demonstration because the target change removes an authorization
+# guard and the provider's documented input for SECURITY_REVIEW is free-form
+# "code or configuration" — so the exact local artifact can be sent without
+# depending on a GitHub CI run.
+intent_preference:
+  - SECURITY_REVIEW_GENERAL
+  - CODE_REVIEW_GENERAL
+  - CODE_PATCH_VERIFY_GENERAL
+
+# Deterministic provider tie-break. 5530 is the only live SECURITY_REVIEW-capable
+# provider with a documented native contract; it is registered, active and at the
+# 0.01 USDC floor. Explicit ids only — never inferred.
+provider_priority:
+  - "5530"
+
+route_mappings:
+  - provider_id: "5530"
+    mapper: verity_intent_v1
+    endpoint: "/v1/intent"
+    intent_argument: SECURITY_REVIEW
+    notes: >-
+      POST {intent, input}. Called through the funded Engine direct route
+      /engine/v1/ask/5530 with the native form {method, endpoint, payload}.
+
+per_call_cap_usdc: "0.01"
+wallet_epoch_cap_usdc: "0.10"
+challenge_ttl_seconds: 60
+max_signing_lifetime_seconds: 120
+min_remaining_seconds: 10
+request_timeout_seconds: 30.0
+connect_timeout_seconds: 5.0
+catalogue_max_age_seconds: 300
+max_response_bytes: 1048576
+
+signer_env: COUNTERPROOF_PAYER_KEY
+ledger_path: evidence/ledger/payments.sqlite3
+purchase_mode_default: dry-run

@@ -96,6 +96,44 @@ jobs:
             --repo "$REPO" --base "$HEAD_SHA" --head "$DOCS" \
             --policy policies/default-v1.yaml --out "$RUNNER_TEMP/out2"
 
+      # ------------------------------------- H2 offline procure path (no money)
+      - name: Offline procure demo must CONFIRM one case and REJECT the other
+        run: |
+          OUT="$RUNNER_TEMP/cp-demo"
+          .venv/bin/counterproof demo --out-root "$OUT" --json > "$RUNNER_TEMP/demo.json"
+          .venv/bin/python - <<'PY'
+          import json
+          doc = json.load(open(__import__("os").environ["RUNNER_TEMP"] + "/demo.json"))
+          assert doc["ok"], doc
+          got = {c["case"]: (c["verdict"], c["patch_effect"]) for c in doc["cases"]}
+          assert got["positive"] == ("CONFIRMED", "REJECT"), got
+          assert got["negative"] == ("REJECTED", "NO_EFFECT"), got
+          print("demo cases behave as documented")
+          PY
+
+      - name: Sealed job bundles must re-verify offline with a recomputed verdict
+        run: |
+          for d in "$RUNNER_TEMP"/cp-demo/*/job-*; do
+            .venv/bin/counterproof verify-job "$d"
+          done
+
+      - name: Proof that purchased intelligence is what was executed
+        run: |
+          .venv/bin/python - <<'PY'
+          import glob, json, os
+          root = os.environ["RUNNER_TEMP"] + "/cp-demo/positive/job-*"
+          d = glob.glob(root)[0]
+          action = json.load(open(os.path.join(d, "verification/action.json")))
+          result = json.load(open(os.path.join(d, "verification/result.json")))
+          assert action["kind"] == "RUN_PYTEST_FILE"
+          assert action["pytest_sha256"] == result["action_sha256"], (action, result)
+          assert result["disposition"] == "REPRODUCED_CONTRADICTION"
+          print("the provider's bytes are the bytes that ran")
+          PY
+
+      - name: Durable ledger and job state machine invariants
+        run: .venv/bin/python -m pytest tests/unit/test_payment_ledger.py tests/unit/test_job_profile_extract.py -q
+
       # --------------------------------------------- claim-boundary guard
       - name: Forbidden independence vocabulary must be absent from source
         run: |

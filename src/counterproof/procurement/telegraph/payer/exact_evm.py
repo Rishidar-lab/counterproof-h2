@@ -111,19 +111,25 @@ class ExactEvmPayer:
         git_commit: str,
         now: int | None = None,
         nonce: bytes | None = None,
+        expected_chain_id: int | None = None,
+        expected_asset: str | None = None,
+        expected_domain: tuple[str, str] | None = None,
     ) -> PreparedPayment:
         if decision.status != AUTHORIZED or decision.selected is None:
             raise PayerError(f"cannot prepare payment: spend decision status is {decision.status}")
         accept = decision.selected
 
+        want_chain = expected_chain_id if expected_chain_id is not None else BASE_SEPOLIA_CHAIN_ID
+        want_asset = expected_asset if expected_asset is not None else EXPECTED_ASSET
+
         # Independent re-validation (defense in depth; never trust a single gate).
         chain_id = eip3009.chain_id_from_network(accept.network)
-        if chain_id != BASE_SEPOLIA_CHAIN_ID:
+        if chain_id != want_chain:
+            raise PayerError(f"refusing: chain {chain_id} is not the expected chain {want_chain}")
+        if accept.asset.lower() != want_asset.lower():
             raise PayerError(
-                f"refusing: chain {chain_id} is not Base Sepolia ({BASE_SEPOLIA_CHAIN_ID})"
+                f"refusing: asset {accept.asset} is not the expected token {want_asset}"
             )
-        if accept.asset.lower() != EXPECTED_ASSET.lower():
-            raise PayerError(f"refusing: asset {accept.asset} is not expected Base Sepolia USDC")
         amount = accept.amount_base_units()
         if amount != decision.amount_base_units:
             raise PayerError(
@@ -136,6 +142,11 @@ class ExactEvmPayer:
         version = str(accept.extra.get("version", ""))
         if not name or not version:
             raise PayerError("refusing: challenge extra lacks EIP-712 domain name/version")
+        if expected_domain is not None:
+            if (name, version) != expected_domain:
+                raise PayerError(
+                    f"refusing: domain {(name, version)!r} != pinned {expected_domain!r}"
+                )
 
         signer_addr = self.keys.address()
         auth = eip3009.build_authorization(
@@ -193,6 +204,7 @@ class ExactEvmPayer:
         }
         safe_metadata = {
             "signer_address": signer_addr,
+            "chain_id": chain_id,
             "challenge_digest": hash_json(_normalized_challenge(challenge, accept)),
             "signed_authorization_digest": hash_json(td_safe),
             "request_digest": hash_bytes(request_bytes),
@@ -203,6 +215,7 @@ class ExactEvmPayer:
             "recipient": accept.pay_to,
             "valid_after": auth.valid_after,
             "valid_before": auth.valid_before,
+            "nonce_hex": auth.nonce_hex,
             "nonce_sha256": hash_bytes(bytes.fromhex(auth.nonce_hex[2:])),
             "git_commit": git_commit,
             "run_id": run_id,

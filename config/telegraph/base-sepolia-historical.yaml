@@ -1,0 +1,57 @@
+# Counterproof Telegraph profile — HISTORICAL Base Sepolia (Phase 2 / 2.5 / U3).
+#
+# The Phase-2, Phase-2.5 and U3 dry-run evidence was captured against this
+# contract. The live devnode moved away from it (see config/telegraph/sepolia.yaml)
+# so this profile is retained to keep those historical artifacts interpretable.
+# It is NOT the default for new runs.
+
+schema: cp-telegraph-profile-v1
+name: base-sepolia-historical
+label: "Base Sepolia (historical Phase-2 capture; devnode has since moved)"
+observed_at: "2026-10-25T00:00:00Z"
+notes: "Captured in docs/u3-evidence/. Kept for historical interpretability only."
+
+chain_id: 84532
+network: "eip155:84532"
+node_url: "https://devnode.telegraphprotocol.com"
+allowed_origins:
+  - "https://devnode.telegraphprotocol.com"
+
+token_address: "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
+token_symbol: "USDC"
+token_decimals: 6
+domain_name: "USDC"
+domain_version: "2"
+
+pay_to: "0x5a2324aA18613FAD4e44bDF0d6c73Ec1f6D87ff8"
+explorer_tx_prefix: "https://sepolia.basescan.org/tx"
+rpc_url: "https://sepolia.base.org"
+finality: rpc_finalized_tag
+
+intent_preference:
+  - CODE_PATCH_VERIFY_GENERAL
+  - SECURITY_REVIEW_GENERAL
+  - CODE_REVIEW_GENERAL
+
+provider_priority:
+  - "901"
+
+route_mappings:
+  - provider_id: "901"
+    mapper: chat_v1
+    endpoint: "/chat"
+    notes: "Historical Phase-2 probe target (Telegraph Groq LPU Miner)."
+
+per_call_cap_usdc: "0.01"
+wallet_epoch_cap_usdc: "0.10"
+challenge_ttl_seconds: 60
+max_signing_lifetime_seconds: 120
+min_remaining_seconds: 10
+request_timeout_seconds: 30.0
+connect_timeout_seconds: 5.0
+catalogue_max_age_seconds: 300
+max_response_bytes: 1048576
+
+signer_env: COUNTERPROOF_PAYER_KEY
+ledger_path: evidence/ledger/payments.sqlite3
+purchase_mode_default: dry-run

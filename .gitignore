@@ -25,3 +25,15 @@ runs/
 
 # benchmark run bundles (large; contain absolute snapshot paths)
 benchmark/runs/
+
+# Secrets / local environment (never committed)
+.env
+.env.*
+!.env.example
+*.key
+wallet*.json
+
+# Counterproof local run state (evidence/h2 and evidence/demo ARE committed)
+evidence/jobs/
+evidence/ledger/
+evidence/target/
