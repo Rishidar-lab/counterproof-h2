@@ -1,0 +1,21 @@
+{
+  "limits": {
+    "cpu_time_s": 30,
+    "cpus": 1.0,
+    "fsize_bytes": 67108864,
+    "memory_bytes": 268435456,
+    "nofile": 256,
+    "output_cap_bytes": 1048576,
+    "pids_max": 128,
+    "tmp_size_bytes": 16777216,
+    "wall_timeout_s": 60.0,
+    "workspace_size_bytes": 67108864
+  },
+  "network_disabled": true,
+  "python": "3.12.3",
+  "sandbox_backend": "docker",
+  "sandbox_descriptor": {
+    "backend": "docker",
+    "image": "counterproof-sandbox:py3.12-pytest8.3.4"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "allow_broadcast": false,
+  "amount_base_units": 10000,
+  "asset": "0xcc194e1a843B658526D0D5C431f670028582Ae17",
+  "chain_id": 11155111,
+  "challenge_digest": "sha256:e1a797c858d36f892fbfe3a594fad4f53ac98eb436b942cb03bbca2d4af56782",
+  "git_commit": "66c2b5d68e613ae2e47a26d02ac873dc3d1f4ca3",
+  "network": "eip155:11155111",
+  "nonce_hex": "0x4b080525be9fce5a35f9c920d62a9fefbbf3e6ce2db2da597dc597815bd13a55",
+  "nonce_sha256": "sha256:118a9093a9a44b2e3fd8884813b4eb38e2f338041a7125be5057154e9a9da1b1",
+  "payment_signature_header_digest": "sha256:c00b07a8585e99a1fff19c6428470369db54d22e80cf205fa8e6a71cf764cf68",
+  "recipient": "0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b",
+  "request_digest": "sha256:6c2752c11299e9967fa9858c3d2fd77ca9446b9fb5fa9299cc06e335876d2b38",
+  "run_id": "sha256:7f2c7a0c324904db8c93f1939ce1fd55450eb94c2259b79ef6be9c0ac8b4e2fa",
+  "signed_authorization_digest": "sha256:b7d6e1205636b6714504968d0f579c245482b2fc1b93eb67cc7bb84c131280d4",
+  "signer_address": "0xeA426bDBfA2f10f95E56199C0360eBF254285254",
+  "valid_after": "0",
+  "valid_before": "1793451177"
+}

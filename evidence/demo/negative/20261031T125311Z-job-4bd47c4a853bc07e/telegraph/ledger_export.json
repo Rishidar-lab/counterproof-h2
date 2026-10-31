@@ -1,0 +1,140 @@
+{
+  "budget": {
+    "cap_atomic": 100000,
+    "consumed_atomic": "0",
+    "per_call_cap_atomic": 10000,
+    "remaining_atomic": "90000",
+    "reserved_atomic": "10000",
+    "wallet_epoch": "demo-negative"
+  },
+  "chain_findings": [],
+  "contract": "cp-payment-safety-v1",
+  "events": [
+    {
+      "at": "2026-10-31T12:53:11Z",
+      "event_hash": "sha256:b94a1a1ef13d714471084f521614ccbf74b1d8a8700bc3cf92b889d1de3296ac",
+      "from_state": null,
+      "prev_hash": null,
+      "purchase_id": "sha256:8f84c0c2a036ff03195c08f58605d7cb7167e851ad7965042f6b4315988df8e1",
+      "reason": "SLOT_CREATED",
+      "revision": 0,
+      "seq": 1,
+      "to_state": "UNINITIALIZED"
+    },
+    {
+      "at": "2026-10-31T12:53:11Z",
+      "event_hash": "sha256:33181832a69a1d41a5151ea91b6a0cce4a8919c8c253a17616cf0f270cf91285",
+      "from_state": "UNINITIALIZED",
+      "prev_hash": "sha256:b94a1a1ef13d714471084f521614ccbf74b1d8a8700bc3cf92b889d1de3296ac",
+      "purchase_id": "sha256:8f84c0c2a036ff03195c08f58605d7cb7167e851ad7965042f6b4315988df8e1",
+      "reason": "DISCOVERY_CAPTURED",
+      "revision": 1,
+      "seq": 2,
+      "to_state": "DISCOVERED"
+    },
+    {
+      "at": "2026-10-31T12:53:11Z",
+      "event_hash": "sha256:955830e17b3852e3c42f76b841152fed28338af0ae71bc77ccd2a59f4784887c",
+      "from_state": "DISCOVERED",
+      "prev_hash": "sha256:33181832a69a1d41a5151ea91b6a0cce4a8919c8c253a17616cf0f270cf91285",
+      "purchase_id": "sha256:8f84c0c2a036ff03195c08f58605d7cb7167e851ad7965042f6b4315988df8e1",
+      "reason": "402_CAPTURED",
+      "revision": 2,
+      "seq": 3,
+      "to_state": "CHALLENGE_RECEIVED"
+    },
+    {
+      "at": "2026-10-31T12:53:11Z",
+      "event_hash": "sha256:063f6e56fc9f080a958b8f393912b7bb8cfbef99b53b135baa03e05f86da28c9",
+      "from_state": "CHALLENGE_RECEIVED",
+      "prev_hash": "sha256:955830e17b3852e3c42f76b841152fed28338af0ae71bc77ccd2a59f4784887c",
+      "purchase_id": "sha256:8f84c0c2a036ff03195c08f58605d7cb7167e851ad7965042f6b4315988df8e1",
+      "reason": "CHALLENGE_VALIDATED",
+      "revision": 3,
+      "seq": 4,
+      "to_state": "CHALLENGE_VALIDATED"
+    },
+    {
+      "at": "2026-10-31T12:53:11Z",
+      "event_hash": "sha256:6f8985e57df75064a67eaa0abf7a664a0128aec7f69477f577ed7c5fe255fec9",
+      "from_state": "CHALLENGE_VALIDATED",
+      "prev_hash": "sha256:063f6e56fc9f080a958b8f393912b7bb8cfbef99b53b135baa03e05f86da28c9",
+      "purchase_id": "sha256:8f84c0c2a036ff03195c08f58605d7cb7167e851ad7965042f6b4315988df8e1",
+      "reason": "SIGNATURE_LOCALLY_VERIFIED",
+      "revision": 4,
+      "seq": 5,
+      "to_state": "AUTHORIZATION_CREATED"
+    },
+    {
+      "at": "2026-10-31T12:53:11Z",
+      "event_hash": "sha256:82f4d033114ec45087dea89814f50cf39ba7c4f8d7fb83b45a8348ccad35733f",
+      "from_state": "AUTHORIZATION_CREATED",
+      "prev_hash": "sha256:6f8985e57df75064a67eaa0abf7a664a0128aec7f69477f577ed7c5fe255fec9",
+      "purchase_id": "sha256:8f84c0c2a036ff03195c08f58605d7cb7167e851ad7965042f6b4315988df8e1",
+      "reason": "ATTEMPT_COMMITTED_BEFORE_SEND",
+      "revision": 5,
+      "seq": 6,
+      "to_state": "BROADCAST_ATTEMPTED"
+    },
+    {
+      "at": "2026-10-31T12:53:11Z",
+      "event_hash": "sha256:c42a220c2e88fcf973f4bc288fc751ae980880bdafee488c11bd6052c66bf422",
+      "from_state": "BROADCAST_ATTEMPTED",
+      "prev_hash": "sha256:82f4d033114ec45087dea89814f50cf39ba7c4f8d7fb83b45a8348ccad35733f",
+      "purchase_id": "sha256:8f84c0c2a036ff03195c08f58605d7cb7167e851ad7965042f6b4315988df8e1",
+      "reason": "DELIVERY_200_PENDING_RECONCILIATION",
+      "revision": 6,
+      "seq": 7,
+      "to_state": "SETTLEMENT_UNKNOWN"
+    }
+  ],
+  "exported_at": "2026-10-31T12:53:17Z",
+  "ledger_path_hash": "sha256:d0b7c33a1d2c9bd633f420a8efc38db58db0f71e8c6fbeba8d54488005cc8e4b",
+  "purchases": [
+    {
+      "acquisition_epoch": "demo-negative",
+      "amount_atomic": "10000",
+      "attempt_id": "sha256:967da9dd84c41fb19e9a5b3a3ec05a4fc1d2dae8a956e360552a58a74d4b987e",
+      "authorization_fingerprint": "sha256:d6c64429cd629a2a9ab7c471d1438487fe9443ea879f7b80106b2ca92e9ddfdb",
+      "authorizer": "0xce87747262c8d609f6ac101245927b3000e53e1e",
+      "base_sha": "0de56795dd380240aef737b3c6c6108d2244551c",
+      "chain": "eip155:11155111",
+      "challenge_fingerprint": "sha256:c73d3700cdd5add4712b0a317cea595749848ef554d991d1b1e940bb4f2134fd",
+      "created_at": "2026-10-31T12:53:11Z",
+      "head_sha": "3397dbdd7ad355e22afc2742dbc5aac69fa3b9cb",
+      "intent": "SECURITY_REVIEW_GENERAL",
+      "payee": "0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b",
+      "provider": "5530",
+      "purchase_id": "sha256:8f84c0c2a036ff03195c08f58605d7cb7167e851ad7965042f6b4315988df8e1",
+      "reason": "DELIVERY_200_PENDING_RECONCILIATION",
+      "repository_id": "root:0de56795dd380240aef737b3c6c6108d2244551c",
+      "request_fingerprint": "sha256:c4af23e1ef8c908581c25a162906c9701dc43cdc266f31db331d2646230d287c",
+      "resource_url": "https://devnode.telegraphprotocol.com/engine/v1/ask/5530",
+      "revision": 6,
+      "route": "verity_intent_v1",
+      "slot_id": "slot-0",
+      "state": "SETTLEMENT_UNKNOWN",
+      "token": "0xcc194e1a843B658526D0D5C431f670028582Ae17",
+      "updated_at": "2026-10-31T12:53:11Z",
+      "valid_after": 0,
+      "valid_before": 1793451251
+    }
+  ],
+  "schema": "cp-payment-ledger-export-v1",
+  "settlements": [
+    {
+      "authorization_log_index": null,
+      "block_hash": null,
+      "block_number": null,
+      "chain": "eip155:11155111",
+      "finality": "unestablished",
+      "nonce": "0xdfbd9250a52a049f804f6d1a1eed549c62f9c04de3254bb8e9a5222a9a7d3820",
+      "observed_at": "2026-10-31T12:53:12Z",
+      "purchase_id": "sha256:8f84c0c2a036ff03195c08f58605d7cb7167e851ad7965042f6b4315988df8e1",
+      "raw_observation_sha256": "sha256:e401b947fc0912dc5bdd894f78b08282945ad2c1b41c12e959435483e32504fc",
+      "status": "UNKNOWN",
+      "transfer_log_index": null,
+      "tx_hash": "0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+    }
+  ]
+}

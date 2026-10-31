@@ -1,0 +1,15 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_anonymous_cannot_write_AUTH_NO_ANONYMOUS_WRITE ______________
+
+    def test_anonymous_cannot_write_AUTH_NO_ANONYMOUS_WRITE():
+        store = DocumentStore()
+        for principal in (None, "anonymous", "unknown-principal"):
+>           with pytest.raises(Forbidden):
+E           Failed: DID NOT RAISE <class 'authzsvc.Forbidden'>
+
+cp_purchased_test.py:15: Failed
+------------------- generated xml file: /work/.cp_report.xml -------------------
+=========================== short test summary info ============================
+FAILED cp_purchased_test.py::test_anonymous_cannot_write_AUTH_NO_ANONYMOUS_WRITE
+1 failed in 0.03s
