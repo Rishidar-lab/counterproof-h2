@@ -196,16 +196,60 @@
       "revision": 16,
       "seq": 17,
       "to_state": "AUTHORIZATION_CREATED"
+    },
+    {
+      "at": "2026-10-31T13:01:50Z",
+      "event_hash": "sha256:498e283a7f437cdca6ca71a499ef17f890332158e2cb2f77da4cc5a9c0ff27da",
+      "from_state": "AUTHORIZATION_CREATED",
+      "prev_hash": "sha256:1fbc191e67dc09893cfcacf94c5495efa4a834e6ebb98670a80f6b4efe01bf31",
+      "purchase_id": "sha256:7f2c7a0c324904db8c93f1939ce1fd55450eb94c2259b79ef6be9c0ac8b4e2fa",
+      "reason": "CYCLE_RESTART: DISCOVERY_CAPTURED",
+      "revision": 17,
+      "seq": 18,
+      "to_state": "DISCOVERED"
+    },
+    {
+      "at": "2026-10-31T13:01:51Z",
+      "event_hash": "sha256:b65b67564c2dd16380e316e4d637172c850f100a034689cdf7ea0f28cfbc78b1",
+      "from_state": "DISCOVERED",
+      "prev_hash": "sha256:498e283a7f437cdca6ca71a499ef17f890332158e2cb2f77da4cc5a9c0ff27da",
+      "purchase_id": "sha256:7f2c7a0c324904db8c93f1939ce1fd55450eb94c2259b79ef6be9c0ac8b4e2fa",
+      "reason": "402_CAPTURED",
+      "revision": 18,
+      "seq": 19,
+      "to_state": "CHALLENGE_RECEIVED"
+    },
+    {
+      "at": "2026-10-31T13:01:51Z",
+      "event_hash": "sha256:84f4d20ad90925a3d26f2e43d3aa14065b3fd7d740725dfd72114fdd0724bbf7",
+      "from_state": "CHALLENGE_RECEIVED",
+      "prev_hash": "sha256:b65b67564c2dd16380e316e4d637172c850f100a034689cdf7ea0f28cfbc78b1",
+      "purchase_id": "sha256:7f2c7a0c324904db8c93f1939ce1fd55450eb94c2259b79ef6be9c0ac8b4e2fa",
+      "reason": "CHALLENGE_VALIDATED",
+      "revision": 19,
+      "seq": 20,
+      "to_state": "CHALLENGE_VALIDATED"
+    },
+    {
+      "at": "2026-10-31T13:01:51Z",
+      "event_hash": "sha256:34727a284c3c91dba0e07ae6d0d821e3fb3310cb40a7287d106d45f80266823d",
+      "from_state": "CHALLENGE_VALIDATED",
+      "prev_hash": "sha256:84f4d20ad90925a3d26f2e43d3aa14065b3fd7d740725dfd72114fdd0724bbf7",
+      "purchase_id": "sha256:7f2c7a0c324904db8c93f1939ce1fd55450eb94c2259b79ef6be9c0ac8b4e2fa",
+      "reason": "SIGNATURE_LOCALLY_VERIFIED",
+      "revision": 20,
+      "seq": 21,
+      "to_state": "AUTHORIZATION_CREATED"
     }
   ],
-  "exported_at": "2026-10-31T12:51:57Z",
+  "exported_at": "2026-10-31T13:01:51Z",
   "ledger_path_hash": "sha256:3abc813b6239c264590bd6f476301b653813130337c51871edf3432d3b8fbfa3",
   "purchases": [
     {
       "acquisition_epoch": "epoch-1",
       "amount_atomic": "10000",
       "attempt_id": null,
-      "authorization_fingerprint": "sha256:b7d6e1205636b6714504968d0f579c245482b2fc1b93eb67cc7bb84c131280d4",
+      "authorization_fingerprint": "sha256:26e936f30516ca9ce7414708895890c7694eba1d46e1b023d055656c662433be",
       "authorizer": "0xea426bdbfa2f10f95e56199c0360ebf254285254",
       "base_sha": "0de56795dd380240aef737b3c6c6108d2244551c",
       "chain": "eip155:11155111",
@@ -220,14 +264,14 @@
       "repository_id": "root:0de56795dd380240aef737b3c6c6108d2244551c",
       "request_fingerprint": "sha256:59f4d9ed3be56318be87817a14f27ee22b50d0e0773901b078dce24360d9e9ad",
       "resource_url": "https://devnode.telegraphprotocol.com/engine/v1/ask/5530",
-      "revision": 16,
+      "revision": 20,
       "route": "verity_intent_v1",
       "slot_id": "slot-0",
       "state": "AUTHORIZATION_CREATED",
       "token": "0xcc194e1a843B658526D0D5C431f670028582Ae17",
-      "updated_at": "2026-10-31T12:51:57Z",
+      "updated_at": "2026-10-31T13:01:51Z",
       "valid_after": 0,
-      "valid_before": 1793451177
+      "valid_before": 1793451771
     }
   ],
   "schema": "cp-payment-ledger-export-v1",

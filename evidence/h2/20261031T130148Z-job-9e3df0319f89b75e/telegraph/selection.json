@@ -123,7 +123,7 @@
   ],
   "discovery": {
     "catalogue_count": 1875,
-    "catalogue_sha256": "sha256:914aae008c6401bb42da4796b14f00760880179c05d9f1529832271067e05386",
+    "catalogue_sha256": "sha256:683c52f31755027c03c21a9a8914d6fc0c29a6b878c1d6dd85b6f2ccaf6ac50d",
     "http_status": 200,
     "url": "https://devnode.telegraphprotocol.com/api/miners"
   },
@@ -142,5 +142,5 @@
     "slug": "telegraph-verity-intelligence"
   },
   "schema": "cp-selection-v1",
-  "selected_at": "2026-10-31T12:51:56Z (profile priority, then advertised price, then provider id)"
+  "selected_at": "2026-10-31T13:01:50Z (profile priority, then advertised price, then provider id)"
 }

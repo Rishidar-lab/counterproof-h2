@@ -69,11 +69,15 @@ does not attempt to prove the token's semantics against a malicious token.
   (`intelligence/extract.py`): depth ≤8, ≤256 strings, ≤256 KiB per string,
   at most 16 candidate blocks. Only *fenced python blocks containing `def test`*
   become executable.
-* The provider cannot choose the interpreter, argv, working directory, module
-  path or policy — those are fixed by the runner.
+* The provider's payload **is arbitrary Python** executed by pytest inside the
+  sandbox: it may import stdlib, create files in the snapshot, and spawn
+  subprocesses *inside* the sandbox. It cannot choose the interpreter, the argv,
+  the working directory, the module path or the policy — those are fixed.
 * Execution happens in the existing sandbox: no network, cleared environment,
   read-only host, tmpfs work dir, wall-clock and output caps, and (docker)
   cgroup memory/PID limits.
+* Static preflight (`candidates/preflight.py`) is a cheap *pre*-check only; the
+  sandbox is the boundary. Obfuscated payloads are demonstrated to pass preflight.
 * The provider's `verdict`/`confidence` are recorded and then ignored by the
   decision function (`evidence/jobbundle.derive_verdict` consults only the
   locally produced disposition).

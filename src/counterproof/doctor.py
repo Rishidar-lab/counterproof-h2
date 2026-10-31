@@ -129,7 +129,7 @@ def run_doctor(
         key = os.environ.get(env_name)
         sig_file = None
         if not key and profile.signer_file:
-            p = Path(profile.signer_file)
+            p = Path(profile.signer_file).expanduser()
             if p.is_file():
                 key = p.read_text().strip().splitlines()[0]
                 sig_file = str(p)
@@ -137,11 +137,29 @@ def run_doctor(
             try:
                 from counterproof.procurement.telegraph.payer.eip3009 import address_from_key
 
-                r.add(
-                    "signer",
-                    OK,
-                    f"address {address_from_key(key)} (from {sig_file or '$' + env_name})",
-                )
+                addr = address_from_key(key)
+                r.add("signer", OK, f"address {addr} (from {sig_file or '$' + env_name})")
+                if profile.rpc_url:
+                    from counterproof.procurement.telegraph.settlement import token_balance
+
+                    bal = token_balance(
+                        rpc_url=profile.rpc_url, token=profile.token_address, address=addr
+                    )
+                    need = profile.per_call_cap_atomic()
+                    if bal is None:
+                        r.add(
+                            "balance", WARN, "test-USDC balance unavailable (RPC)", critical=False
+                        )
+                    elif bal >= need:
+                        r.add("balance", OK, f"{bal} base units (>= {need} needed for one call)")
+                    else:
+                        r.add(
+                            "balance",
+                            WARN,
+                            f"{bal} base units of test USDC — fund for a live run "
+                            "(scripts/h2_wallet.sh --fund-cmd)",
+                            critical=False,
+                        )
             except Exception as exc:
                 r.add("signer", FAIL, f"key present but unusable: {exc}")
         else:

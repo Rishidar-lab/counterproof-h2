@@ -177,8 +177,9 @@ def _require_live_flags(profile: TelegraphProfile, opts: ProcureOptions) -> list
     ):
         reasons.append("--live requires COUNTERPROOF_ENABLE_REAL_PURCHASE=true (default is false)")
     env_name = opts.signer_env or profile.signer_env
+    sig_file = opts.signer_file or profile.signer_file
     have_key = bool(opts.ephemeral_signer) or (
-        Path(opts.signer_file).is_file() if opts.signer_file else bool(os.environ.get(env_name))
+        Path(sig_file).expanduser().is_file() if sig_file else bool(os.environ.get(env_name))
     )
     if not have_key:
         reasons.append(f"no signer key: set ${env_name}, or pass --signer-file <path outside git>")
@@ -194,6 +195,24 @@ def procure(
     opts: ProcureOptions, *, http: HttpClient | None = None, payer: Any | None = None
 ) -> ProcureResult:
     profile = load_profile(opts.profile_path)
+    if opts.max_usdc:
+        # An explicit per-call ceiling may only TIGHTEN the profile pin. It is part
+        # of the effective profile, so its hash covers the decision.
+        from dataclasses import replace as _replace
+        from decimal import Decimal, InvalidOperation
+
+        try:
+            cap = Decimal(opts.max_usdc)
+        except InvalidOperation as exc:  # pragma: no cover
+            raise ProcureError(f"--max-usdc {opts.max_usdc!r} is not a decimal") from exc
+        if cap <= 0:
+            raise ProcureError("--max-usdc must be positive")
+        if cap > profile.per_call_cap_usdc:
+            raise ProcureError(
+                f"--max-usdc {cap} exceeds the profile ceiling {profile.per_call_cap_usdc}; "
+                "tighten the profile or raise its cap deliberately"
+            )
+        profile = _replace(profile, per_call_cap_usdc=cap)
     profile_hash = profile.profile_hash()
     http = http or UrllibHttpClient()
     limits = opts.limitations or SandboxLimits()
@@ -268,19 +287,26 @@ def procure(
     if payer is None:
         from counterproof.procurement.telegraph.payer.exact_evm import ExactEvmPayer, KeyProvider
 
+        sig_file = opts.signer_file or profile.signer_file
         if opts.ephemeral_signer:
             signer_key_provider = KeyProvider.ephemeral_throwaway()
-        elif opts.signer_file:
-            key = Path(opts.signer_file).read_text(encoding="utf-8").strip().splitlines()[0]
+        elif sig_file:
+            key = Path(sig_file).expanduser().read_text(encoding="utf-8").strip().splitlines()[0]
             signer_key_provider = KeyProvider(runtime_key=key)
         else:
             signer_key_provider = KeyProvider(env_var=opts.signer_env or profile.signer_env)
         payer = ExactEvmPayer(signer_key_provider, allow_broadcast=opts.live)
 
     keys_attr = getattr(payer, "keys", None)
-    signer_address: str = (
-        keys_attr.address() if keys_attr is not None else str(payer.signer_address())  # type: ignore[union-attr]
-    )
+    try:
+        signer_address: str = (
+            keys_attr.address() if keys_attr is not None else str(payer.signer_address())  # type: ignore[union-attr]
+        )
+    except Exception as exc:  # a missing/unusable key must not be a traceback
+        raise ProcureError(
+            f"signer key unusable ({type(exc).__name__}: {exc}); set "
+            f"${profile.signer_env}, pass --signer-file, or use --ephemeral-signer"
+        ) from exc
     purchase_id = L.logical_purchase_id(
         acquisition_epoch=epoch,
         chain_id=profile.chain_id,
@@ -304,6 +330,54 @@ def procure(
 
     machine.move(J.INTENT_SELECTED, f"intent {intent} selected from profile preference")
 
+    writer.add_json("job.json", job.as_dict(), role="job")
+    writer.add("patch/patch.diff", patch.patch_bytes, role="patch", trust="UNTRUSTED")
+    if registry_bytes:
+        writer.add("evidence/registry/invariants.yaml", registry_bytes, role="registry")
+
+    def _fail(exc: BaseException) -> ProcureResult:
+        """A clean, evidence-carrying failure instead of a traceback.
+
+        A refusal by *policy or protocol validation* is not an infrastructure
+        error: nothing was bought and nothing failed to run, so it is
+        INCONCLUSIVE. Transport/protocol breakage is ERROR.
+        """
+        from counterproof.procurement.telegraph.service import SelectionError, ValidationError
+
+        reason = f"{type(exc).__name__}: {exc}"
+        policy_refusal = isinstance(exc, ValidationError | SelectionError)
+        if machine.state not in J.TERMINAL:
+            if policy_refusal and machine.state in (
+                J.PAYMENT_REQUIRED,
+                J.PAYMENT_AUTHORIZED,
+                J.PROVIDER_SELECTED,
+            ):
+                machine.move(J.INCONCLUSIVE, reason)
+            else:
+                machine.move(J.FAILED, reason)
+        verdict = J.INCONCLUSIVE_VERDICT if machine.state == J.INCONCLUSIVE else J.ERROR
+        writer.add_json(
+            "verification/result.json",
+            {"ran": False, "disposition": None, "reason": reason},
+            role="verification-result",
+        )
+        return _finalize_failed(
+            writer=writer,
+            machine=machine,
+            job=job,
+            job_dir=job_dir,
+            ledger=ledger,
+            profile=profile,
+            window=window,
+            patch=patch,
+            primary_ref=primary_ref,
+            registry=registry,
+            notes=notes + [reason],
+            reason_codes=["PROCURE_REFUSED" if policy_refusal else "PROCURE_FAILED"],
+            verdict=verdict,
+            h2_label=opts.h2_label,
+        )
+
     # ---- 4. build the brief (the *only* thing that crosses to the provider)
     changed = _changed_files(opts.repo, patch.base_sha, patch.head_sha)
     base_files = {f: (_show(opts.repo, patch.base_sha, f) or "") for f in changed}
@@ -322,24 +396,23 @@ def procure(
     machine.move(J.DISCOVERY_STARTED, "discovery start")
 
     # ---- 5. prepare: discovery -> 402 -> validate -> reserve -> sign
-    prepared = prepare_purchase(
-        profile=profile,
-        ledger=ledger,
-        http=http,
-        payer=payer,
-        purchase_id=purchase_id,
-        intent=intent,
-        prompt=prompt,
-        provider_pin=opts.provider_pin,
-        timeout=profile.request_timeout_seconds,
-        machine=machine,
-    )
+    try:
+        prepared = prepare_purchase(
+            profile=profile,
+            ledger=ledger,
+            http=http,
+            payer=payer,
+            purchase_id=purchase_id,
+            intent=intent,
+            prompt=prompt,
+            provider_pin=opts.provider_pin,
+            timeout=profile.request_timeout_seconds,
+            machine=machine,
+        )
+    except Exception as exc:  # network down, drift, malformed challenge, ...
+        return _fail(exc)
 
     # ---- write evidence produced so far (dry run included)
-    writer.add_json("job.json", job.as_dict(), role="job")
-    writer.add("patch/patch.diff", patch.patch_bytes, role="patch", trust="UNTRUSTED")
-    if registry_bytes:
-        writer.add("evidence/registry/invariants.yaml", registry_bytes, role="registry")
     writer.add_json("telegraph/selection.json", prepared.selection.as_evidence(), role="selection")
     writer.add(
         "telegraph/request.json",
@@ -480,7 +553,10 @@ def procure(
         )
 
     machine.move(J.PAYMENT_SUBMITTED, "durable attempt committed; releasing the signed header")
-    released = release_purchase(ledger=ledger, prepared=prepared, http=http)
+    try:
+        released = release_purchase(ledger=ledger, prepared=prepared, http=http)
+    except Exception as exc:  # pragma: no cover - transport dependent
+        return _fail(exc)
     outcome = released.outcome
     notes.extend(released.notes)
 
@@ -800,6 +876,87 @@ def _check_signal(
     return evidence
 
 
+def _finalize_failed(
+    *,
+    writer: JobBundleWriter,
+    machine: J.JobMachine,
+    job: Any,
+    job_dir: Path,
+    ledger: L.Ledger,
+    profile: TelegraphProfile,
+    window: str,
+    patch: Any,
+    primary_ref: str,
+    registry: dict[str, Any],
+    notes: list[str],
+    reason_codes: list[str],
+    verdict: str,
+    h2_label: bool = False,
+) -> ProcureResult:
+    """Seal a bundle for a job that failed before/around the purchase."""
+    ledger_export = ledger.export()
+    writer.add_json("telegraph/ledger_export.json", ledger_export, role="ledger")
+    verdict_doc = {
+        "schema": "cp-job-verdict-v1",
+        "job_id": job.job_id,
+        "verdict": verdict,
+        "verdict_reason": notes[-1] if notes else "procurement failed",
+        "verdict_is_about": "the PURCHASED INTELLIGENCE, not the patch",
+        "patch_effect": "NO_EFFECT",
+        "reason_codes": reason_codes,
+        "disposition": None,
+        "provider_claims": None,
+        "wrote_at": utc_now_iso(),
+    }
+    writer.add_json("verdict.json", verdict_doc, role="verdict")
+    writer.add_json("evidence/state_transitions.json", machine.as_evidence(), role="state-machine")
+    run_context = {
+        "schema": "cp-h2-run-context-v1",
+        "utc_now": utc_now_iso(),
+        "event_window": window,
+        "event_window_start_utc": EVENT_WINDOW_START.isoformat(),
+        "event_window_end_utc": EVENT_WINDOW_END.isoformat(),
+        "live": profile.name,
+        "chain": profile.network,
+        "testnet": profile.chain_id != 8453,
+        "git_commit": profile.provenance_commit(),
+        "git_dirty": _git_dirty(str(Path(__file__).resolve().parents[1])),
+        "profile_hash": profile.profile_hash(),
+        "base_sha": patch.base_sha,
+        "head_sha": patch.head_sha,
+        "patch_hash": patch.patch_hash,
+        "primary_property_ref": primary_ref,
+        "registry_refs": sorted(registry.keys()),
+        "evidence_dir": str(job_dir),
+        "purchase_id": "",
+        "notes": notes,
+    }
+    writer.add_json("run_context.json", run_context, role="run-context")
+    writer.add(
+        "README.md",
+        _readme_text(run_context, verdict_doc, None, None).encode(),
+        role="readme",
+    )
+    if h2_label:
+        writer.add(
+            "H2_RUN.md",
+            _h2_text(run_context, verdict_doc, None, None, ledger_export).encode(),
+            role="h2-narrative",
+        )
+    manifest = writer.flush()
+    return ProcureResult(
+        job_id=job.job_id,
+        job_dir=job_dir,
+        state=machine.state,
+        verdict=verdict,
+        patch_effect="NO_EFFECT",
+        purchase_id="",
+        manifest=manifest,
+        notes=notes,
+        reasons=reason_codes,
+    )
+
+
 def _finalize(
     *,
     writer: JobBundleWriter,
@@ -913,6 +1070,10 @@ def _finalize(
     )
 
 
+def job_id_fallback(run_context: dict[str, Any]) -> str:
+    return str(run_context.get("evidence_dir", ".")).rsplit("-", 1)[-1]
+
+
 def _readme_text(
     run_context: dict[str, Any],
     verdict: dict[str, Any],
@@ -920,7 +1081,7 @@ def _readme_text(
     outcome: Any,
 ) -> str:
     lines = [
-        f"# Counterproof job {run_context['purchase_id'][:24]}",
+        f"# Counterproof job {run_context.get('purchase_id', '')[:24] or job_id_fallback(run_context)}",
         "",
         f"- generated : {run_context['utc_now']}",
         f"- event window: **{run_context['event_window']}**",

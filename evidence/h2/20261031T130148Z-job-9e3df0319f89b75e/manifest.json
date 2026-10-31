@@ -4,7 +4,7 @@
     {
       "path": "README.md",
       "role": "readme",
-      "sha256": "945038efaa17b2b0c259e521b8283658a69fca24d76446475af7367cae199680",
+      "sha256": "0a9ef3195c9e950a7ddc02983af097f6c09e548374a3e9e82040a2a31a63cada",
       "size": 1136,
       "trust": "TRUSTED"
     },
@@ -18,14 +18,14 @@
     {
       "path": "evidence/state_transitions.json",
       "role": "state-machine",
-      "sha256": "11f62f699e54ef27e16a668c9ee83234c865fde4cf03a5220f0b2c4c623a3b53",
+      "sha256": "7040644f74c125a71c8e3b9c90d711aad63403fb48ab817569dd873890913ab7",
       "size": 1905,
       "trust": "TRUSTED"
     },
     {
       "path": "job.json",
       "role": "job",
-      "sha256": "280051548f342157609739178d194972b33ab3b5611cebff7e40f7145f3181cf",
+      "sha256": "b07031638cdcd987dbff5e737e4971fd573bd89b70103e32a20eda4ea769fbb0",
       "size": 1740,
       "trust": "TRUSTED"
     },
@@ -39,14 +39,14 @@
     {
       "path": "profile/profile.redacted.json",
       "role": "protocol-profile",
-      "sha256": "a1c0c40b5203cc1dec8cb0ed10964824776d530d90bf83b6a342a3258d206a5d",
-      "size": 1442,
+      "sha256": "675a4f28212894f7682cabbf87cd80d87241c20d4cf3efb8a9a2aeb2210dfab9",
+      "size": 1441,
       "trust": "TRUSTED"
     },
     {
       "path": "run_context.json",
       "role": "run-context",
-      "sha256": "d7979ac2e4be3f0bcf97fc5d729037525f0cccf9acd70ae71c7e1708a77a03fd",
+      "sha256": "eb844cc8581d87dcbcc343298155b3f76699c398c50fc6776132e4ee4a706acc",
       "size": 1309,
       "trust": "TRUSTED"
     },
@@ -60,14 +60,14 @@
     {
       "path": "telegraph/ledger_export.json",
       "role": "ledger",
-      "sha256": "ad52e42ecec92f84875181535bd776204582f2d74b086669636c7475829af089",
-      "size": 10182,
+      "sha256": "754104b33f0ed8600dfc7cb00f6d39cee480378b3a0ebf2e7afebd0d6a19b3b2",
+      "size": 12160,
       "trust": "TRUSTED"
     },
     {
       "path": "telegraph/payment.safe.json",
       "role": "authorization-secret-free",
-      "sha256": "fc95882e7e97c3718b56b2bc3306ae5f668f501c4868d7d62b8776b7b218e72f",
+      "sha256": "a9f9c1df9585a15350298b1045e8bcce0d5c3199a49f22bbf94158febf31887c",
       "size": 1091,
       "trust": "TRUSTED"
     },
@@ -95,14 +95,14 @@
     {
       "path": "telegraph/selection.json",
       "role": "selection",
-      "sha256": "09a855e6c87e9895b6eda99b601bfd55790ff0f96b14802d9e0bb4a587f41937",
+      "sha256": "4f00379749fe7b4040450c0ed474cac68c7000c96ba314a78d989b0d9f8a0efe",
       "size": 3575,
       "trust": "TRUSTED"
     },
     {
       "path": "verdict.json",
       "role": "verdict",
-      "sha256": "61e36e9175febdd09882768c145fa19179552c0bea637e6e083ba23853d8dfaf",
+      "sha256": "334b2517f246c579f93a7094b51d33fe412db0fa45a6d67ea2d2dac349d98f43",
       "size": 594,
       "trust": "TRUSTED"
     },
@@ -114,10 +114,10 @@
       "trust": "TRUSTED"
     }
   ],
-  "git_commit": "66c2b5d68e613ae2e47a26d02ac873dc3d1f4ca3",
+  "git_commit": "0879b825d8690a3503dcfa0b67cdfcebda1258c1",
   "git_dirty": null,
   "job_id": "job-9e3df0319f89b75e",
-  "manifest_sha256": "e1b2a40f40486473f35ec598419fca65d23f86bb293f74f0055f5746a198a0c2",
+  "manifest_sha256": "b850d31ff3d577755de994d2a6b98b5eeb7b9f96d6a3b96b52f7ccb22c77f88b",
   "schema": "cp-job-evidence-manifest-v1",
-  "written_at": "2026-10-31T12:51:57Z"
+  "written_at": "2026-10-31T13:01:51Z"
 }

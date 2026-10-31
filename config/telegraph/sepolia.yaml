@@ -74,5 +74,8 @@ catalogue_max_age_seconds: 300
 max_response_bytes: 1048576
 
 signer_env: COUNTERPROOF_PAYER_KEY
+# Documented location of the dedicated H2 test key (outside the repository).
+# scripts/h2_wallet.sh creates it; ~ is expanded.
+signer_file: ~/.secrets/counterproof-h2.sepolia.key
 ledger_path: evidence/ledger/payments.sqlite3
 purchase_mode_default: dry-run

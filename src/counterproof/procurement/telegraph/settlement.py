@@ -144,6 +144,22 @@ class JsonRpc:
             return None
 
 
+def token_balance(*, rpc_url: str, token: str, address: str, timeout: float = 5.0) -> int | None:
+    """balanceOf(address) via eth_call. Read-only preflight; never settlement proof."""
+    rpc = JsonRpc(rpc_url, timeout=timeout)
+    data = "0x70a08231" + "000000000000000000000000" + address.lower().removeprefix("0x")
+    try:
+        v = rpc.call("eth_call", [{"to": token, "data": data}, "latest"])
+    except RpcError:
+        return None
+    if not isinstance(v, str) or len(v) < 3:
+        return None
+    try:
+        return int(v, 16)
+    except ValueError:
+        return None
+
+
 def _topic_addr(topic: str) -> str:
     return "0x" + topic[-40:].lower()
 

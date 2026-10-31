@@ -160,3 +160,68 @@ def test_a_new_epoch_is_a_new_slot(demo_repo, tmp_path, sandbox_backend):
     b = run_case("positive", demo_repo, tmp_path, epoch="e2", ledger=ledger)
     assert a.purchase_id != b.purchase_id
     assert b.verdict == "CONFIRMED"  # a deliberate repurchase sends again
+
+
+def test_ceiling_refusal_is_inconclusive_and_sends_nothing(demo_repo, tmp_path, sandbox_backend):
+    """The quote is fine, the ceiling is not: refuse BEFORE any submission."""
+    session = OfflineSession.load(FIXTURES / "offline_positive.json")
+    client = ReplayHttpClient(session)
+    opts = ProcureOptions(
+        repo=demo_repo["path"],
+        base=demo_repo["base"],
+        head=demo_repo["head"],
+        claim=CLAIM,
+        profile_path=str(PROFILE),
+        out_root=str(tmp_path / "cap"),
+        live=True,
+        max_usdc="0.001",  # the fixture quotes 0.01
+        ledger_path=str(tmp_path / "cap.sqlite3"),
+        epoch="cap",
+        reconcile=False,
+    )
+    res = procure(opts, http=client, payer=_payer())
+    assert res.verdict == "INCONCLUSIVE"
+    assert "PROCURE_REFUSED" in res.reasons
+    assert res.patch_effect == "NO_EFFECT"
+    # only the unsigned 402 request happened; the paid retry never did
+    assert [c[2] for c in client.calls] == [False, False]  # discovery + unsigned ask
+    assert (res.job_dir / "verification/result.json").is_file()
+    assert (res.job_dir / "manifest.json").is_file()
+
+
+class BrokenClient:
+    """Transport that fails after the slot exists."""
+
+    def __init__(self):
+        self.calls = 0
+
+    def request(self, method, url, *, headers=None, body=None, timeout=20.0):
+        self.calls += 1
+        raise TimeoutError("simulated network stall")
+
+
+def test_transport_failure_seals_an_error_bundle(demo_repo, tmp_path, sandbox_backend):
+    opts = ProcureOptions(
+        repo=demo_repo["path"],
+        base=demo_repo["base"],
+        head=demo_repo["head"],
+        claim=CLAIM,
+        profile_path=str(PROFILE),
+        out_root=str(tmp_path / "down"),
+        live=True,
+        ledger_path=str(tmp_path / "down.sqlite3"),
+        epoch="down",
+    )
+    res = procure(opts, http=BrokenClient(), payer=_payer())
+    assert res.verdict == "ERROR"
+    assert res.state == "FAILED"
+    verdict = json.loads((res.job_dir / "verdict.json").read_text())
+    assert verdict["verdict"] == "ERROR"
+    # the durable slot records the abort, and no attempt was ever committed
+    from counterproof.procurement.telegraph.ledger import Ledger
+
+    led = Ledger(tmp_path / "down.sqlite3")
+    events = led.events()
+    assert events[-1]["to_state"] == "FAILED_FINAL"
+    assert not any(e["to_state"] == "BROADCAST_ATTEMPTED" for e in events)
+    led.close()

@@ -39,7 +39,7 @@
   "rpc_url_has_credentials": false,
   "schema": "cp-telegraph-profile-v1",
   "signer_env": "COUNTERPROOF_PAYER_KEY",
-  "signer_file_set": false,
+  "signer_file_set": true,
   "token_address": "0xcc194e1a843b658526d0d5c431f670028582ae17",
   "token_decimals": 6,
   "token_symbol": "USDC",
