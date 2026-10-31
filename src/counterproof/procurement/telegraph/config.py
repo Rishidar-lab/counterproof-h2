@@ -102,6 +102,9 @@ class TelegraphProfile:
     max_signing_lifetime_seconds: int = 120
     min_remaining_seconds: int = 10
     request_timeout_seconds: float = 30.0
+    #: The PAID request waits for facilitator + miner; it needs a longer bound than
+    #: an unpaid challenge, and a slow read must not be mistaken for "nothing was paid".
+    paid_request_timeout_seconds: float = 90.0
     connect_timeout_seconds: float = 5.0
     catalogue_max_age_seconds: int = 300
     max_response_bytes: int = 1_048_576
@@ -196,6 +199,7 @@ class TelegraphProfile:
             "max_signing_lifetime_seconds": self.max_signing_lifetime_seconds,
             "min_remaining_seconds": self.min_remaining_seconds,
             "request_timeout_seconds": self.request_timeout_seconds,
+            "paid_request_timeout_seconds": self.paid_request_timeout_seconds,
             "catalogue_max_age_seconds": self.catalogue_max_age_seconds,
         }
 
@@ -308,6 +312,7 @@ def load_profile(path: str | Path) -> TelegraphProfile:
         max_signing_lifetime_seconds=int(_s(doc, "max_signing_lifetime_seconds", 120)),
         min_remaining_seconds=int(_s(doc, "min_remaining_seconds", 10)),
         request_timeout_seconds=float(_s(doc, "request_timeout_seconds", 30.0)),
+        paid_request_timeout_seconds=float(_s(doc, "paid_request_timeout_seconds", 90.0)),
         connect_timeout_seconds=float(_s(doc, "connect_timeout_seconds", 5.0)),
         catalogue_max_age_seconds=int(_s(doc, "catalogue_max_age_seconds", 300)),
         max_response_bytes=int(_s(doc, "max_response_bytes", 1_048_576)),

@@ -69,6 +69,8 @@ challenge_ttl_seconds: 60
 max_signing_lifetime_seconds: 120
 min_remaining_seconds: 10
 request_timeout_seconds: 30.0
+# The paid call waits on facilitator + miner; a slow read must not look like "unpaid".
+paid_request_timeout_seconds: 90.0
 connect_timeout_seconds: 5.0
 catalogue_max_age_seconds: 300
 max_response_bytes: 1048576

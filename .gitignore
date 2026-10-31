@@ -36,4 +36,6 @@ wallet*.json
 # Counterproof local run state (evidence/h2 and evidence/demo ARE committed)
 evidence/jobs/
 evidence/ledger/
+evidence/coordination/ledger.sqlite3*
+evidence/coordination/*.sqlite3-*
 evidence/target/

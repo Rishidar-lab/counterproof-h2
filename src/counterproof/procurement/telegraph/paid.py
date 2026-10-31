@@ -150,6 +150,32 @@ class PaidOutcome:
     def delivered(self) -> bool:
         return self.response_status == 200
 
+    @property
+    def transport_failed(self) -> bool:
+        return self.response_status == 0
+
+    @classmethod
+    def transport_failure(cls, *, request_sha256: str, error: str) -> PaidOutcome:
+        """The signature was released but the read failed.
+
+        Not "unpaid": the ledger keeps the attempt and reconciliation must decide.
+        """
+        return cls(
+            request_sha256=request_sha256,
+            response_status=0,
+            response_sha256=hash_bytes(b""),
+            response_size=0,
+            response_headers=[],
+            response_bytes=b"",
+            payment_response=ReceiptClaim("payment-response", NOT_PROVIDED, None, None, None),
+            telegraph_receipt=ReceiptClaim("x-telegraph-receipt", NOT_PROVIDED, None, None, None),
+            safe_headers={},
+            notes=[
+                f"transport failure after release: {error}",
+                "the authorization may have settled; reconcile before any retry",
+            ],
+        )
+
     def as_evidence(self) -> dict[str, object]:
         return {
             "request_sha256": self.request_sha256,

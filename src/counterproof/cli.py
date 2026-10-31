@@ -174,6 +174,50 @@ def _build_parser() -> argparse.ArgumentParser:
     lg.add_argument("--ledger", default="evidence/ledger/payments.sqlite3")
     lg.add_argument("--json", action="store_true")
 
+    co = sub.add_parser(
+        "coordinate",
+        help="run the autonomous coordination experiment (fund -> negotiate -> pay -> observe "
+        "-> verify -> reconcile). Dry by default.",
+    )
+    co.add_argument("--repo", default=None, help="required unless --reconcile is used")
+    co.add_argument("--base", default=None)
+    co.add_argument("--head", default=None)
+    co.add_argument("--claim", default=None)
+    co.add_argument("--profile", default="config/telegraph/sepolia.yaml")
+    co.add_argument("--out-root", default="evidence/coordination")
+    co.add_argument(
+        "--purpose",
+        default="DRY_RUN",
+        choices=["DRY_RUN", "VALIDATION", "QUALIFYING"],
+        help="QUALIFYING is the event-window purchase; VALIDATION is a real pre-event one",
+    )
+    co.add_argument("--live", action="store_true", help="release a real testnet payment")
+    co.add_argument("--no-fund", action="store_true", help="skip the funding ladder")
+    co.add_argument("--no-faucets", action="store_true", help="do not probe faucet APIs")
+    co.add_argument("--provider", default=None)
+    co.add_argument("--intent", default=None)
+    co.add_argument("--epoch", default=None)
+    co.add_argument("--signer-file", default=None)
+    co.add_argument("--signer-env", default=None)
+    co.add_argument("--sponsor-file", default=None)
+    co.add_argument("--sponsor-env", default=None)
+    co.add_argument("--sandbox", default="auto", choices=["auto", "docker", "bubblewrap"])
+    co.add_argument("--ledger", default=None)
+    co.add_argument("--json", action="store_true")
+    co.add_argument(
+        "--reconcile",
+        metavar="DIR",
+        default=None,
+        help="offline: recompute a previous coordination bundle's reconciliation",
+    )
+    co.add_argument("--report", action="store_true", help="print the generated REPORT.md")
+    co.add_argument(
+        "--reobserve",
+        metavar="DIR",
+        default=None,
+        help="offline: re-observe a sealed bundle's payment later (writes a late revision)",
+    )
+
     dm = sub.add_parser(
         "demo",
         help="offline end-to-end demo over a frozen session: spends nothing, needs no network.",
@@ -579,6 +623,105 @@ def cmd_verify_job(args: argparse.Namespace) -> int:
     return 0 if rep.ok else 1
 
 
+COORDINATION_EXIT = {
+    "AUTONOMOUS_SUCCESS": 0,
+    "AUTONOMOUS_SUCCESS_WITH_RECOVERY": 0,
+    "PARTIAL_AUTONOMY": 10,
+    "INCONCLUSIVE": 10,
+    "COORDINATION_FAILED": 20,
+    "HUMAN_INTERVENTION_REQUIRED": 30,
+}
+
+
+def cmd_coordinate(args: argparse.Namespace) -> int:
+    from counterproof.coordination.reconciliation import reconcile_directory
+
+    if args.reobserve:
+        from counterproof.coordination.reconciliation import reobserve
+        from counterproof.procurement.telegraph.config import load_profile
+
+        profile = load_profile(args.profile)
+        out = reobserve(args.reobserve, profile=profile)
+        print(
+            json.dumps(out, indent=2, sort_keys=True)
+            if args.json
+            else (
+                f"verdict : {out['verdict']}\nreason  : {out['reason']}\n"
+                f"tx      : {out.get('tx_hash')}\n"
+                f"written : {Path(args.reobserve) / 'RECONCILIATION.late.json'}"
+            )
+        )
+        return 0 if out["verdict"] == "CONFIRMED_UNDER_POLICY" else 1
+
+    if args.reconcile:
+        rec = reconcile_directory(args.reconcile)
+        print(
+            json.dumps(rec.as_evidence(), indent=2, sort_keys=True)
+            if args.json
+            else (
+                f"result    : {rec.coordination_result}\n"
+                f"reason    : {rec.reason}\n"
+                f"payment   : {rec.payment_status}\n"
+                f"mismatches: {rec.mismatches or 'none'}\n"
+                f"findings  : {rec.findings or 'none'}"
+            )
+        )
+        return (
+            0
+            if rec.coordination_result in ("AUTONOMOUS_SUCCESS", "AUTONOMOUS_SUCCESS_WITH_RECOVERY")
+            else 1
+        )
+
+    from counterproof.coordination.orchestrator import CoordinationOptions, run_coordination
+
+    opts = CoordinationOptions(
+        repo=args.repo,
+        base=args.base,
+        head=args.head,
+        claim=args.claim,
+        profile_path=args.profile,
+        out_root=args.out_root,
+        purpose=args.purpose,
+        live=bool(args.live),
+        fund=not args.no_fund,
+        provider_pin=args.provider,
+        intent=args.intent,
+        epoch=args.epoch,
+        signer_file=args.signer_file,
+        signer_env=args.signer_env,
+        sponsor_file=args.sponsor_file,
+        sponsor_env=args.sponsor_env,
+        sandbox=args.sandbox,
+        ledger_path=args.ledger,
+        probe_faucets=not args.no_faucets,
+    )
+    result = run_coordination(opts)
+    if args.json:
+        print(json.dumps(result.summary(), indent=2, sort_keys=True))
+    else:
+        s = result.summary()
+        print(
+            f"coordination : {s['coordination_id']}  purpose={s['purpose'] if 'purpose' in s else opts.purpose}"
+        )
+        print(f"state        : {s['state']}")
+        print(f"result       : {s['coordination_result']}")
+        print(f"verdict      : {s['verdict']} (about the purchased intelligence)")
+        print(f"patch effect : {s['patch_effect']}")
+        print(f"manifest     : sha256:{s['manifest_sha256']}")
+        print(f"evidence     : {s['evidence_dir']}")
+        if s.get("metrics"):
+            print(f"metrics      : {json.dumps(s['metrics'], sort_keys=True)}")
+        for n in s.get("notes", []):
+            print(f"  note: {n}")
+        print()
+        print(f"next: counterproof verify-job {s['evidence_dir']}")
+        print(f"      counterproof coordinate --reconcile {s['evidence_dir']}")
+    if args.report:
+        print()
+        print((Path(result.directory) / "REPORT.md").read_text(encoding="utf-8"))
+    return COORDINATION_EXIT.get(result.result, 2)
+
+
 def cmd_ledger(args: argparse.Namespace) -> int:
     from counterproof.procurement.telegraph.ledger import Ledger
 
@@ -717,6 +860,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_ledger(args)
     if args.cmd == "demo":
         return cmd_demo(args)
+    if args.cmd == "coordinate":
+        return cmd_coordinate(args)
     parser.error(f"unknown command {args.cmd!r}")
     return 2
 

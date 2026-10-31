@@ -144,6 +144,64 @@ class JsonRpc:
             return None
 
 
+def find_authorization_tx(
+    *,
+    rpc_url: str,
+    token: str,
+    authorizer: str,
+    nonce: str,
+    from_block: int,
+    max_span: int = 50_000,
+    timeout: float = 8.0,
+) -> dict[str, Any] | None:
+    """Bounded read-only log search for OUR authorization, when no tx hash was captured.
+
+    Searches for the token's ``AuthorizationUsed(authorizer, nonce)`` log within a
+    bounded window. This is what makes a lost HTTP response recoverable: the
+    payment can be re-derived from chain state alone.
+    """
+    rpc = JsonRpc(rpc_url, timeout=timeout)
+    topic = "0x" + "0" * 24 + authorizer.lower().removeprefix("0x")
+    try:
+        head = int(str(rpc.call("eth_blockNumber")), 16)
+    except RpcError as exc:
+        return {"status": "UNKNOWN", "reason": f"head unavailable: {exc}"}
+    start = max(0, int(from_block))
+    if head - start > max_span:
+        start = head - max_span
+    try:
+        logs = rpc.call(
+            "eth_getLogs",
+            [
+                {
+                    "address": token,
+                    "fromBlock": hex(start),
+                    "toBlock": "latest",
+                    "topics": [AUTHORIZATION_USED_TOPIC, topic, nonce.lower()],
+                }
+            ],
+        )
+    except RpcError as exc:
+        return {"status": "UNKNOWN", "reason": f"log search failed: {exc}"}
+    if not isinstance(logs, list) or not logs:
+        return {
+            "status": "NOT_FOUND",
+            "reason": "no AuthorizationUsed log in the scanned window",
+            "scanned_from_block": start,
+            "scanned_to_block": head,
+        }
+    log = logs[0]
+    return {
+        "status": "FOUND",
+        "tx_hash": str(log.get("transactionHash")),
+        "block_number": int(str(log.get("blockNumber")), 16),
+        "log_index": int(str(log.get("logIndex")), 16),
+        "scanned_from_block": start,
+        "scanned_to_block": head,
+        "recovered_without_response": True,
+    }
+
+
 def token_balance(*, rpc_url: str, token: str, address: str, timeout: float = 5.0) -> int | None:
     """balanceOf(address) via eth_call. Read-only preflight; never settlement proof."""
     rpc = JsonRpc(rpc_url, timeout=timeout)
@@ -181,6 +239,8 @@ class SettlementObservation:
     authorization_log_index: int | None = None
     transfer_log_index: int | None = None
     finality: str = "unestablished"
+    head: int | None = None
+    confirmations: int | None = None
     fields: dict[str, Any] = field(default_factory=dict)
 
     def as_evidence(self) -> dict[str, Any]:
@@ -193,6 +253,8 @@ class SettlementObservation:
             "authorization_log_index": self.authorization_log_index,
             "transfer_log_index": self.transfer_log_index,
             "finality": self.finality,
+            "head": self.head,
+            "confirmations": self.confirmations,
             "fields": self.fields,
         }
 
@@ -209,8 +271,17 @@ def verify_settlement(
     tx_hash: str,
     timeout: float = 5.0,
     observation: RpcObservation | None = None,
+    allow_depth_finality: bool = False,
+    min_confirmations: int = 2,
 ) -> SettlementObservation:
-    """Fail-closed reconciliation of ONE purchase against ONE transaction."""
+    """Fail-closed reconciliation of ONE purchase against ONE transaction.
+
+    ``allow_depth_finality`` widens the finality rule from "at/below the RPC's
+    finalized head" to "included with >= min_confirmations". Sepolia's finalized
+    tag lags inclusion by ~2 epochs (~13 minutes), so an immediate check cannot use
+    it; when the wider rule is used the mode is recorded in the observation and the
+    result is still called CONFIRMED_UNDER_POLICY, never "irreversible".
+    """
     rpc = JsonRpc(rpc_url, timeout=timeout, observation=observation)
     try:
         cid = rpc.chain_id()
@@ -244,23 +315,47 @@ def verify_settlement(
     if block_number is None or not isinstance(block_hash, str):
         return SettlementObservation(UNKNOWN, "receipt lacks block identity", tx_hash=tx_hash)
 
-    try:
-        head = rpc.finality_head()
-    except RpcError as exc:
-        return SettlementObservation(UNKNOWN, f"finalized head unavailable: {exc}", tx_hash=tx_hash)
-    if head is None:
-        return SettlementObservation(
-            UNKNOWN, "RPC exposes no finalized head; not downgrading to a confirmation count"
-        )
-    head_number, _head_hash = head
-    if block_number > head_number:
-        return SettlementObservation(
-            UNKNOWN,
-            f"receipt block {block_number} is above finalized head {head_number}",
-            tx_hash=tx_hash,
-            block_number=block_number,
-            block_hash=block_hash,
-        )
+    # ---- finality: strict ("finalized tag") or widened ("depth"), never "irreversible"
+    confirmations: int | None = None
+    finality_mode = "finalized_head"
+    if allow_depth_finality:
+        try:
+            live_head = int(str(rpc.call("eth_blockNumber")), 16)
+        except RpcError as exc:
+            return SettlementObservation(UNKNOWN, f"live head unavailable: {exc}", tx_hash=tx_hash)
+        confirmations = live_head - block_number
+        finality_mode = f"depth_{min_confirmations}_confirmations"
+        if confirmations < min_confirmations:
+            return SettlementObservation(
+                UNKNOWN,
+                f"only {confirmations} confirmation(s) < policy minimum {min_confirmations}",
+                tx_hash=tx_hash,
+                block_number=block_number,
+                block_hash=block_hash,
+                confirmations=confirmations,
+                head=live_head,
+            )
+    else:
+        try:
+            head = rpc.finality_head()
+        except RpcError as exc:
+            return SettlementObservation(
+                UNKNOWN, f"finalized head unavailable: {exc}", tx_hash=tx_hash
+            )
+        if head is None:
+            return SettlementObservation(
+                UNKNOWN, "RPC exposes no finalized head; not downgrading to a confirmation count"
+            )
+        head_number, _head_hash = head
+        if block_number > head_number:
+            return SettlementObservation(
+                UNKNOWN,
+                f"receipt block {block_number} is above finalized head {head_number}",
+                tx_hash=tx_hash,
+                block_number=block_number,
+                block_hash=block_hash,
+            )
+        confirmations = head_number - block_number
 
     auth_idx: int | None = None
     xfer_idx: int | None = None
@@ -307,20 +402,21 @@ def verify_settlement(
 
     return SettlementObservation(
         SETTLED,
-        "finalized receipt with matching AuthorizationUsed and Transfer logs",
+        f"receipt with matching AuthorizationUsed and Transfer logs (finality: {finality_mode})",
         tx_hash=tx_hash,
         block_number=block_number,
         block_hash=block_hash,
         authorization_log_index=auth_idx,
         transfer_log_index=xfer_idx,
-        finality="finalized_head_verified",
+        finality=finality_mode,
         fields={
             "token": token.lower(),
             "authorizer": want_from,
             "payee": want_to,
             "amount_atomic": str(amount_atomic),
             "nonce": nonce.lower(),
-            "finalized_head": head_number,
+            "finality_mode": finality_mode,
+            "confirmations": confirmations,
             "token_logs_examined": seen_token_logs,
         },
     )

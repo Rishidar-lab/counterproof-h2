@@ -1,0 +1,15 @@
+# Counterproof H2 — one-shot qualifying purchase at the event window.
+# Install:  scripts/h2_install_timer.sh     (user-level, no root)
+[Unit]
+Description=Counterproof H2 qualifying coordination run (one-shot, testnet only)
+Documentation=file:///home/parzival/counterproof/docs/COORDINATION_RESULTS.md
+After=network-online.target
+
+[Service]
+Type=oneshot
+# no secrets are ever interpolated into the unit
+Environment=COUNTERPROOF_ENABLE_REAL_PURCHASE=true
+WorkingDirectory=/home/parzival/counterproof
+ExecStart=/home/parzival/counterproof/scripts/h2_autonomous_coordination.sh --live
+# the script enforces: window guard, sentinel, ceilings, at-most-once
+TimeoutStartSec=1800

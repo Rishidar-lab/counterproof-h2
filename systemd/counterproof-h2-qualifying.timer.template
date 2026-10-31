@@ -1,0 +1,15 @@
+# Fires shortly after the event window opens (2026-11-01T00:00:00Z) and retries
+# hourly until the sentinel exists. Persistent=true catches up a missed window.
+[Unit]
+Description=Counterproof H2 qualifying purchase timer
+
+[Timer]
+OnCalendar=*-*-* 00:07:00 UTC
+# a failed run retries every 2 hours; the sentinel stops it once it succeeded
+OnUnitInactiveSec=2h
+Persistent=true
+AccuracySec=30s
+Unit=counterproof-h2-qualifying.service
+
+[Install]
+WantedBy=timers.target

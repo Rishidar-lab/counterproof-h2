@@ -648,23 +648,39 @@ def release_purchase(
         fields={"attempt_id": attempt_id},
         expected_state=L.AUTHORIZATION_CREATED,
     )
-    outcome = send_paid_once(
-        http,
-        method=prepared.method,
-        url=prepared.url,
-        headers=prepared.headers,
-        body=prepared.body,
-        payment_signature_header=prepared.prepared_payment.payment_signature_header,
-        timeout=prepared.profile.request_timeout_seconds,
-    )
+    # A transport failure here does NOT mean unpaid: the header was already released,
+    # so the caller must reconcile instead of re-sending.
+    try:
+        outcome = send_paid_once(
+            http,
+            method=prepared.method,
+            url=prepared.url,
+            headers=prepared.headers,
+            body=prepared.body,
+            payment_signature_header=prepared.prepared_payment.payment_signature_header,
+            timeout=prepared.profile.paid_request_timeout_seconds,
+        )
+    except Exception as exc:
+        from counterproof.evidence.hashing import hash_bytes as _hb
+        from counterproof.procurement.telegraph.paid import PaidOutcome as _PO
+
+        outcome = _PO.transport_failure(
+            request_sha256=_hb(prepared.body), error=f"{type(exc).__name__}: {exc}"
+        )
     if outcome.delivered:
         notes.append("200 delivered: settlement still requires independent chain evidence")
+    elif outcome.transport_failed:
+        notes.append("transport failed AFTER release: SETTLEMENT_UNKNOWN, do not re-send")
     else:
         notes.append(f"status {outcome.response_status}: SETTLEMENT_UNKNOWN until reconciled")
     ledger.transition(
         prepared.purchase_id,
         L.SETTLEMENT_UNKNOWN,
-        f"DELIVERY_{outcome.response_status}_PENDING_RECONCILIATION",
+        (
+            "DELIVERY_TRANSPORT_FAILURE_PENDING_RECONCILIATION"
+            if outcome.transport_failed
+            else f"DELIVERY_{outcome.response_status}_PENDING_RECONCILIATION"
+        ),
         expected_state=L.BROADCAST_ATTEMPTED,
     )
     return ReleaseResult(
