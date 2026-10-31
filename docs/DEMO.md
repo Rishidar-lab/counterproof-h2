@@ -43,8 +43,8 @@ away instead of being forwarded.
 Both bundles are then re-verified offline:
 
 ```bash
-.venv/bin/counterproof verify-job evidence/demo/positive/job-*
-.venv/bin/counterproof verify-job evidence/demo/negative/job-*
+.venv/bin/counterproof verify-job evidence/demo/positive/*-job-*
+.venv/bin/counterproof verify-job evidence/demo/negative/*-job-*
 ```
 
 ## 2. Dry run against the LIVE node

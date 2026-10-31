@@ -34,7 +34,7 @@ echo
 
 echo
 echo "== independently verify the sealed bundles (offline, recomputes the verdict) =="
-for d in "$OUT"/positive/job-* "$OUT"/negative/job-*; do
+for d in "$OUT"/positive/*-job-* "$OUT"/negative/*-job-*; do
   [ -d "$d" ] || continue
   echo "--- $d"
   "$REPO_ROOT/.venv/bin/counterproof" verify-job "$d"
