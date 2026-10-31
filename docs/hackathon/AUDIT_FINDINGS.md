@@ -87,7 +87,7 @@ the demo to the live run will notice the demo looks better. That is stated expli
 
 ---
 
-## H. Commit trail produced by this audit
+## G. Commit trail produced by this audit
 
 | Commit | Subject |
 |---|---|
@@ -98,6 +98,19 @@ the demo to the live run will notice the demo looks better. That is stated expli
 Nothing in the product code changed. The audited behaviour at `691c1da` is what the dossier describes.
 
 ---
+
+## H. A definitional precision, so a judge counting the trace gets the same number
+
+The metrics' `transitions` counter includes the journal's first event
+(`COORDINATION_CREATED`, `null → JOB_CREATED`) on top of the real state-machine moves, because the
+metric's published definition is *"…over journaled state changes"*. So validation-6 reports
+`transitions: 18` while the trace contains 17 `STATE_*` moves.
+
+Neither number is wrong; the ambiguity was implicit. **Fixed by stating it inline** in the dossier,
+next to the sequence, so a hand-count reproduces the published figure exactly.
+
+Not a defect in the metric: it is stable, transparent, and its ratio is unaffected (both numerator
+and denominator include the same bootstrap event).
 
 ## I. Verification commands used for this audit
 

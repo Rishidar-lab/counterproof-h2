@@ -562,6 +562,14 @@ JOB_CREATED → RESOURCE_REQUIREMENTS_CALCULATED → WALLET_DISCOVERED → BALAN
 → RECONCILIATION → EVIDENCE_FINALIZED
 ```
 
+**Counting note, so a judge reproduces the same number.** That is 17 state-machine moves. The
+published `transitions: 18` additionally counts the journal's first event
+(`COORDINATION_CREATED`, `null → JOB_CREATED`), because the metric's own definition is
+*"autonomous_transitions / total_transitions over journaled state changes"*. Both readings are
+correct; neither is inflated. 18 of 18 were autonomous, and the sealed journal's SHA-256-linked
+event chain makes this countable by hand.
+`[Evidence: evidence/coordination/coord-d373f8021b658583/coordination_trace.jsonl]`
+
 ### 14.3 Measured results
 
 | Metric | Value | Provenance |
