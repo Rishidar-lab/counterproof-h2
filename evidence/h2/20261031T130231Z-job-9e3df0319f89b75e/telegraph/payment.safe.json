@@ -4,16 +4,16 @@
   "asset": "0xcc194e1a843B658526D0D5C431f670028582Ae17",
   "chain_id": 11155111,
   "challenge_digest": "sha256:e1a797c858d36f892fbfe3a594fad4f53ac98eb436b942cb03bbca2d4af56782",
-  "git_commit": "0879b825d8690a3503dcfa0b67cdfcebda1258c1",
+  "git_commit": "970e567c3cd719e1a360f8ff1ad868279eb7f676",
   "network": "eip155:11155111",
-  "nonce_hex": "0xbcedfe7ea5b6787fe0a3aaca200702d773d8dcb8226b5623138bf2a1dc5bc88d",
-  "nonce_sha256": "sha256:518d9a3eae05bdb0cfe7b42053e2a0c4d99d0f2b6cebc3a86571bef13895a7ee",
-  "payment_signature_header_digest": "sha256:bb70839759ba949c46310c2d5024179e953cef4686b6bec780818bd8d0862fb8",
+  "nonce_hex": "0x3e78ce6e10813bd57a8b7b90ec36f34496c4301b96a3e918e6baf7dff6d30d05",
+  "nonce_sha256": "sha256:b32632977b74fea6860c648db355b83d7e0ec429be5151465886d24cae3d2cf7",
+  "payment_signature_header_digest": "sha256:5384159e918393bcd62ae8742353bb832b9097d975c7adfbe024473e0d44a85a",
   "recipient": "0x3624EB012B5E998BB57B6bE6C9Cfc9c4bc5eb99b",
   "request_digest": "sha256:6c2752c11299e9967fa9858c3d2fd77ca9446b9fb5fa9299cc06e335876d2b38",
   "run_id": "sha256:7f2c7a0c324904db8c93f1939ce1fd55450eb94c2259b79ef6be9c0ac8b4e2fa",
-  "signed_authorization_digest": "sha256:26e936f30516ca9ce7414708895890c7694eba1d46e1b023d055656c662433be",
+  "signed_authorization_digest": "sha256:a801325ad12fd083aa2ef1a8aa63b6845bb1c9d1face02f9bb0b4c66975e1408",
   "signer_address": "0xeA426bDBfA2f10f95E56199C0360eBF254285254",
   "valid_after": "0",
-  "valid_before": "1793451771"
+  "valid_before": "1793451816"
 }

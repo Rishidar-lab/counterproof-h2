@@ -4,8 +4,8 @@
   "event_window": "PRE_EVENT",
   "event_window_end_utc": "2026-12-01T23:59:59+00:00",
   "event_window_start_utc": "2026-11-01T00:00:00+00:00",
-  "evidence_dir": "/home/parzival/counterproof/evidence/h2/20261031T130148Z-job-9e3df0319f89b75e",
-  "git_commit": "0879b825d8690a3503dcfa0b67cdfcebda1258c1",
+  "evidence_dir": "/home/parzival/counterproof/evidence/h2/20261031T130231Z-job-9e3df0319f89b75e",
+  "git_commit": "970e567c3cd719e1a360f8ff1ad868279eb7f676",
   "git_dirty": true,
   "head_sha": "3397dbdd7ad355e22afc2742dbc5aac69fa3b9cb",
   "honesty": {
@@ -13,6 +13,7 @@
     "provider_confidence_is_not_truth": true,
     "testnet": true
   },
+  "intent": "SECURITY_REVIEW_GENERAL",
   "live": "sepolia",
   "notes": [
     "purchase slot reused (AUTHORIZATION_CREATED)",
@@ -29,5 +30,5 @@
   "schema": "cp-h2-run-context-v1",
   "signer_address": "0xeA426bDBfA2f10f95E56199C0360eBF254285254",
   "testnet": true,
-  "utc_now": "2026-10-31T13:01:51Z"
+  "utc_now": "2026-10-31T13:02:36Z"
 }

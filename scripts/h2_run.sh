@@ -52,23 +52,34 @@ echo "profile: $PROFILE"
 echo "out    : $OUT"
 echo
 
+# procure exit codes are OUTCOMES, not failures: 0 CONFIRMED, 10 INCONCLUSIVE,
+# 20 REJECTED (about the intelligence), 30 ERROR. Keep going either way.
 if [ "$MODE" = "dry" ]; then
   if [ -s "$KEY_FILE" ]; then
+    set +e
     .venv/bin/counterproof procure \
       --repo "$REPO" --base "$BASE" --head "$HEAD" --claim "$CLAIM" \
-      --profile "$PROFILE" --out-root "$OUT" --signer-file "$KEY_FILE"
+      --profile "$PROFILE" --out-root "$OUT" --h2 --signer-file "$KEY_FILE"
+    echo "procure exit: $?"
+    set -e
   else
+    set +e
     .venv/bin/counterproof procure \
       --repo "$REPO" --base "$BASE" --head "$HEAD" --claim "$CLAIM" \
-      --profile "$PROFILE" --out-root "$OUT" --ephemeral-signer
+      --profile "$PROFILE" --out-root "$OUT" --h2 --ephemeral-signer
+    echo "procure exit: $?"
+    set -e
   fi
 else
   : "${COUNTERPROOF_ENABLE_REAL_PURCHASE:=true}"
   export COUNTERPROOF_ENABLE_REAL_PURCHASE
+  set +e
   .venv/bin/counterproof procure \
     --repo "$REPO" --base "$BASE" --head "$HEAD" --claim "$CLAIM" \
     --profile "$PROFILE" --out-root "$OUT" --h2 --live \
     --signer-file "$KEY_FILE" --epoch "$EPOCH"
+  echo "procure exit: $?"
+  set -e
 fi
 
 echo

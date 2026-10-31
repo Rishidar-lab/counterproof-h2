@@ -925,6 +925,7 @@ def _finalize_failed(
         "base_sha": patch.base_sha,
         "head_sha": patch.head_sha,
         "patch_hash": patch.patch_hash,
+        "intent": job.constraints.intent_preference[0],
         "primary_property_ref": primary_ref,
         "registry_refs": sorted(registry.keys()),
         "evidence_dir": str(job_dir),
@@ -1033,6 +1034,7 @@ def _finalize(
         "head_sha": patch.head_sha,
         "patch_hash": patch.patch_hash,
         "purchase_id": prepared.purchase_id,
+        "intent": job.constraints.intent_preference[0],
         "primary_property_ref": primary_ref,
         "registry_refs": sorted(registry.keys()),
         "evidence_dir": str(job_dir),
@@ -1146,8 +1148,9 @@ def _h2_text(
         "",
         "## What was purchased",
         "",
-        f"- Intent: `{run_context['primary_property_ref']}`-focused security review "
-        "(see `telegraph/selection.json` for the intent id, provider id and why it was chosen)",
+        f"- Intent: `{run_context.get('intent', '')}` "
+        f"(target property `{run_context.get('primary_property_ref', '')}`; see "
+        "`telegraph/selection.json` for the provider id and why it was chosen)",
         f"- Paid HTTP status: {getattr(outcome, 'response_status', None)}",
         f"- Budget movement: {json.dumps(ledger_export['budget'], sort_keys=True)}",
         "- Receipt claims: `telegraph/receipts.json` (PRESENT/NOT_PROVIDED recorded, never assumed)",
