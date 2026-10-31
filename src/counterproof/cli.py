@@ -608,7 +608,9 @@ def cmd_demo(args: argparse.Namespace) -> int:
     out_root = Path(args.out_root)
     out_root.mkdir(parents=True, exist_ok=True)
 
-    repo = Path(args.repo) if args.repo else out_root / "_demo_repo"
+    # Built under evidence/target/ (git-ignored) so the demo output dir only ever
+    # contains sealed bundles, not an embedded git repository.
+    repo = Path(args.repo) if args.repo else out_root.parent / "target" / "authz_demo"
     if not (repo / ".git").is_dir():
         _sp.run(
             [sys.executable, str(repo_root / "fixtures" / "make_demo_repo.py"), str(repo)],
