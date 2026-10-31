@@ -1,0 +1,18 @@
+%% fig03_layers.mmd — the seven-layer ladder. Each arrow is a strictly stronger
+%% statement than the one above it, and Counterproof can only verify some of them.
+flowchart TD
+    L1["1  TRANSACTION SUBMITTED<br/>a signed authorization left the process"] --> L2
+    L2["2  TRANSACTION OBSERVED<br/>an inclusion is visible to a reader"] --> L3
+    L3["3  CONFIRMED UNDER POLICY<br/>receipt status 1 + depth >= policy +<br/>AuthorizationUsed AND Transfer logs"] --> L4
+    L4["4  TELEGRAPH SERVICE FULFILLED<br/>HTTP 200 + receipt claims recorded<br/>(claims, not proof)"] --> L5
+    L5["5  INTELLIGENCE RECEIVED<br/>exact bytes captured + hashed<br/>bound only by OUR capture digest"] --> L6
+    L6["6  LOCAL CLAIM REPRODUCED<br/>provider's test executes in OUR sandbox<br/>BASE x3 pass, HEAD x3 fail"] --> L7
+    L7["7  COUNTERPROOF VERDICT<br/>a statement about the INTELLIGENCE,<br/>with a conservative patch effect"]
+
+    style L1 fill:#eeeeee
+    style L2 fill:#eeeeee
+    style L3 fill:#e3f0ff
+    style L4 fill:#e3f0ff
+    style L5 fill:#e3f0ff
+    style L6 fill:#dff5e1
+    style L7 fill:#dff5e1

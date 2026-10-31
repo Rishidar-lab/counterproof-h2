@@ -1,0 +1,40 @@
+%% fig07_sequence.mmd — the exact order of the validation-6 live run (18 transitions).
+sequenceDiagram
+    autonumber
+    participant O as ORCHESTRATOR
+    participant F as FUNDING AGENT
+    participant S as Sepolia
+    participant B as BUYER AGENT
+    participant T as Telegraph devnode
+    participant W as OBSERVER
+    participant R as RECONCILER
+
+    O->>O: JOB_CREATED
+    O->>O: RESOURCE_REQUIREMENTS_CALCULATED (10000 atomic + 20% margin)
+    O->>S: read balances (wallet 0xea42…, eth 0, token 2000)
+    O->>O: BALANCE_CHECKED -> FUNDING_REQUIRED
+    O->>F: FUNDING_ROUTE_DISCOVERED (SPONSOR_MINT)
+    F->>S: eth_call rehearsal, then one bounded mint
+    S-->>F: receipt status 1
+    F->>S: re-read balance -> 12000 >= 12000
+    F->>O: FUNDING_CONFIRMED
+    O->>T: GET /api/miners (1876 providers, hashed)
+    O->>O: PROVIDER_DISCOVERY -> provider 5530 bound
+    O->>T: POST /engine/v1/ask/5530 (no payment header)
+    T-->>O: HTTP 402 challenge
+    O->>O: QUOTE_OBTAINED (10000 atomic) + economy check vs balance
+    O->>O: preflight: 13 bindings, all must hold
+    O->>O: budget RESERVED in durable SQLite ledger
+    B->>B: EIP-3009 authorization signed + recovered locally
+    O->>O: AUTHORIZATION_CREATED
+    B->>B: commit BROADCAST_ATTEMPTED (before the socket write)
+    B->>T: ONE paid POST with PAYMENT-SIGNATURE
+    T-->>B: HTTP 200 + X-TELEGRAPH-RECEIPT
+    O->>O: PAYMENT_SUBMITTED -> PAYMENT_OBSERVED
+    W->>S: separate code path: receipt, depth, token logs, authorizationState
+    W-->>O: SETTLEMENT_CONFIRMED (depth 2, matching AuthorizationUsed + Transfer)
+    O->>O: INTELLIGENCE_RECEIVED (937 bytes, digest recorded)
+    O->>O: no executable block -> LOCAL_VERIFICATION skipped
+    R->>R: reconcile intent vs observation vs claims -> findings
+    R-->>O: RECONCILIATION (mismatch list, PARTIAL_AUTONOMY)
+    O->>O: EVIDENCE_FINALIZED (manifest + sha256, write-once)

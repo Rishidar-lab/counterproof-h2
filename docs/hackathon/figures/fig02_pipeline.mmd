@@ -1,0 +1,35 @@
+%% fig02_pipeline.mmd — the real pipeline, as implemented.
+%% Compact single-line labels so the diagram stays readable at page width.
+flowchart TD
+    IN["claim + repo + BASE..HEAD"] --> NORM
+    NORM["NORMALISE<br/>fixed git diff · raw bytes hashed · BASE-pinned registry"] --> INTENT
+    INTENT["INTENT RESOLVER<br/>narrowest live match"] --> DISC
+    DISC["TELEGRAPH DISCOVERY<br/>catalogue hashed · deterministic selection"] --> QUOTE
+    QUOTE["PROVIDER / QUOTE<br/>HTTP 402 decoded + raw kept"] --> GUARD
+    GUARD{"PAYMENT GUARD<br/>chain · token · payee · domain · resource · amount · TTL · ceiling"}
+    GUARD -->|"drift: STOP"| STOP["FAILED_FINAL — no signature"]
+    GUARD -->|ok| RESERVE
+    RESERVE["BOUNDED AUTHORIZATION<br/>budget reserved · EIP-3009 signed · nonce UNIQUE · locally recovered"] --> GATE
+    GATE{"broadcast gate<br/>--live AND enable flag"}
+    GATE -->|dry| DRY["no send"]
+    GATE -->|live| SEND
+    SEND["TELEGRAPH PURCHASE<br/>marker committed BEFORE the socket write · exactly ONE send"] --> INTEL
+    INTEL["PURCHASED INTELLIGENCE<br/>bytes + digest — UNTRUSTED"] --> SCHEMA
+    SCHEMA["TRUST BOUNDARY<br/>bounded parse → fenced pytest"] --> LOCAL
+    LOCAL["LOCAL VERIFIER<br/>sandbox BASE x3 vs HEAD x3"] --> D
+    D{"disposition"}
+    D -->|"reproduced + property is blocking"| CONFIRM["CONFIRMED"]
+    D -->|"reproduced, non-blocking"| HOLDV["CONFIRMED (HOLD)"]
+    D -->|"does not differentiate"| REJECTV["REJECTED"]
+    D -->|"no executable block"| INCONC["INCONCLUSIVE"]
+    D -->|"our infra failed"| ERRORV["ERROR"]
+    CONFIRM --> RECON
+    HOLDV --> RECON
+    REJECTV --> RECON
+    INCONC --> RECON
+    ERRORV --> RECON
+    RECON["RECONCILER<br/>intent vs observed payment vs delivered bytes — recomputed from files"] --> EV
+    EV["EVIDENCE ENGINE<br/>write-once manifest + per-artifact sha256"] --> VERIF
+    VERIF["verify-job<br/>recompute hashes AND re-derive the verdict — offline"]
+    STOP --> EV
+    DRY --> EV

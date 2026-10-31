@@ -1,0 +1,29 @@
+%% fig06_actors.mmd — the logical actors of the coordination experiment.
+%% They are ROLES inside one Python process boundary plus one read-only RPC reader.
+%% They are NOT independent models or separate services.
+flowchart LR
+    subgraph HOST["one host, one repository, one process tree"]
+        OA["ORCHESTRATOR<br/>state machine + journal<br/>role: ORCHESTRATOR"]
+        BA["BUYER AGENT<br/>preflight bindings,<br/>signs EIP-3009, one send<br/>role: BUYER_AGENT"]
+        FA["FUNDING AGENT<br/>route ladder, bounded mint,<br/>observes its own funding tx<br/>role: FUNDING_AGENT"]
+        OB["CHAIN OBSERVER<br/>read-only RPC,<br/>inclusion -> depth -> logs<br/>role: OBSERVER"]
+        RC["RECONCILER<br/>recomputes from evidence files,<br/>emits mismatches<br/>role: RECONCILER"]
+        EV["EVIDENCE SEALER<br/>manifest + hashes,<br/>write-once"]
+    end
+
+    NODE["Telegraph devnode<br/>external"]
+    CHAIN["Ethereum Sepolia<br/>external"]
+
+    OA --> BA
+    OA --> FA
+    BA -->|"one paid HTTP request"| NODE
+    NODE -->|"delivery + receipt claims"| BA
+    FA -->|"mint(address,uint256)"| CHAIN
+    OA -->|"tx hash (or none)"| OB
+    OB -->|"read-only eth_*"| CHAIN
+    OB --> RC
+    BA --> RC
+    RC --> EV
+
+    NOTE["journal actors are labels, not processes:<br/>every actor writes into ONE hash-chained journal"]
+    NOTE -.-> OA

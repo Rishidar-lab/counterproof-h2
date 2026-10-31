@@ -1,0 +1,38 @@
+%% fig01_position.mmd — Counterproof's position relative to the Telegraph market.
+%% Not a claim that Telegraph is untrustworthy: the point is architectural. Any
+%% external intelligence source stays epistemically distinct from the verifier.
+flowchart TD
+    subgraph CP["COUNTERPROOF (buyer + verifier)"]
+        NEED["Need: is this change<br/>actually safe?"]
+        TRUST["Trusted inputs only:<br/>local git objects,<br/>repo-declared properties,<br/>local sandbox"]
+    end
+
+    NEED -->|"1. emit priced brief<br/>(patch + property)"| TG
+
+    subgraph TG["TELEGRAPH (ranked market)"]
+        DISC["/api/miners<br/>catalogue + intents"]
+        ROUTE["Intent + price<br/>+ routing metadata"]
+        RECEIPT["delivery + receipt<br/>X-TELEGRAPH-RECEIPT"]
+    end
+
+    DISC --> ROUTE --> RECEIPT
+
+    TG -->|"2. ranked provider selected"| PROV["PROVIDER 5530<br/>Telegraph Verity Intelligence"]
+
+    PROV -->|"3. purchased assertion<br/>UNTRUSTED bytes"| BOUND
+
+    subgraph VER["INDEPENDENT REPRODUCTION (trusted)"]
+        BOUND["Schema / trust boundary<br/>bounded parse, no shell"]
+        RUN["Sandbox BASE x3 / HEAD x3<br/>repo-declared property"]
+        VERDICT{"Verdict about the<br/>INTELLIGENCE"}
+        BOUND --> RUN --> VERDICT
+    end
+
+    TRUST -.->|"authority"| VERDICT
+    VERDICT -->|"CONFIRMED"| CONF["Patch effect: REJECT / HOLD"]
+    VERDICT -->|"REJECTED"| REJ["Patch effect: NO_EFFECT"]
+    VERDICT -->|"INCONCLUSIVE / ERROR"| INC["Patch effect: NO_EFFECT"]
+
+    CONF --> EV["EVIDENCE ENGINE<br/>content-addressed, re-derivable"]
+    REJ --> EV
+    INC --> EV

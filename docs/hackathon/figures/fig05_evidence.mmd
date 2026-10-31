@@ -1,0 +1,42 @@
+%% fig05_evidence.mmd — what a sealed bundle actually contains.
+%% TRUSTED = produced locally by Counterproof. UNTRUSTED = arrived from the network.
+flowchart TD
+    M["manifest.json<br/>every artifact: path, sha256, size, role, trust<br/>+ manifest_sha256 over the manifest itself"]
+    H["hashes.sha256<br/>coreutils format, includes the manifest line"]
+    M --- H
+
+    M --> A1
+    M --> A2
+    M --> A3
+    M --> A4
+    M --> A5
+    M --> A6
+
+    subgraph LOCAL["produced locally (TRUSTED)"]
+        A1["run_context.json<br/>UTC, event-window label, network,<br/>commit, dirty flag, profile hash"]
+        A2["job.json + patch/patch.diff<br/>canonical job; exact bytes under review"]
+        A3["verdict.json<br/>verdict ABOUT THE INTELLIGENCE<br/>+ conservative patch_effect"]
+    end
+
+    subgraph NET["arrived from the network (UNTRUSTED, still hashed)"]
+        A4["telegraph/quote.raw.b64 + quote.json<br/>raw 402 + decoded challenge"]
+        A5["telegraph/response.body<br/>delivered bytes, verbatim<br/>+ response digest"]
+        A6["telegraph/receipts.json<br/>PRESENT / NOT_PROVIDED / UNPARSEABLE"]
+    end
+
+    M --> A7
+    subgraph VERIF["local execution (TRUSTED)"]
+        A7["verification/action.json<br/>the constrained action + its hash"]
+        A8["verification/purchased/base-0..2 / head-0..2<br/>six sandbox runs, capped streams"]
+        A9["verification/result.json<br/>classification, differential, origin,<br/>blocking property, disposition"]
+    end
+
+    A7 --> A8 --> A9
+
+    M --> A10["telegraph/settlement.json<br/>read-only chain observation or UNKNOWN+reason"]
+    M --> A11["telegraph/ledger_export.json<br/>durable payment rows + hash-linked event chain"]
+
+    A9 --> REV["counterproof verify-job &lt;dir&gt;<br/>recompute every hash;<br/>RE-DERIVE the verdict from result.json"]
+    A10 --> REV
+    A11 --> REV
+    REV --> OUT["exit 0 intact / 1 findings<br/>no network, no key, no trust in the stored verdict"]

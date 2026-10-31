@@ -1,0 +1,22 @@
+%% fig08_guards.mmd — the fail-closed guard chain on the money path.
+%% Every exit before G7 costs nothing; the chain admits exactly one send.
+flowchart TD
+    G0["default = dry run (--live required)"] --> G1
+    G1{"2nd opt-in<br/>ENABLE_REAL_PURCHASE"} -->|absent| STOP0["no funding · no signature · no request"]
+    G1 -->|present| G2
+    G2{"event window<br/>QUALIFYING only inside 11-01..12-01"} -->|outside| STOP1["blocked before the sentinel is read"]
+    G2 -->|inside| G3
+    G3{"one-shot sentinel<br/>machine-verifiable QUALIFYING record<br/>for THIS epoch"} -->|valid same epoch| STOP2["zero spend · zero signing"]
+    G3 -->|absent or validation-only| G4
+    G4{"profile pin vs 402<br/>chain · token · payee · domain · resource · amount · TTL"} -->|drift| STOP3["FAILED_FINAL — no signature"]
+    G4 -->|match| G5
+    G5{"epoch ceiling AND per-call ceiling<br/>reserved + consumed + new <= cap"} -->|exceeds| STOP4["BudgetExceeded — no signature"]
+    G5 -->|ok| G6
+    G6{"nonce uniqueness<br/>UNIQUE(chain, token, authorizer, nonce)"} -->|collision| STOP5["NonceCollision"]
+    G6 -->|fresh| G7
+    G7["reserve → sign → recover locally"] --> G8
+    G8["commit BROADCAST_ATTEMPTED durably"] --> G9
+    G9["exactly ONE HTTP send · no redirect · no library retry"] --> G10
+    G10{"outcome unknown?"} -->|"timeout or crash"| G11
+    G10 -->|ok| G12["observe → confirm → reconcile"]
+    G11["re-observe by authorizationState + bounded getLogs<br/>NEVER re-send"] --> G12
