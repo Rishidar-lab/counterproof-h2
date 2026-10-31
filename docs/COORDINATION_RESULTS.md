@@ -18,10 +18,22 @@ Testnet only. No mainnet, no real money, no production wallets.
 |---|---|
 | real testnet payments | **6** (0.06 test USDC total, all `eth`-facilitator settled) |
 | duplicate payments | **0** |
-| sponsor gas spent provisioned the token | 12 605 076 wei across 6 bounded mint transactions |
+| sponsor gas spent provisioning the token | **254 052 gas / 8 468 400 wei** across 6 bounded mint txs (recomputed from the receipts; the per-run *estimate* basis was 70 000 gas × 20 wei × 1.5 = 2 100 000 wei/run) |
 | buyer wallet end state | 0.002 test USDC, **0 ETH** (never needed any) |
 | coordination transitions (sealed runs) | 79 total / 79 autonomous / **0 human-required** |
 | transition autonomy ratio (sealed runs) | **1.0** |
+
+> Two notes on the numbers, so a reader can reproduce or falsify them.
+>
+> **"Sealed runs" counts one row per *distinct coordination id*** (5 runs). Two extra
+> sealed directories exist for the same ids — a gate-closed boundary run (3 transitions,
+> 1 recorded human requirement) and a rerun — so the aggregate across all seven sealed
+> bundles is 96 transitions / 95 autonomous / **1 human-required**. Neither figure is a
+> measure of intelligence; the metric carries its own `ratio_definition` string.
+>
+> **Gas** is quoted as `gasUsed × effectiveGasPrice` summed over the receipts. An earlier
+> revision of this document stated 12 605 076 wei, which is not reproducible from the
+> receipts.
 
 ## 1. Runs attempted
 

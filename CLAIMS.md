@@ -171,8 +171,11 @@ anything not listed as Supported is not claimed.
 
 ## Not (yet) claimed
 
-1. ❌ **"A real payment has been made."** The wallet exists and is unfunded; no
-   send has happened. Any statement about a real transaction is future tense.
+1. ❌ **"A real payment has been made."** ~~The wallet exists and is unfunded; no
+   send has happened.~~ **SUPERSEDED 2026-10-31:** six real one-shot testnet
+   purchases were executed (0.06 test USDC, zero duplicates). Any statement about
+   a real transaction is still *testnet*: no production money has moved, and **no
+   qualifying event-window purchase has happened yet**.
 2. ❌ **"The purchased intelligence found a real bug."** The offline demo's
    provider response is synthetic; only a live run can show that.
 3. ❌ **"Mainnet works."** A mainnet profile exists; nothing has been signed or
@@ -200,6 +203,12 @@ underlying v1 gate.
 
 ## Supported (observed on Ethereum Sepolia, testnet only)
 
+0. **A real paid purchase works, six times, one-shot.** Six bounded testnet purchases
+   were executed across six epochs on 2026-10-31 (0.06 test USDC total, zero
+   duplicate payments). All six settlement transactions were re-fetched from a
+   read-only RPC and carry matching `AuthorizationUsed` + `Transfer` logs.
+   *All six are `VALIDATION` runs labelled `PRE_EVENT`.* Sealed bundles:
+   `evidence/coordination/`.
 1. **An agent can provision its own testnet resources from a configured sponsor.**
    The agent calculated the requirement, rehearsed the call, minted exactly the
    shortfall, observed its own funding transaction and confirmed the resulting

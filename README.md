@@ -17,10 +17,14 @@ Counterproof does **not** claim to prove code correct, eliminate hallucinations,
 guarantee security, or offer "trustless" verification. It reproduces specific
 falsifiable counterexamples and records independently-verifiable evidence.
 
-**No real payment has been made yet.** The full x402 / EIP-3009 payer is built, a
-real payment authorization is constructed and locally verified against the live
-node, and the paid-submission path now exists behind an explicit switch; the H2
-testnet wallet was created 2026-10-31 and awaits funding. See
+**No real *money* has moved yet — but six real testnet *payments* have.** On
+2026-10-31, six bounded, one-shot purchases were executed against the live devnode
+on Ethereum Sepolia (0.06 test USDC total, zero duplicates, two of them recovered
+from chain state after a lost response without ever re-sending). All six are
+labelled `PRE_EVENT`: **the qualifying purchase inside the 2026-11-01..12-01 event
+window has not happened yet** — a one-shot timer is armed for 00:07 UTC on
+2026-11-01 and the sentinel path is empty. See
+[docs/COORDINATION_RESULTS.md](docs/COORDINATION_RESULTS.md),
 [docs/TELEGRAPH_INTEGRATION.md](docs/TELEGRAPH_INTEGRATION.md) and
 [MANUAL_ACTION_REQUIRED.md](MANUAL_ACTION_REQUIRED.md).
 

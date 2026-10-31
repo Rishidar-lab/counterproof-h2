@@ -47,8 +47,16 @@ the ones that reproduce count toward verified amplification.
 
 ## Status: measured vs not
 
-No live purchase has occurred, so provider economics and amplification have **no
-live samples yet** — the infrastructure exists and is unit-tested, and will record
-real numbers from the first paid run. The mutation benchmark (BENCHMARK.md) is the
-only end-to-end measurement available, and it measures the local reproduction
-mechanism, not purchased-provider value.
+> **Updated 2026-10-31 after the first live runs.** Six real testnet purchases have
+> now occurred (`VALIDATION`, all `PRE_EVENT`), so the counters below have a real —
+> but very small — sample. Do not read a rate off three deliveries.
+
+Provider economics and amplification are therefore **populated but not
+statistically meaningful yet**: one provider, one chain, one asset, three sealed
+deliveries. `empirical_yield` is still reported beside its sample count and
+flagged `low_sample` below `MIN_MEANINGFUL_SAMPLE`.
+
+The mutation benchmark (BENCHMARK.md) remains the only end-to-end *measurement of
+the local reproduction mechanism*, and it did not change. What is still **not**
+measured: whether paid external intelligence detects more than the fixture
+demonstrates, and whether it beats a cheap local baseline.

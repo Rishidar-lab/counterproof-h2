@@ -117,7 +117,8 @@ no key, no trust in the stored verdict.
 | Item | State |
 |---|---|
 | Live discovery / selection / 402 / signing | demonstrated against the live devnode (unpaid) |
-| Real paid purchase during the event window | **not yet** — the wallet was created 2026-10-31 and is unfunded |
+| Real paid purchase | **done 6×, all `PRE_EVENT` on 2026-10-31** (0.06 test USDC, 0 duplicates) |
+| Real paid purchase during the event window | **not yet** — a one-shot timer is armed for 2026-11-01T00:07Z |
 | Mainnet support | config-only (`config/telegraph/*`), never exercised on chain |
 | Provider usefulness statistics | unmeasured |
 | Multi-provider diversity | the HIGH tier needs 2 attempts / 2 providers; the first run uses one |

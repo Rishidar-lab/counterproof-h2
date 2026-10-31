@@ -67,8 +67,11 @@ Anything not on the "works" list is a limitation. Nothing here is a promise.
     2026-10-31T12:38Z via `date -u` and was cross-checked against an HTTP `Date`
     header; a wrong local clock would mislabel a run (never *relabel* it, since the
     label is written into the evidence at capture time).
-19. **Manual funding.** Acquiring Sepolia ETH (faucet) is a browser step; the
-    repository cannot complete it. See `MANUAL_ACTION_REQUIRED.md`.
+19. **Faucet funding is a browser step.** Acquiring Sepolia ETH *from the public
+    faucets* is a captcha/browser step; the repository cannot complete it. It is
+    **not** a per-run blocker: a configured sponsor key completes funding
+    autonomously (route `SPONSOR_MINT`), and the faucet boundary is recorded rather
+    than circumvented. See `MANUAL_ACTION_REQUIRED.md`.
 20. **Provisioning needs network.** `sandbox_assets/provision.sh` builds the
     sandbox image/provisioning once; the offline demo still needs it to have run.
 21. **`LICENSE.PENDING` is still unresolved.** No licence is granted yet.

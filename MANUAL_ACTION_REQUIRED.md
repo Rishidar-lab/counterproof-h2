@@ -1,12 +1,23 @@
 # MANUAL ACTION REQUIRED
 
-Everything that can be finished without you **has been**. One thing cannot be
-done from this machine: funding the testnet wallet, because the only Sepolia ETH
-faucets require a browser.
+Everything that can be finished without you **has been**. A human is needed for
+exactly two things, each **once**, and both are onboarding rather than settlement:
+
+1. **Creating the buyer key file** (`~/.secrets/counterproof-h2.sepolia.key`).
+2. **Getting the first test ETH + test USDC onto a sponsor key**, because the only
+   Sepolia ETH faucets require a browser.
+
+Everything downstream of that — calculating the funding gap, minting the token from
+the sponsor, discovering a provider, authorizing a bounded payment, submitting once,
+observing settlement, recovering from a lost response, verifying locally and sealing
+evidence — has run without a human in the loop (six real testnet runs on 2026-10-31).
+
+**One thing is still outstanding and it is deliberate: no purchase has been made
+inside the event window yet.** All six runs are `VALIDATION`, labelled `PRE_EVENT`.
 
 ---
 
-## Why the funding step could not be automated (checked, not assumed)
+## Why the *faucet* step could not be automated (checked, not assumed)
 
 Two faucet attempts were probed on 2026-10-31:
 
@@ -17,21 +28,25 @@ Two faucet attempts were probed on 2026-10-31:
   answered `403 Invalid Request`; the site's own `llms-full.txt` states
   "Automated/bot requests (will be blocked by reCAPTCHA)".
 
-So the wallet stays unfunded until a browser is used once. Everything downstream of
-funding is automated.
+So the *faucet route* is unavailable without a browser; the sponsor route is not.
+The buyer wallet is funded and has already paid: it ends at 0.002 test USDC and
+**0 ETH** (the `exact` rail is facilitated, so the buyer never submits a
+transaction). Everything downstream of funding is automated.
 
 ---
 
-## The one action
+## The one action (done; re-do only for a fresh wallet)
 
 Fund the dedicated H2 testnet wallet with a little Sepolia ETH and 0.01+ test USDC.
+It was funded and used on 2026-10-31; it currently holds 0.002 test USDC and needs
+one further mint, which the funding ladder performs autonomously.
 
 ```bash
 cd ~/counterproof
 scripts/h2_wallet.sh --fund-cmd     # prints address + the exact funding commands
 ```
 
-The wallet already exists (created 2026-10-31, never used):
+The wallet exists (created 2026-10-31, six purchases made with it):
 
 | | |
 |---|---|
@@ -62,16 +77,16 @@ printed unless you ask for it; it never enters git.**
 
 ---
 
-## Then: one command
+## Then: one command, once the window is open
 
 ```bash
 cd ~/counterproof
 scripts/h2_run.sh --live
 ```
 
-That is the whole remaining procedure. It performs exactly ONE purchase
-(≈0.01 test USDC, real money cost ≈ $0), uses the purchased intelligence for a
-real local verification, and seals an evidence bundle.
+It performs exactly ONE purchase (≈0.01 test USDC, real cost ≈ $0), uses the
+purchased intelligence for a real local verification, and seals an evidence bundle.
+Note that only a run **on or after 2026-11-01T00:00Z** is event-window evidence.
 
 There is also an armed one-shot systemd timer
 (`counterproof-h2-qualifying.timer`, `00:07 UTC`) which performs a *coordination*
