@@ -1,0 +1,11 @@
+{
+  "authorization_fingerprint": "sha256:aeaf9594c5d537df86e8267ccfe3fdf7a506465322e1075e28dc5750b720baac",
+  "nonce_hex": "0x45c87fcde143b382658cb8fda930a3c93aa0739829066a2c133ec2bbd0ec2913",
+  "note": "the signature is a spend capability; only digests and public fields are kept",
+  "payment_signature_header_sha256": "sha256:675f5c2f4c62232ded3fdd864995c9f02927e5d7920e9e41d41d6405c169178d",
+  "purchase_id": "sha256:e83c14ad864c64ce15649a5f6ca3dfaeedf919e5e97eb6564c01cec245f88a41",
+  "signer_address": "0xeA426bDBfA2f10f95E56199C0360eBF254285254",
+  "usable_signature_persisted": false,
+  "valid_after": "0",
+  "valid_before": "1793466535"
+}

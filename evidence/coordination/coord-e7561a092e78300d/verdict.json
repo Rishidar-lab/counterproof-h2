@@ -1,0 +1,12 @@
+{
+  "coordination_id": "coord-e7561a092e78300d",
+  "coordination_result": "INCONCLUSIVE",
+  "job_id": "job-80d804dd72acc509",
+  "patch_effect": "NO_EFFECT",
+  "purpose": "VALIDATION",
+  "reason": "PENDING",
+  "schema": "cp-coordination-verdict-v1",
+  "verdict": "INCONCLUSIVE",
+  "verdict_is_about": "the PURCHASED INTELLIGENCE, not the patch",
+  "wrote_at": "2026-10-31T17:10:11Z"
+}

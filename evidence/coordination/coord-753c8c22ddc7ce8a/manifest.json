@@ -1,0 +1,207 @@
+{
+  "artifact_count": 28,
+  "artifacts": [
+    {
+      "path": "REPORT.md",
+      "role": "report",
+      "sha256": "e80088ba6aa16ce49095c74585851581c090ee0380d5601d1c4ec739c8e644af",
+      "size": 6328,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "authorization.json",
+      "role": "authorization",
+      "sha256": "928a29c79cfdbab1312373825cafc9a6532a54d476a4a0723535cb3acf1709c0",
+      "size": 646,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "authorization_state.json",
+      "role": "authorization-state",
+      "sha256": "1cc4a7f41203a6e1222a5a1c64e0ff5701cdc949b8c68cc2b7c5f02839da2ce1",
+      "size": 132,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "autonomy_metrics.json",
+      "role": "metrics",
+      "sha256": "976661f130a37cf8106b5bcd948632f62bca9bd600692ed1c9900d945cdffe19",
+      "size": 1157,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "coordination_intent.json",
+      "role": "intent",
+      "sha256": "da11213e06f37bb2bd58f6c6f7a17b3ce8679c3a82d240b7d7dc39d0aef06ad8",
+      "size": 1466,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "coordination_intent.pre_binding.json",
+      "role": "intent-pre-binding",
+      "sha256": "22c3b292dafc39a546a48999f5ff8f3f210aebd6161f8ede1a7a1f0e871027b7",
+      "size": 1307,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "coordination_trace.jsonl",
+      "role": "journal",
+      "sha256": "fd4c8ebafb0829fb8d9fa47595f5949dfb0a0e5e70b3f126ed14b126696c2c26",
+      "size": 31037,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "discovery.json",
+      "role": "discovery",
+      "sha256": "593fa0806d870983309f295f734c713cb501eea512f4978e9e212747c31b748b",
+      "size": 199,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "finality_observation.json",
+      "role": "finality",
+      "sha256": "c14e8567b896e15ceec873c62eef4065476e9479410e6e75a516512fb00ad6ec",
+      "size": 432,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "payment_observation.json",
+      "role": "payment-observation",
+      "sha256": "0485cfc3f1449c71dc231eb53e006634201995ac26a23e7030f1eec0951ccb88",
+      "size": 736,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "payment_receipt_claims.json",
+      "role": "receipts",
+      "sha256": "fb210f3f2e4125f1c0f53d7c7c46c274684448ebb26fcef8689e600e201395c0",
+      "size": 1309,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "payment_submission.json",
+      "role": "submission",
+      "sha256": "3292ba858344186e41fb93349e182031b0096b3500ec444b0ad2cbbecf8f47ab",
+      "size": 1371,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "provider_action.json",
+      "role": "action",
+      "sha256": "e3adde75e550831c80207ca57370d831f5fc72f397ea70f57fd218cf704cfaec",
+      "size": 519,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "provider_request.json",
+      "role": "request",
+      "sha256": "6cf3cb7a57f9c3ee175ed5a2d41855396ddde753a20295b01aa65ba17c848148",
+      "size": 5123,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "provider_response.json",
+      "role": "response",
+      "sha256": "21393fb68f3da2d066e07b7fc9c6e398afcb01a6e0d7e6931f62597ba7dc6d3c",
+      "size": 937,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "provider_response.sha256",
+      "role": "response-digest",
+      "sha256": "7fc8ccfb7fe1263bf0031805edc3db70899aea6fbd0c6e1c1be3935962a9a231",
+      "size": 71,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "provider_response_safe.json",
+      "role": "response-safe",
+      "sha256": "ed5b325064119c530a486d0cd802e15367386a2f534ee9ca67f588d9a20aaf09",
+      "size": 1132,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "provider_selection.json",
+      "role": "selection",
+      "sha256": "067c484691e9564de3681b842d19635920f523b6ae27486292b767b818ff499e",
+      "size": 3668,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "quote.json",
+      "role": "quote",
+      "sha256": "4cb449ddee4db45c6831ad84e175055b48847593fec75e2cda933c87120148a2",
+      "size": 656,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "reconciliation.json",
+      "role": "reconciliation",
+      "sha256": "9273655cbed5b58417d3dc828931e927d59342e5f108b9c3f412b0e11adabe08",
+      "size": 1518,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "reconciliation_preview.json",
+      "role": "reconciliation-preview",
+      "sha256": "8b70a6bb8d8402ac4b45cb39063b5a3ae4f23c00d88af68dd4bc3a29ecee318a",
+      "size": 1486,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "resource_requirements.json",
+      "role": "requirements",
+      "sha256": "c876157dd59827308f4776f20f438bf7962dcbe720224f8b3979d353dae87612",
+      "size": 715,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "run_context.json",
+      "role": "run-context",
+      "sha256": "36b6542f47047810e813ea9a83558737db201f6dc4dd36955c3d15c019a46276",
+      "size": 1120,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "settlement_proof.json",
+      "role": "settlement",
+      "sha256": "90aaf73c0a3c1f5c45bab822b43f2ee7a2c459ef6a57b3522e27786898f27ab7",
+      "size": 433,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "verdict.json",
+      "role": "verdict",
+      "sha256": "3cde467b2509b0f2f32e17dd9ec5ccd92b2bb03a97cf0fb96b3f210385b1b1bc",
+      "size": 383,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "verification/result.json",
+      "role": "verification-verdict",
+      "sha256": "db742f9b192af3aad2b358e18386e71fc64e314156bb090044a5513c936d83a1",
+      "size": 83,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "wallet_state_after_funding.json",
+      "role": "wallet-state",
+      "sha256": "10b9880271e9e87ee4a3776dbba0459e277dc250109039b2710c0df0418063df",
+      "size": 216,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "wallet_state_before.json",
+      "role": "wallet-state",
+      "sha256": "10b9880271e9e87ee4a3776dbba0459e277dc250109039b2710c0df0418063df",
+      "size": 216,
+      "trust": "TRUSTED"
+    }
+  ],
+  "git_commit": "deb79275190eaf8131d126193d1f4404bacde3f5",
+  "git_dirty": null,
+  "job_id": "coord-753c8c22ddc7ce8a",
+  "manifest_sha256": "b9b2f50338543a92a951ee39d250c3ecf6ee6c2ffb22466043fc875d340e4ee9",
+  "schema": "cp-job-evidence-manifest-v1",
+  "written_at": "2026-10-31T17:08:07Z"
+}

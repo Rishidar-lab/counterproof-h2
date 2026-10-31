@@ -1,0 +1,15 @@
+{
+  "block_number": 12035248,
+  "confirmations": 2,
+  "irreversibility_claimed": false,
+  "policy": {
+    "min_confirmations": 2,
+    "mode": "DEPTH_2",
+    "require_authorization_used": false,
+    "require_finalized_tag": false,
+    "require_receipt_success": true,
+    "terms": "CONFIRMED_UNDER_POLICY (not 'irreversible')"
+  },
+  "reason": "finalized receipt with matching AuthorizationUsed + Transfer logs and policy depth",
+  "verdict": "CONFIRMED_UNDER_POLICY"
+}

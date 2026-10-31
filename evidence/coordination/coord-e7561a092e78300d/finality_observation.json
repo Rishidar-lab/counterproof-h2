@@ -1,0 +1,15 @@
+{
+  "block_number": 12035238,
+  "confirmations": 1,
+  "irreversibility_claimed": false,
+  "policy": {
+    "min_confirmations": 2,
+    "mode": "DEPTH_2",
+    "require_authorization_used": false,
+    "require_finalized_tag": false,
+    "require_receipt_success": true,
+    "terms": "CONFIRMED_UNDER_POLICY (not 'irreversible')"
+  },
+  "reason": "settlement=UNKNOWN; only 1 confirmation(s) < policy minimum 2",
+  "verdict": "PENDING"
+}

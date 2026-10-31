@@ -1,0 +1,5 @@
+{
+  "authorization_used": true,
+  "independent_of_submitter": true,
+  "source": "pinned token authorizationState(address,bytes32)"
+}

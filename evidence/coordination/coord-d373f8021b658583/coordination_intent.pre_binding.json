@@ -1,0 +1,37 @@
+{
+  "asset": "0xcc194e1a843b658526d0d5c431f670028582ae17",
+  "buyer": "pending-signer",
+  "coordination_id": "coord-d373f8021b658583",
+  "created_at": "2026-10-31T17:11:02Z",
+  "epoch": "validation-6",
+  "expected_output": "ONE executable counterexample (fenced pytest) reproduced locally",
+  "finality_policy": "CONFIRMED_UNDER_POLICY(finalized_tag+token_logs)",
+  "intent": "SECURITY_REVIEW_GENERAL",
+  "job_id": "job-9f71286f2fec4ff3",
+  "maximum_gas_budget": "0",
+  "maximum_payment": "10000",
+  "mission": "Model Economy",
+  "network": {
+    "chain_id": 11155111,
+    "namespace": "eip155"
+  },
+  "notes": [
+    "event_window=PRE_EVENT",
+    "testnet only (eip155:11155111)",
+    "one release per slot; reconcile before any resend"
+  ],
+  "profile": {
+    "hash": "sha256:bf12e514ed3099e39ad624419c6b9e7a200560804e36ae9082ed06522d331470",
+    "name": "sepolia"
+  },
+  "provider": "5530",
+  "purpose": "VALIDATION",
+  "recipient": "0x3624eb012b5e998bb57b6be6c9cfc9c4bc5eb99b",
+  "recovery_policy": "RECONCILE_FIRST_THEN_BOUNDED_RETRY",
+  "registry_ref": "AUTH_NO_ANONYMOUS_WRITE",
+  "retry_policy": "BOUNDED_NO_EXTRA_SPEND_AFTER_RELEASE",
+  "schema": "cp-coordination-intent-v1",
+  "valid_after": "1793466662",
+  "valid_before": "1793470262",
+  "verification_policy": "BASE_PINNED_REGISTRY_3x3_STRICT"
+}

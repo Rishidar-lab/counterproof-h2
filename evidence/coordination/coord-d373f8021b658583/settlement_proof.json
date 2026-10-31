@@ -1,0 +1,22 @@
+{
+  "authorization_log_index": 33,
+  "block_hash": "0xac58d14d34b969af74e7d70bf499c4dd9a225a426410e4969f4eda0a1167f06a",
+  "block_number": 12035248,
+  "confirmations": null,
+  "fields": {
+    "amount_atomic": "10000",
+    "authorizer": "0xea426bdbfa2f10f95e56199c0360ebf254285254",
+    "confirmations": 2,
+    "finality_mode": "depth_2_confirmations",
+    "nonce": "0x2ae3eed0703197e172642c848628dbf9c439b24f5997402ce7a9ce91ea231548",
+    "payee": "0x3624eb012b5e998bb57b6be6c9cfc9c4bc5eb99b",
+    "token": "0xcc194e1a843b658526d0d5c431f670028582ae17",
+    "token_logs_examined": 2
+  },
+  "finality": "depth_2_confirmations",
+  "head": null,
+  "reason": "receipt with matching AuthorizationUsed and Transfer logs (finality: depth_2_confirmations)",
+  "status": "SETTLED",
+  "transfer_log_index": 34,
+  "tx_hash": "0xa6d247d582a696448ad88d7cbd01412fc7309be91e018db89030d83f8f04091c"
+}

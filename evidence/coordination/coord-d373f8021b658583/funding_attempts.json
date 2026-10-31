@@ -1,0 +1,28 @@
+{
+  "attempts": [
+    {
+      "action": "mint(address,uint256)",
+      "amount_atomic": "10000",
+      "buyer_token_after": "12000",
+      "buyer_token_before": "2000",
+      "chain_id": 11155111,
+      "destination": "0xeA426bDBfA2f10f95E56199C0360eBF254285254",
+      "route": "SPONSOR_MINT",
+      "signed_by": "sponsor (bounded: single mint call, fixed destination, fixed chain)",
+      "sponsor": "0x8fd379246834eac74B8419FfdA202CF8051F7A03",
+      "sponsor_eth_before_wei": "204745756018",
+      "started_at": "2026-10-31T17:11:27Z",
+      "token": "0xcc194e1a843B658526D0D5C431f670028582Ae17",
+      "tx": {
+        "block_hash": "0xad9f017566aae550119f68a9e7b275dc0a2561825df812fe46f0ca307b584c65",
+        "block_number": 12035246,
+        "confirmations": 0,
+        "gas_used": 42342,
+        "receipt_sha256": "sha256:730a49ad4129b59cd1e624c19419145ab56008a82ed86f2e4f0ff1f64a46009e",
+        "receipt_status": 1,
+        "status": "OBSERVED",
+        "tx_hash": "0xf9a8132530426fdfe9be290194d5d0f6979322ea177fb8baa24c5b4edbccc963"
+      }
+    }
+  ]
+}

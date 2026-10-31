@@ -20,6 +20,9 @@ Testnet only. No mainnet, no real money, no production wallets.
 | 2 | `validation-2` | delivered, crashed before sealing | a delivered answer with *no* executable block skipped a state edge |
 | 3 | `validation-3` | **complete sealed bundle** | all fixes in; result `INCONCLUSIVE` with a recorded semantic gap |
 | — | late revision on #3 | `PARTIAL_AUTONOMY` | re-observation confirmed settlement ~13 min later |
+| 4 | `validation-4` | sealed, payment `INCLUDED` | observer accepted "included" too early — fixed |
+| 5 | `validation-5` | sealed, payment `INCLUDED` | depth-wait still missing in the outer retry — fixed |
+| 6 | `validation-6` | **`PARTIAL_AUTONOMY` in-run** | settlement `SETTLED` **inside the run** (depth 2, matching logs), 18/18 autonomous transitions |
 
 Every code change in this list came from a *real* failure that the harness recorded
 rather than hid.
@@ -48,6 +51,21 @@ JOB_CREATED → RESOURCE_REQUIREMENTS_CALCULATED → WALLET_DISCOVERED → BALAN
 * **Observation**: a separate observer (not the submitter) established inclusion,
   depth and the token's `AuthorizationUsed`/`Transfer` logs — from a different code
   path than the one that released the signature.
+
+## 2b. The final run (validation-6) — end state
+
+```
+finality   : CONFIRMED_UNDER_POLICY   (policy DEPTH_2, 2 confirmations, not "irreversible")
+settlement : SETTLED                  authorization log index 33, matching Transfer log
+tx         : 0xa6d247d582a696448ad88d7cbd01412fc7309be91e018db89030d83f8f04091c
+transitions: 18 total, 18 autonomous, 0 human-required   (ratio 1.0)
+payments   : 1 attempt, 1 actual, 0 duplicates
+result     : PARTIAL_AUTONOMY         settlement confirmed, delivered answer not executable
+```
+
+`PARTIAL_AUTONOMY` is the honest label: every *coordination* step succeeded
+autonomously, while the *semantic* step (a runnable counterexample) did not, because
+the selected provider's handler answers with a static heuristic scan.
 
 ## 3. Findings (all with evidence in the bundle)
 

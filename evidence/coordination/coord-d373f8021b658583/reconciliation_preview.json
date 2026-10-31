@@ -1,0 +1,33 @@
+{
+  "authorization_hash": "sha256:18197cf3f67dd5de1a94ebb9ffb1bd2c6b7301149f8e28abd1470c6dcd0668e9",
+  "coordination_id": "coord-d373f8021b658583",
+  "coordination_result": "PARTIAL_AUTONOMY",
+  "expected_amount": "10000",
+  "expected_network": "eip155:11155111",
+  "expected_provider": "5530",
+  "findings": [
+    "receipt claims miner 4831 / intent FACT_CHECK while the response envelope says miner 5530 / intent SECURITY_REVIEW: two conflicting claims, both recorded",
+    "intent claim conflict: receipt FACT_CHECK vs envelope SECURITY_REVIEW"
+  ],
+  "intelligence_received": true,
+  "intent_hash": "sha256:1e99f8f5308ed9b1b008098865e8d40342d5b71cedb33cacce59e2523f38b36e",
+  "local_verification": null,
+  "mismatches": [],
+  "observed_amount": "10000",
+  "observed_network": "eip155:11155111",
+  "observed_provider": "5530",
+  "payment_status": "CONFIRMED",
+  "provider_claims": {
+    "bound_intent": "SECURITY_REVIEW_GENERAL",
+    "bound_provider": "5530",
+    "envelope_intent": "SECURITY_REVIEW",
+    "envelope_provider": "5530",
+    "receipt_intent": "FACT_CHECK",
+    "receipt_provider": "4831"
+  },
+  "provider_response_hash": "sha256:cb541fde94f7fe8ace3c9b5d238fc32997dad6e8ae6025217a5429b0783ca1ab",
+  "reason": "delivered but not locally verified",
+  "recomputed_from_evidence": true,
+  "reconciled_at": "2026-10-31T17:12:20Z",
+  "schema": "cp-coordination-reconciliation-v1"
+}

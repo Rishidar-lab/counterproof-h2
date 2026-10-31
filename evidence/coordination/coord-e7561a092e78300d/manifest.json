@@ -1,0 +1,228 @@
+{
+  "artifact_count": 31,
+  "artifacts": [
+    {
+      "path": "REPORT.md",
+      "role": "report",
+      "sha256": "561cbcff17769305eb38ef8a28529c42e6a86c9cd26d48ef74033f276d953395",
+      "size": 7452,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "authorization.json",
+      "role": "authorization",
+      "sha256": "fcc7b21bcc44703c48b38f52f8642f2f00af59255ca20c1ec8d3f08c50d6345a",
+      "size": 646,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "authorization_state.json",
+      "role": "authorization-state",
+      "sha256": "1cc4a7f41203a6e1222a5a1c64e0ff5701cdc949b8c68cc2b7c5f02839da2ce1",
+      "size": 132,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "autonomy_metrics.json",
+      "role": "metrics",
+      "sha256": "fed71ccb06112df7c6c74dd5b80ad7b29e15ffc0e3e10e06a76fce417953b58c",
+      "size": 1157,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "coordination_intent.json",
+      "role": "intent",
+      "sha256": "cf935659db44c69ffcf014d08241d61bb6ebd386382782f514466da8f9994fd4",
+      "size": 1466,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "coordination_intent.pre_binding.json",
+      "role": "intent-pre-binding",
+      "sha256": "8440f879b00ebcec3de311eef0e3821578195996df0993d691cae32d108675ea",
+      "size": 1307,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "coordination_trace.jsonl",
+      "role": "journal",
+      "sha256": "e382b98b1c2e2a3b9ca74abc2be5171a7da3c82f6a71955100d89eea1810a7f4",
+      "size": 36863,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "discovery.json",
+      "role": "discovery",
+      "sha256": "558665c509ef8103427de47da83f9c6e40dde933adefcf84754ce76f94698da2",
+      "size": 199,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "finality_observation.json",
+      "role": "finality",
+      "sha256": "bfd5bd930d1904a3a9ff86d9e0091775fc6c9570148123076b0c692a35607f91",
+      "size": 432,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "funding_attempts.json",
+      "role": "funding-attempts",
+      "sha256": "b54498ade2926551d0a73042f0d3380fbd56ceef7393fdd1dc846c9a791ff3dc",
+      "size": 1063,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "funding_gap.json",
+      "role": "funding-gap",
+      "sha256": "48540c175fbdc0777860dcccfeeed7832e4996ae736907e476cc4a613dcc7d1d",
+      "size": 125,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "funding_route_evaluation.json",
+      "role": "funding-routes",
+      "sha256": "34a6a28f59f437af3b15e8a2e4cf4672fba03cf0a0a994109a7890d96a835ea5",
+      "size": 923,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "payment_observation.json",
+      "role": "payment-observation",
+      "sha256": "d7279f916eaffe3ab0a01607c33a2db7acde6a7bc20b2882805c802aa7bbd488",
+      "size": 736,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "payment_receipt_claims.json",
+      "role": "receipts",
+      "sha256": "79da85f595f6eea506f56bbd607f27c2b68b11495abcbd89ca58481110612857",
+      "size": 1309,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "payment_submission.json",
+      "role": "submission",
+      "sha256": "ab96d432f9dcc63d27229b4687f258643e405b29c4756b40b7d25a3c614dfae9",
+      "size": 1370,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "provider_action.json",
+      "role": "action",
+      "sha256": "137944a80db0c59c34b4ad06597174b039e12e5e883a750cb257ce061d3107af",
+      "size": 519,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "provider_request.json",
+      "role": "request",
+      "sha256": "6cf3cb7a57f9c3ee175ed5a2d41855396ddde753a20295b01aa65ba17c848148",
+      "size": 5123,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "provider_response.json",
+      "role": "response",
+      "sha256": "15f741d6be7b141ef0fe62a89e6946d705677e628739ac030647bce429d9c321",
+      "size": 937,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "provider_response.sha256",
+      "role": "response-digest",
+      "sha256": "710a72228ba0e8a2dcc6243325961d6a65b00d95dc0898fbb2c4ac2b04605806",
+      "size": 71,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "provider_response_safe.json",
+      "role": "response-safe",
+      "sha256": "afa7cdd48472541c4e45f683a5369b15b658f238d2aa0cd657ac06e9760ccada",
+      "size": 1132,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "provider_selection.json",
+      "role": "selection",
+      "sha256": "7f1882af6dc904fa47048c4dcb62773891a3a51d18f2069091120993426a0891",
+      "size": 3668,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "quote.json",
+      "role": "quote",
+      "sha256": "a6915b5f5cb7884d738fdcdbf8ad2531ba6581ba08f61e52cdb4dd5f4df5afe6",
+      "size": 656,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "reconciliation.json",
+      "role": "reconciliation",
+      "sha256": "105c80fc6aaa81326f5b192d42dfd5c5181f477d459187ce7c3202ac14ad7152",
+      "size": 1518,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "reconciliation_preview.json",
+      "role": "reconciliation-preview",
+      "sha256": "3ea84dc364c89a176adf3e566f1172c32ff78343d763032b383c26afbbc34462",
+      "size": 1486,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "resource_requirements.json",
+      "role": "requirements",
+      "sha256": "c876157dd59827308f4776f20f438bf7962dcbe720224f8b3979d353dae87612",
+      "size": 715,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "run_context.json",
+      "role": "run-context",
+      "sha256": "e80f059894510d3d3008b8c6377fb59c52846b3367e38991c759aad6542a867d",
+      "size": 1120,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "settlement_proof.json",
+      "role": "settlement",
+      "sha256": "973604bf288d4a9abef3e031622cad250a0ae81dd1e8b37e29b48592f8352c51",
+      "size": 433,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "verdict.json",
+      "role": "verdict",
+      "sha256": "ff62e505f046d161e7437c7ff5642e33222039a354083bf8bd3d7b3a578a8932",
+      "size": 383,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "verification/result.json",
+      "role": "verification-verdict",
+      "sha256": "db742f9b192af3aad2b358e18386e71fc64e314156bb090044a5513c936d83a1",
+      "size": 83,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "wallet_state_after_funding.json",
+      "role": "wallet-state",
+      "sha256": "9761128cdda258adabeab9c9d4f93e88634717e8a8c928ec130e711a0e3d06db",
+      "size": 216,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "wallet_state_before.json",
+      "role": "wallet-state",
+      "sha256": "ba16a6696baa0dae982f6dc932fd2648e518458ecd10af2c3d112fe90957fcc1",
+      "size": 215,
+      "trust": "TRUSTED"
+    }
+  ],
+  "git_commit": "deb79275190eaf8131d126193d1f4404bacde3f5",
+  "git_dirty": null,
+  "job_id": "coord-e7561a092e78300d",
+  "manifest_sha256": "c008e7801a5c69f10b8bd35c872c15b0248c8d52918f05bd737af2af774c0a26",
+  "schema": "cp-job-evidence-manifest-v1",
+  "written_at": "2026-10-31T17:10:11Z"
+}

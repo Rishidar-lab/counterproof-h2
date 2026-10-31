@@ -1,0 +1,29 @@
+{
+  "buyer": "0xeA426bDBfA2f10f95E56199C0360eBF254285254",
+  "chain": "eip155:11155111",
+  "coordination_id": "coord-e7561a092e78300d",
+  "event_window": "PRE_EVENT",
+  "event_window_end_utc": "2026-12-01T23:59:59+00:00",
+  "event_window_start_utc": "2026-11-01T00:00:00+00:00",
+  "git_commit": "deb79275190eaf8131d126193d1f4404bacde3f5",
+  "git_dirty": true,
+  "honesty": {
+    "irreversibility_not_claimed": true,
+    "no_production_revenue": true,
+    "provider_confidence_is_not_truth": true,
+    "testnet": true
+  },
+  "in_event_window": false,
+  "intent": "SECURITY_REVIEW_GENERAL",
+  "intent_hash": "sha256:038963542986ce2307203a3a7fe9c44cfa8b894240ee625ea3ad8a3d14600074",
+  "job_id": "job-80d804dd72acc509",
+  "notes": [],
+  "profile_hash": "sha256:bf12e514ed3099e39ad624419c6b9e7a200560804e36ae9082ed06522d331470",
+  "provider": "5530",
+  "purchase_id": "sha256:7301413a13e499997efaa69795ae702b503d29effc38c765f5e44fe51825ac1a",
+  "purpose": "VALIDATION",
+  "schema": "cp-coordination-run-context-v1",
+  "testnet": true,
+  "utc_now": "2026-10-31T17:10:11Z",
+  "verification_target": "AUTH_NO_ANONYMOUS_WRITE"
+}
