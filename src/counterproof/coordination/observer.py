@@ -204,7 +204,10 @@ class ChainObserver:
 
     backend: ObserverBackend
     token: str | None = None
-    max_rounds: int = 3
+    max_rounds: int = 8  # fixture backends: hard round cap
+    max_wait_seconds: float = 75.0  # real backends: wall-clock cap
+    retry_delay: float = 6.0
+    sleep: Any = None
 
     def observe(
         self,
@@ -215,20 +218,45 @@ class ChainObserver:
         authorizer: str | None = None,
         nonce: str | None = None,
     ) -> PaymentObservation:
-        rounds = 0
+        """Observe until the policy is satisfied, the answer is final, or time is up.
+
+        Three things stay UNFINISHED rather than being reported as done:
+
+        * no receipt yet (``UNKNOWN``) — keep looking;
+        * a demotion (``REORGED``) — re-establish;
+        * included but not deep enough (``INCLUDED``) — **wait for depth**, because
+          "included" is not "confirmed".
+
+        A fixture backend advances instantly; a real backend sleeps between rounds.
+        """
+        import time as _time
+
+        sleeper = self.sleep or _time.sleep
+        fixture = hasattr(self.backend, "advance")
+        started = _time.monotonic()
         last: PaymentObservation | None = None
-        for attempt in range(self.max_rounds):
-            rounds = attempt + 1
+        rounds = 0
+        while True:
+            rounds += 1
             obs = self._observe_once(
                 tx_hash, policy=policy, prior=prior, authorizer=authorizer, nonce=nonce
             )
             obs.rounds = rounds
             last = obs
-            if obs.state == REORGED and hasattr(self.backend, "advance"):
-                self.backend.advance()
-                continue
-            if obs.state not in (UNKNOWN,):
+
+            deep_enough = (obs.confirmations or 0) >= policy.min_confirmations
+            if obs.state == CONFIRMED or obs.state == FAILED:
                 break
+            if obs.state == INCLUDED and deep_enough:
+                break
+            if fixture:
+                if rounds >= self.max_rounds:
+                    break
+                self.backend.advance()  # type: ignore[attr-defined]
+            else:
+                if _time.monotonic() - started >= self.max_wait_seconds:
+                    break
+                sleeper(self.retry_delay)
         assert last is not None
         return last
 

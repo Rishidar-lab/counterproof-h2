@@ -873,7 +873,12 @@ def run_coordination(
 
     # ---- observation (independent; the submitter is not the witness)
     observer_backend = RpcBackend(profile.rpc_url, timeout=profile.connect_timeout_seconds)
-    observer = ChainObserver(backend=observer_backend, token=profile.token_address)
+    observer = ChainObserver(
+        backend=observer_backend,
+        token=profile.token_address,
+        max_wait_seconds=75.0,
+        retry_delay=6.0,
+    )
     policy = FinalityPolicy(
         # Sepolia's finalized tag lags inclusion by ~2 epochs (~13 min), so an
         # immediate observation must use a depth rule. The mode is recorded, and the

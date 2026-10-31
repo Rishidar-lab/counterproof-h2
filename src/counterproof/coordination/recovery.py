@@ -56,7 +56,7 @@ class RetryPolicy:
 POLICIES: dict[str, RetryPolicy] = {
     OBSERVATION: RetryPolicy(
         OBSERVATION,
-        max_attempts=10,
+        max_attempts=3,  # each attempt itself waits for depth (<=75s)
         delay_seconds=6.0,
         may_spend=False,
         reconcile_first=True,

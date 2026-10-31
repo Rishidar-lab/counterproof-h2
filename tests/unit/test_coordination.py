@@ -398,62 +398,61 @@ def policy(**over):
     return FinalityPolicy(**base)
 
 
-def test_confirmed_only_when_policy_is_satisfied():
+def test_shallow_inclusion_is_not_confirmed_and_is_retried():
+    """'included' must not be reported as confirmed, and the observer must wait."""
     backend = reorg_scenarios()["DEPTH_THEN_OK"]
-    obs = ChainObserver(backend=backend, token="0x" + "cc" * 20)
-    first = obs.observe("0x" + "ab" * 32, policy=policy(min_confirmations=5))
-    assert first.state == INCLUDED and "confirmation" in first.reason
-    backend.advance()  # the chain progresses
-    second = obs.observe("0x" + "ab" * 32, policy=policy(min_confirmations=2), prior=first)
-    assert second.state == CONFIRMED
+    obs = ChainObserver(backend=backend, token="0x" + "cc" * 20, retry_delay=0)
+    # round 1 has 1 confirmation; the fixture advances, so a retry can satisfy depth
+    obs_result = obs.observe("0x" + "ab" * 32, policy=policy(min_confirmations=2))
+    assert obs_result.state == CONFIRMED
+    assert obs_result.rounds == 2, "the observer must have retried, not accepted depth 1"
+
+    # a fixture that never gets deeper stays INCLUDED
+    backend2 = reorg_scenarios()["RECEIPT_DELAYED"]
+    obs2 = ChainObserver(backend=backend2, token="0x" + "cc" * 20, max_rounds=3, retry_delay=0)
+    r2 = obs2.observe("0x" + "ab" * 32, policy=policy(min_confirmations=99))
+    assert r2.state == INCLUDED and "confirmation" in r2.reason
 
 
 def test_receipt_delayed_then_observed():
     backend = reorg_scenarios()["RECEIPT_DELAYED"]
-    obs = ChainObserver(backend=backend, token="0x" + "cc" * 20)
-    first = obs.observe("0x" + "ab" * 32, policy=policy())
-    assert first.state == UNKNOWN
-    backend.advance()
-    second = obs.observe("0x" + "ab" * 32, policy=policy(), prior=first)
-    assert second.state in (INCLUDED, CONFIRMED)
+    obs = ChainObserver(backend=backend, token="0x" + "cc" * 20, retry_delay=0)
+    # the observer retries by itself until a receipt appears (no resubmission)
+    out = obs.observe("0x" + "ab" * 32, policy=policy())
+    assert out.state in (INCLUDED, CONFIRMED)
+    assert out.rounds >= 2, "must have retried rather than accepting 'no receipt'"
+    assert backend.calls.count("get_receipt:0xabababab") >= 2
 
 
 def test_block_hash_change_is_reorged_and_not_finalized():
     backend = reorg_scenarios()["REORG_BLOCK_HASH_CHANGED"]
-    obs = ChainObserver(backend=backend, token="0x" + "cc" * 20)
-    first = obs.observe("0x" + "ab" * 32, policy=policy())
-    assert first.state in (INCLUDED, CONFIRMED)
-    backend.advance()  # the block is re-mined with a different hash
-    second = obs.observe(
-        "0x" + "ab" * 32,
-        policy=policy(),
-        prior=PaymentObservation(
-            state=first.state,
-            reason="",
-            block_number=first.block_number,
-            block_hash=first.block_hash,
-        ),
+    obs = ChainObserver(backend=backend, token="0x" + "cc" * 20, retry_delay=0)
+    # an observation recorded BEFORE the block was re-mined (hash 0x11..)
+    prior = PaymentObservation(
+        state="CONFIRMED",
+        reason="",
+        block_number=1_000_000,
+        block_hash="0x" + "11" * 32,
     )
-    assert second.state == REORGED
-    assert "hash changed" in second.reason
+    backend.advance()  # the block is re-mined with a different hash
+    out = obs.observe("0x" + "ab" * 32, policy=policy(), prior=prior)
+    assert out.state == REORGED
+    assert "hash changed" in out.reason
 
 
 def test_height_decrease_is_reorged():
     backend = reorg_scenarios()["REORG_HEIGHT_DECREASED"]
-    obs = ChainObserver(backend=backend, token="0x" + "cc" * 20)
-    first = obs.observe("0x" + "ab" * 32, policy=policy())
-    backend.advance()
-    second = obs.observe(
-        "0x" + "ab" * 32,
-        policy=policy(),
-        prior=PaymentObservation(
-            state=first.state,
-            reason="",
-            block_number=first.block_number,
-            block_hash=first.block_hash,
-        ),
+    obs = ChainObserver(backend=backend, token="0x" + "cc" * 20, retry_delay=0)
+    prior = PaymentObservation(
+        state="CONFIRMED",
+        reason="",
+        block_number=1_000_001,
+        block_hash="0x" + "33" * 32,
     )
-    assert second.state == REORGED
+    backend.advance()  # inclusion moves backwards
+    out = obs.observe("0x" + "ab" * 32, policy=policy(), prior=prior)
+    assert out.state == REORGED
+    assert "back to" in out.reason or "decreased" in out.reason
 
 
 def test_rpc_unavailable_is_unknown_not_failure():
