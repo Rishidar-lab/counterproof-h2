@@ -1,0 +1,152 @@
+{
+  "considered": [
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "190045"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "190046"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "190047"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "190048"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "190049"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "190050"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "190051"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "190052"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": true,
+      "provider_id": "5530"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "731001"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "77001"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "77002"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "77003"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "77004"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "77005"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "77006"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "77007"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "77008"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "77009"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "77010"
+    },
+    {
+      "advertised_price_atomic": 10000,
+      "intent_supported": true,
+      "mapped": false,
+      "provider_id": "9002"
+    }
+  ],
+  "discovery": {
+    "catalogue_count": 1876,
+    "catalogue_sha256": "sha256:5469c8dd6dc84bb4f6d54698dd7e46bd14fdebd347d26a1c6b5b724b11082367",
+    "http_status": 200,
+    "url": "https://devnode.telegraphprotocol.com/api/miners"
+  },
+  "endpoint": "/v1/intent",
+  "intent": "SECURITY_REVIEW_GENERAL",
+  "mapper": "verity_intent_v1",
+  "note": "Provider selection is an acquisition decision; it confers no truth value.",
+  "provider": {
+    "advertised_price_atomic": 10000,
+    "endpoint_paths": [
+      "/v1/intent"
+    ],
+    "name": "Telegraph Verity Intelligence",
+    "protocol": "generic",
+    "provider_id": "5530",
+    "slug": "telegraph-verity-intelligence"
+  },
+  "schema": "cp-selection-v1",
+  "selected_at": "2026-10-31T16:57:55Z (operator pin)"
+}

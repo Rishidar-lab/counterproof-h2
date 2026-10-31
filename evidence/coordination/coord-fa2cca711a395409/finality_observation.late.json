@@ -1,0 +1,35 @@
+{
+  "late_revision_sha256": "sha256:00a540c851f4cd63abfd77d67f2fc9961b063c8c742583d3456b98c0fc2d363e",
+  "reason": "receipt with matching AuthorizationUsed and Transfer logs (finality: depth_2_confirmations)",
+  "reobserved_at": "2026-10-31T17:05:56Z",
+  "revision": "late-1",
+  "rewrites_original": false,
+  "schema": "cp-late-reobservation-v1",
+  "settlement": {
+    "authorization_log_index": 15,
+    "block_hash": "0xdccb6278915b989b0d6646efce6d15a387152f951b4b32df5a00aa28ba5e0a1a",
+    "block_number": 12035180,
+    "confirmations": null,
+    "fields": {
+      "amount_atomic": "10000",
+      "authorizer": "0xea426bdbfa2f10f95e56199c0360ebf254285254",
+      "confirmations": 38,
+      "finality_mode": "depth_2_confirmations",
+      "nonce": "0x23f55719776b5ec5296e7a66637ab9a4c271da3f2137ee0b0fd807c0f07c44e1",
+      "payee": "0x3624eb012b5e998bb57b6be6c9cfc9c4bc5eb99b",
+      "token": "0xcc194e1a843b658526d0d5c431f670028582ae17",
+      "token_logs_examined": 2
+    },
+    "finality": "depth_2_confirmations",
+    "head": null,
+    "reason": "receipt with matching AuthorizationUsed and Transfer logs (finality: depth_2_confirmations)",
+    "status": "SETTLED",
+    "transfer_log_index": 16,
+    "tx_hash": "0xcc3793669d241109c3ccfdb8b588c60743f7a18e52ec7d7d22396471cba1ba42"
+  },
+  "tx_hash": "0xcc3793669d241109c3ccfdb8b588c60743f7a18e52ec7d7d22396471cba1ba42",
+  "tx_recovery": {
+    "attempted": false
+  },
+  "verdict": "CONFIRMED_UNDER_POLICY"
+}

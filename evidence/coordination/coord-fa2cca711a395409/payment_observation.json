@@ -1,0 +1,21 @@
+{
+  "amount_atomic": "10000",
+  "authorization_used": true,
+  "block_hash": "0xdccb6278915b989b0d6646efce6d15a387152f951b4b32df5a00aa28ba5e0a1a",
+  "block_number": 12035180,
+  "confirmations": 0,
+  "head": 12035180,
+  "network": "eip155:11155111",
+  "observed_at": "2026-10-31T16:58:18Z",
+  "observer_is_not_the_submitter": true,
+  "provider": "5530",
+  "raw_sha256": "sha256:61a29f62b13d690ad7eeb63752d2c2942bfa76a863aa9f520a04f1bd1385adf3",
+  "reason": "only 0 confirmation(s) < policy minimum 2",
+  "receipt_status": 1,
+  "reorg_detail": null,
+  "rounds": 1,
+  "schema": "cp-payment-observation-v1",
+  "state": "INCLUDED",
+  "token_logs_matched": 0,
+  "tx_hash": "0xcc3793669d241109c3ccfdb8b588c60743f7a18e52ec7d7d22396471cba1ba42"
+}

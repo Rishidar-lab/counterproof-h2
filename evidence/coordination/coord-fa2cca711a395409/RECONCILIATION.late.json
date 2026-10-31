@@ -1,0 +1,36 @@
+{
+  "authorization_hash": "sha256:e3ac8c961d39f215cc0e57fe04a1488f2553afa05368b1050aa31c9edd2ebb62",
+  "coordination_id": "coord-fa2cca711a395409",
+  "coordination_result": "PARTIAL_AUTONOMY",
+  "expected_amount": "10000",
+  "expected_network": "eip155:11155111",
+  "expected_provider": "5530",
+  "findings": [
+    "finality: PENDING (settlement=UNKNOWN; receipt block 12035180 is above finalized head 12035089)",
+    "receipt claims miner 4831 / intent FACT_CHECK while the response envelope says miner 5530 / intent SECURITY_REVIEW: two conflicting claims, both recorded",
+    "intent claim conflict: receipt FACT_CHECK vs envelope SECURITY_REVIEW"
+  ],
+  "intelligence_received": true,
+  "intent_hash": "sha256:feb762a4603d70c59229351cded432c21592788cb2a7c73d84c74b9b66a93fed",
+  "late_revision": "late-1",
+  "late_revision_note": "recomputed after the bundle was sealed; the sealed revision remains authoritative for what was known at the time",
+  "local_verification": null,
+  "mismatches": [],
+  "observed_amount": "10000",
+  "observed_network": "eip155:11155111",
+  "observed_provider": "5530",
+  "payment_status": "CONFIRMED",
+  "provider_claims": {
+    "bound_intent": "SECURITY_REVIEW_GENERAL",
+    "bound_provider": "5530",
+    "envelope_intent": "SECURITY_REVIEW",
+    "envelope_provider": "5530",
+    "receipt_intent": "FACT_CHECK",
+    "receipt_provider": "4831"
+  },
+  "provider_response_hash": "sha256:5ba87aaeeb46935a67c05a2fe8e4eb27c4eb1fa34cd8fb8e77ecb1fb05752c46",
+  "reason": "settlement confirmed late, but the delivered answer was not locally executable",
+  "recomputed_from_evidence": true,
+  "reconciled_at": "2026-10-31T17:05:58Z",
+  "schema": "cp-coordination-reconciliation-v1"
+}

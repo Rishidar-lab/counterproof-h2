@@ -1,0 +1,19 @@
+{
+  "attempt_committed": true,
+  "delivered": true,
+  "one_submission_only": true,
+  "purchase_id": "sha256:f1dd1f48af8ff5111d42a459d818c2813e1e86f4127e23bc04aa18127b0dbb1c",
+  "remaining_seconds_before_send": 58.03,
+  "response_sha256": "sha256:5ba87aaeeb46935a67c05a2fe8e4eb27c4eb1fa34cd8fb8e77ecb1fb05752c46",
+  "safe_headers": {
+    "cf-ray": "a53433ad5fea6d3b-SIN",
+    "content-length": "937",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Sat, 31 Oct 2026 16:58:16 GMT",
+    "payment-response": "eyJzdWNjZXNzIjp0cnVlLCJwYXllciI6IjB4ZUE0MjZiREJmQTJmMTBmOTVFNTYxOTlDMDM2MGVCRjI1NDI4NTI1NCIsInRyYW5zYWN0aW9uIjoiMHhjYzM3OTM2NjlkMjQxMTA5YzNjY2ZkYjhiNTg4YzYwNzQzZjdhMThlNTJlYzdkN2QyMjM5NjQ3MWNiYTFiYTQyIiwibmV0d29yayI6ImVpcDE1NToxMTE1NTExMSJ9",
+    "server": "cloudflare",
+    "x-telegraph-receipt": "eyJyZWNlaXB0X2hhc2giOiIweDhhMzhhOGRlMzEwNTE0ZTI0NTA2NDFlYzI5ZDFhOTU4NTQ4YmJmNTU5ZjU0MWExZjdiZGNhNjQwZTI5NWVkNDYiLCJyYWlsIjoieDQwMiIsInBheWVyIjoiMHhlQTQyNmJEQmZBMmYxMGY5NUU1NjE5OUMwMzYwZUJGMjU0Mjg1MjU0IiwibWluZXIiOiI0ODMxIiwiaW50ZW50IjoiRkFDVF9DSEVDSyIsImFtb3VudF91dXNkYyI6IjEwMDAwIiwiZXBvY2hfaWQiOjE5NDIsInNldHRsZW1lbnQiOiJvbmNoYWluIiwiY2hhaW4iOiJlaXAxNTU6MTExNTUxMTEiLCJ0eF9oYXNoIjoiMHhjYzM3OTM2NjlkMjQxMTA5YzNjY2ZkYjhiNTg4YzYwNzQzZjdhMThlNTJlYzdkN2QyMjM5NjQ3MWNiYTFiYTQyIiwidGltZXN0YW1wIjoxNzkzNDY1ODk2fQ=="
+  },
+  "size": 937,
+  "status": 200
+}

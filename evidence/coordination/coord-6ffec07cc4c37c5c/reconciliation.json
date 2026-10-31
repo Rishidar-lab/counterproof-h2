@@ -1,0 +1,35 @@
+{
+  "authorization_hash": "sha256:8de34bcbed5a7e414c0c7bbf3d3c108da9772ee44d3c8bd5931d697866fd78d8",
+  "coordination_id": "coord-6ffec07cc4c37c5c",
+  "coordination_result": "INCONCLUSIVE",
+  "expected_amount": "10000",
+  "expected_network": "eip155:11155111",
+  "expected_provider": "5530",
+  "findings": [
+    "finality: PENDING (settlement=UNKNOWN; receipt block 12035189 is above finalized head 12035121)",
+    "receipt claims miner 4831 / intent FACT_CHECK while the response envelope says miner 5530 / intent SECURITY_REVIEW: two conflicting claims, both recorded",
+    "intent claim conflict: receipt FACT_CHECK vs envelope SECURITY_REVIEW"
+  ],
+  "intelligence_received": true,
+  "intent_hash": "sha256:bbe1a639c85b1287db254eff608c88d0965e62d5155403da581c70357f399ac5",
+  "journal_chain_findings": [],
+  "local_verification": "None",
+  "mismatches": [],
+  "observed_amount": "10000",
+  "observed_network": "eip155:11155111",
+  "observed_provider": "5530",
+  "payment_status": "INCLUDED",
+  "provider_claims": {
+    "bound_intent": "SECURITY_REVIEW_GENERAL",
+    "bound_provider": "5530",
+    "envelope_intent": "SECURITY_REVIEW",
+    "envelope_provider": "5530",
+    "receipt_intent": "FACT_CHECK",
+    "receipt_provider": "4831"
+  },
+  "provider_response_hash": "sha256:b48a819161af85ef9cc8bfec79d041031338f408adc9d7885883461cc0d2fb32",
+  "reason": "payment not confirmed under policy (INCLUDED)",
+  "recomputed_from_evidence": true,
+  "reconciled_at": "2026-10-31T17:00:06Z",
+  "schema": "cp-coordination-reconciliation-v1"
+}

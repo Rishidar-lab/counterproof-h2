@@ -1,0 +1,40 @@
+{
+  "claims_not_proof": true,
+  "payment_response": {
+    "claim_only": true,
+    "decoded": {
+      "network": "eip155:11155111",
+      "payer": "0xeA426bDBfA2f10f95E56199C0360eBF254285254",
+      "success": true,
+      "transaction": "0xcc3793669d241109c3ccfdb8b588c60743f7a18e52ec7d7d22396471cba1ba42"
+    },
+    "error": null,
+    "header_name": "payment-response",
+    "notes": [],
+    "raw_b64_bytes": 240,
+    "raw_b64_sha256": "sha256:aac3c89d6382550be416a7817dfcef593ce56e26fc285d0fdfbc578de42f67cd",
+    "status": "PRESENT"
+  },
+  "x_telegraph_receipt": {
+    "claim_only": true,
+    "decoded": {
+      "amount_uusdc": "10000",
+      "chain": "eip155:11155111",
+      "epoch_id": 1942,
+      "intent": "FACT_CHECK",
+      "miner": "4831",
+      "payer": "0xeA426bDBfA2f10f95E56199C0360eBF254285254",
+      "rail": "x402",
+      "receipt_hash": "0x8a38a8de310514e2450641ec29d1a958548bbf559f541a1f7bdca640e295ed46",
+      "settlement": "onchain",
+      "timestamp": 1793465896,
+      "tx_hash": "0xcc3793669d241109c3ccfdb8b588c60743f7a18e52ec7d7d22396471cba1ba42"
+    },
+    "error": null,
+    "header_name": "x-telegraph-receipt",
+    "notes": [],
+    "raw_b64_bytes": 508,
+    "raw_b64_sha256": "sha256:2e45187b646aa0866f7a3dfe35f664f70be81a7e56e0f8b581cc044c4e9060c0",
+    "status": "PRESENT"
+  }
+}
