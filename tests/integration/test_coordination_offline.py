@@ -120,6 +120,16 @@ def opts(tmp_path, **over):
     return O.CoordinationOptions(**base)
 
 
+@pytest.fixture(autouse=True)
+def _open_live_gate(monkeypatch):
+    """--live semantics without a real wallet: the replay transport is the wallet.
+
+    The explicit env gate is exercised separately by
+    `test_live_gate_is_enforced_before_anything_happens`.
+    """
+    monkeypatch.setenv("COUNTERPROOF_ENABLE_REAL_PURCHASE", "true")
+
+
 @pytest.fixture(scope="module", autouse=True)
 def _keys(tmp_path_factory):
     global SPONSOR_ADDR
@@ -252,3 +262,20 @@ def test_boundary_when_there_is_no_route(tmp_path, monkeypatch):
     assert res.result == T.HUMAN_INTERVENTION_REQUIRED
     assert (res.directory / "autonomy_boundary.json").is_file()
     assert res.metrics["counts"]["human_required_transitions"] >= 1
+
+
+def test_live_gate_is_enforced_before_anything_happens(demo_repo, tmp_path, monkeypatch):
+    """--live with the env gate closed must not fund, sign or send."""
+    patch_runtime(monkeypatch)
+    monkeypatch.delenv("COUNTERPROOF_ENABLE_REAL_PURCHASE", raising=False)
+    session = OfflineSession.load(REPO_ROOT / "fixtures" / "h2" / "offline_positive.json")
+    client = ReplayHttpClient(session)
+    o = opts(
+        tmp_path, repo=demo_repo["path"], base=demo_repo["base"], head=demo_repo["head"], live=True
+    )
+    res = O.run_coordination(o, http=client)
+
+    assert res.result == T.HUMAN_INTERVENTION_REQUIRED
+    assert (res.directory / "autonomy_boundary.json").is_file()
+    assert "LIVE_GATE_CLOSED" in " ".join(res.notes)
+    assert client.calls == [], "nothing should even have been requested"

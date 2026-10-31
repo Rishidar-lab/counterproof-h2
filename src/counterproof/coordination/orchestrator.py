@@ -151,8 +151,11 @@ class CoordinationResult:
 # --------------------------------------------------------------------- helpers
 
 
-def _env(name: str) -> str | None:
-    return os.environ.get(name) or None
+def _env(name: str, default: str | None = None, *, lower: bool = False) -> str | None:
+    val = os.environ.get(name, default)
+    if val is None:
+        return None
+    return val.lower() if lower else val
 
 
 def _sentinel_present(path: str | Path) -> dict[str, Any] | None:
@@ -338,6 +341,36 @@ def run_coordination(
         ),
         data={"intent_skeleton_hash": intent.intent_hash(), "job_id": job.job_id},
     )
+
+    # Broadcast gate: the same explicit, default-off switch as `procure`. Checked
+    # before anything at all happens, so a live run can never be accidental.
+    if opts.live and _env("COUNTERPROOF_ENABLE_REAL_PURCHASE", "false", lower=True) not in (
+        "1",
+        "true",
+        "yes",
+    ):
+        journal.append(
+            actor=ORCHESTRATOR,
+            event="LIVE_GATE_CLOSED",
+            human_intervention=T.OTHER,
+            failure_class=T.HUMAN_DEPENDENCY,
+            detail="--live given but COUNTERPROOF_ENABLE_REAL_PURCHASE is not true",
+        )
+        machine.move("AUTONOMY_BOUNDARY", "live gate closed", human_intervention=T.OTHER)
+        return _finish_boundary(
+            ev,
+            machine,
+            journal,
+            intent,
+            job,
+            profile,
+            opts,
+            stage="BROADCAST_GATE",
+            reason="LIVE_GATE_CLOSED",
+            tried=[],
+            capability="export COUNTERPROOF_ENABLE_REAL_PURCHASE=true",
+            intervention=T.OTHER,
+        )
 
     ledger = L.Ledger(Path(opts.ledger_path or profile.ledger_path))
     ledger.register_budget_epoch(
