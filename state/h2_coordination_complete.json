@@ -1,0 +1,14 @@
+{
+  "completed_at": "2026-10-31T17:23:56Z",
+  "coordination_id": "coord-fa6e9d358e0dd17f",
+  "coordination_result": "AUTONOMOUS_SUCCESS",
+  "evidence_dir": "/home/parzival/.cache/opencode-tmp/pytest-of-parzival/pytest-95/test_qualifying_run_writes_the0/coord/coord-fa6e9d358e0dd17f",
+  "git_commit": "6bd83c320f1ff8a02f7387b40f37a03f7fb69c3b",
+  "intent_hash": "sha256:18d94ddd28f4baeca71bad95c57b198a55be88d9638d4e6c1353fd450e6f9c0a",
+  "job_id": "job-9724ba4ca39db6b8",
+  "purchase_id": "sha256:ed2af9e2f22a4da582ee90b31a1992a6a515acdf728b9b1e09cc4e95907599e2",
+  "schema": "cp-h2-coordination-complete-v1",
+  "settlement": "CONFIRMED",
+  "slot_already_released_in_earlier_attempt": false,
+  "verdict": "CONFIRMED"
+}

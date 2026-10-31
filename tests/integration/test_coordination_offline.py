@@ -279,3 +279,29 @@ def test_live_gate_is_enforced_before_anything_happens(demo_repo, tmp_path, monk
     assert (res.directory / "autonomy_boundary.json").is_file()
     assert "LIVE_GATE_CLOSED" in " ".join(res.notes)
     assert client.calls == [], "nothing should even have been requested"
+
+
+def test_qualifying_run_writes_the_one_shot_sentinel(demo_repo, tmp_path, monkeypatch):
+    """A QUALIFYING run inside the window must write the sentinel exactly once."""
+    patch_runtime(monkeypatch)
+    monkeypatch.setattr(O, "in_event_window", lambda *a, **k: True)  # pretend the window is open
+    session = OfflineSession.load(REPO_ROOT / "fixtures" / "h2" / "offline_positive.json")
+    sentinel = tmp_path / "sentinel.json"
+    o = opts(
+        tmp_path,
+        repo=demo_repo["path"],
+        base=demo_repo["base"],
+        head=demo_repo["head"],
+        live=True,
+        purpose="QUALIFYING",
+        sentinel_path=str(sentinel),
+    )
+    res = O.run_coordination(o, http=ReplayHttpClient(session))
+    # the replayed fixture DOES carry an executable counterexample, so this offline
+    # qualifying run is a full success (the live provider's answer was not)
+    assert res.result in (T.AUTONOMOUS_SUCCESS, T.AUTONOMOUS_SUCCESS_WITH_RECOVERY)
+    assert sentinel.is_file(), "the qualifying run must mark completion"
+    doc = json.loads(sentinel.read_text())
+    assert doc["coordination_id"] == res.coordination_id
+    assert doc["settlement"] == "CONFIRMED"
+    assert doc["evidence_dir"]

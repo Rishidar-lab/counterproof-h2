@@ -815,6 +815,7 @@ def run_coordination(
             notes=["durable at-most-once: nothing was re-sent"],
             reason="slot already attempted",
             window=window_label,
+            sentinel_path=opts.sentinel_path,
             slot_already_released=True,
         )
     authorization = payment.authorize(
@@ -864,6 +865,7 @@ def run_coordination(
             notes=["dry run: no submission, no spend"],
             reason="dry run",
             window=window_label,
+            sentinel_path=opts.sentinel_path,
         )
 
     # ---- one submission
@@ -1197,6 +1199,7 @@ def run_coordination(
         notes=[],
         reason=finality_doc["verdict"],
         window=window_label,
+        sentinel_path=opts.sentinel_path,
     )
 
 
@@ -1282,6 +1285,7 @@ def _finalize(
     reason: str,
     window: str,
     slot_already_released: bool = False,
+    sentinel_path: str | Path | None = None,
 ) -> CoordinationResult:
     if verification is not None and not (ev.path("verification/result.json")).exists():
         ev.write_json("verification/result.json", verification, role="verification-verdict")
@@ -1370,7 +1374,7 @@ def _finalize(
     )
     if qualifying_done:
         _write_sentinel(
-            SENTINEL,
+            sentinel_path or SENTINEL,
             {
                 "schema": "cp-h2-coordination-complete-v1",
                 "completed_at": utc_now_iso(),
@@ -1387,7 +1391,11 @@ def _finalize(
             },
         )
         sentinel_written = True
-        journal.append(actor=ORCHESTRATOR, event="SENTINEL_WRITTEN", detail=f"{SENTINEL}")
+        journal.append(
+            actor=ORCHESTRATOR,
+            event="SENTINEL_WRITTEN",
+            detail=f"{sentinel_path or SENTINEL}",
+        )
 
     manifest = ev.finalize(verdict_doc=verdict_doc, reconciliation=reconciliation_doc)
     return CoordinationResult(
