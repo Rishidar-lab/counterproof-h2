@@ -38,6 +38,7 @@ counterproof doctor                                   # what is usable right now
 ./scripts/h2_run.sh --live                            # ONE bounded testnet purchase
 counterproof verify-job evidence/h2/<dir>             # offline: recompute hashes + verdict
 counterproof ledger                                   # durable payment state
+counterproof coordinate --purpose VALIDATION --live …  # the coordination experiment (below)
 ```
 
 What a live run does, in order: exact patch identity → intent selection →
@@ -54,6 +55,7 @@ The provider's `verdict` and `confidence` are recorded and then ignored. Only a
 locally reproduced contradiction can move anything, and only a reproduced
 *blocking* one may reject a patch.
 
+* [docs/COORDINATION_RESULTS.md](docs/COORDINATION_RESULTS.md) — the coordination experiment and what it found
 * [docs/TELEGRAPH_H2_ALIGNMENT.md](docs/TELEGRAPH_H2_ALIGNMENT.md) — track, mission, Intent, why Telegraph is load-bearing
 * [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — pipeline diagram and module map
 * [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md) — spend guards, idempotency, secret handling
@@ -130,6 +132,29 @@ bash sandbox_assets/provision.sh
 .venv/bin/counterproof verify out/counterproof-evidence-<run_id>.tar.gz
 .venv/bin/counterproof inspect out/counterproof-evidence-<run_id>.tar.gz
 ```
+
+## Coordination experiment (autonomy + NexEscrow boundary)
+
+`counterproof coordinate` runs the whole lifecycle as an *instrumented experiment*:
+it computes what resources it needs, provisions them through a bounded funding
+ladder, discovers a counterparty, binds it into a hashed intent, authorizes a capped
+payment, submits once, observes the chain **as a separate actor**, verifies the
+purchased intelligence locally, reconciles intent vs settlement vs result, and seals
+a hash-chained trace plus autonomy metrics.
+
+```bash
+./scripts/h2_autonomous_coordination.sh --status   # sentinel + window
+./scripts/h2_autonomous_coordination.sh            # dry run against the live node
+./scripts/h2_autonomous_coordination.sh --live     # ONE real testnet purchase
+```
+
+Measured, not claimed: real runs on Ethereum Sepolia, including two failures that
+were recovered *without a second payment*, are in
+[docs/COORDINATION_RESULTS.md](docs/COORDINATION_RESULTS.md). A failed autonomous
+step is recorded as a result — see
+[docs/AGENT_COORDINATION_FAILURE_TAXONOMY.md](docs/AGENT_COORDINATION_FAILURE_TAXONOMY.md)
+— and the NexEscrow mapping is in
+[docs/NEXESCROW_AGENT_COORDINATION_FINDINGS.md](docs/NEXESCROW_AGENT_COORDINATION_FINDINGS.md).
 
 ### The demo
 

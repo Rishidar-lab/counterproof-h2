@@ -192,3 +192,53 @@ anything not listed as Supported is not claimed.
 `CONFIRMED | REJECTED | INCONCLUSIVE | ERROR` as the vocabulary for the verdict
 about *purchased intelligence*, and keeps `MERGE | HOLD | REJECT` strictly for the
 underlying v1 gate.
+
+
+---
+
+# CLAIMS.md — coordination experiment addendum (2026-10-31)
+
+## Supported (observed on Ethereum Sepolia, testnet only)
+
+1. **An agent can provision its own testnet resources from a configured sponsor.**
+   The agent calculated the requirement, rehearsed the call, minted exactly the
+   shortfall, observed its own funding transaction and confirmed the resulting
+   balance. Funding tx recorded in the bundle. *One sponsor, one asset, small N.*
+2. **A lost HTTP response does not lose the payment.** After a real timeout, the
+   agent recovered the settlement transaction from chain state alone
+   (`authorizationState` + bounded `eth_getLogs` on `(authorizer, nonce)`) and never
+   re-sent. Two of three live runs were recovered this way.
+3. **Submission is once per slot.** A retry with the same epoch issues no new
+   signature and no new submission; the ledger refuses at preflight.
+4. **Observation is independent of submission** — a separate observer establishes
+   inclusion, depth and token logs, and demotes on a changed block hash.
+5. **Everything is instrumented**: hash-chained journal, autonomy metrics,
+   intervention categories, and a sealed bundle that a third party re-verifies and
+   re-reconciles offline.
+6. **A pre-window run is refused, and it is not relabelled.** `QUALIFYING` before
+   2026-11-01T00:00:00Z fails preflight with the reason recorded.
+
+## Not claimed
+
+1. ❌ **"The qualifying (event-window) purchase has happened."** All live purchases
+   so far are `VALIDATION` runs made on 2026-10-31 (labelled `PRE_EVENT`).
+2. ❌ **"Fully autonomous from nothing."** Provisioning needs a *human-created*
+   sponsor key funded once; the public faucet path is captcha-gated (recorded as an
+   autonomy boundary, not circumvented).
+3. ❌ **"Settlement is final."** The verdict is `CONFIRMED_UNDER_POLICY` under an
+   explicit depth policy; Sepolia's `finalized` tag lags inclusion by ~13 minutes,
+   so an immediate check is `PENDING`.
+4. ❌ **"The provider produced executable intelligence."** In the sealed live run the
+   purchased answer was a static heuristic scan with no runnable block =>
+   `INCONCLUSIVE` (sealed) / `PARTIAL_AUTONOMY` (late revision).
+5. ❌ **"Provider quality is measured."** Three deliveries, one provider.
+6. ❌ **"Reorg handling is proven live."** Fixture-tested only.
+7. ❌ **"Session keys / smart accounts work."** `SESSION_KEY_EXPERIMENT = DEFERRED`.
+
+## Vocabulary
+
+`CONFIRMED_UNDER_POLICY` (never "irreversible"); observation states are
+`SUBMITTED/OBSERVED/INCLUDED/CONFIRMED/FAILED/REORGED/UNKNOWN`; the coordination
+result is one of `AUTONOMOUS_SUCCESS`, `AUTONOMOUS_SUCCESS_WITH_RECOVERY`,
+`PARTIAL_AUTONOMY`, `HUMAN_INTERVENTION_REQUIRED`, `COORDINATION_FAILED`,
+`INCONCLUSIVE`.
