@@ -1183,7 +1183,7 @@ claims marked `NOT YET DEMONSTRATED`).
 | `tests/unit` | 34 | 612 | pass |
 | `tests/integration` | 9 | 78 | pass |
 | `tests/adversarial` | 3 | 61 | pass |
-| **total** | **47** | **751** | **751 passed / 0 failed / 0 skipped in 249.25 s** |
+| **total** | **47** | **751** | **751 passed / 0 failed / 0 skipped in 249.25 s** (247.64 s on a re-run at `c5bab5e`) |
 
 Static gates: `ruff check .` → clean; `ruff format --check .` → 169 files already formatted;
 `mypy` (strict) → success, 109 source files. CI runs lint, format, typecheck, unit, integration,
