@@ -1,0 +1,8 @@
+{
+  "attempt_committed": true,
+  "notes": [
+    "200 delivered: settlement still requires independent chain evidence"
+  ],
+  "purchase_id": "sha256:2b64e7a3ee7fafcb1caa94261ba4a709a9db8fd29677fab2b45592b19d4b7595",
+  "remaining_seconds_before_send": 59.96
+}

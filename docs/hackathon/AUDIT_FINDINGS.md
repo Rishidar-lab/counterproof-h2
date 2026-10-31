@@ -87,7 +87,19 @@ the demo to the live run will notice the demo looks better. That is stated expli
 
 ---
 
-## G. Verification commands used for this audit
+## H. Commit trail produced by this audit
+
+| Commit | Subject |
+|---|---|
+| `691c1da` | inspected HEAD — `fix(h2): distinguish validation state from qualifying purchase sentinel` (751 passed) |
+| `e258a2b` | `docs(hackathon): judge-facing dossier for Telegraph Season II Apps & Agents` |
+| `ed5c3f3` | `docs: correct stale payment status and an unreproducible gas figure` (items A and B above) |
+
+Nothing in the product code changed. The audited behaviour at `691c1da` is what the dossier describes.
+
+---
+
+## I. Verification commands used for this audit
 
 ```bash
 git rev-parse HEAD && git status --short

@@ -1,0 +1,18 @@
+{
+  "candidate_block_sha256": [
+    "sha256:d71fc6f4a72c4e1a61fb2871e3dc9ea8e7a50218b9a3769ca5bea35d5c440fd6"
+  ],
+  "claimed_ref": null,
+  "extractor_version": "cp-extract-v1",
+  "kind": "RUN_PYTEST_FILE",
+  "notes": [
+    "1 candidate block(s); first one selected"
+  ],
+  "provider_confidence": 0.9,
+  "provider_text_is_not_truth": true,
+  "provider_verdict": "Secure",
+  "pytest_sha256": "sha256:d71fc6f4a72c4e1a61fb2871e3dc9ea8e7a50218b9a3769ca5bea35d5c440fd6",
+  "pytest_size": 271,
+  "response_sha256": "sha256:fb8ec75603f8cf95ed82de79d2bf0237efeaf9d0dc47bf662045e5e5347f79f9",
+  "response_shape": "verity_intent"
+}

@@ -10,6 +10,7 @@
 | **Document date** | 2026-10-31 (machine clock; `date -u` cross-checked against an HTTP `Date` header during capture) |
 | **Repository** | `/home/parzival/counterproof` — branch `main`, **no git remote configured** |
 | **Commit inspected** | `691c1da242e5801d8f6661826d98740d8bb8d33b` |
+| **Follow-up commits from this audit** | `e258a2b` (this dossier and its assets) · `ed5c3f3` (documentation corrections, `AUDIT_FINDINGS.md`) |
 | **Working tree at audit start** | clean (`git status --short` empty) |
 | **Network** | Ethereum Sepolia (`eip155:11155111`), **testnet only** |
 | **Asset** | test USDC `0xcc194e1a843B658526D0D5C431f670028582Ae17` (6 decimals) |
