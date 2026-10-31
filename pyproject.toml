@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "counterproof"
-version = "0.1.0"
+version = "0.2.0"
 description = "A merge gate that buys adversarial tests, not opinions (Phase 1 spine — no live procurement)."
 requires-python = ">=3.12"
 # LICENSING DECISION DEFERRED.

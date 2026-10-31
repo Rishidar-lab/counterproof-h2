@@ -19,7 +19,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from counterproof import PHASE, __version__
+from counterproof import PHASE, SEASON, __version__
 from counterproof.evidence.bundle import safe_extract
 from counterproof.pipeline import run_gate
 from counterproof.sandbox.runner import SandboxUnavailable
@@ -34,7 +34,9 @@ def _build_parser() -> argparse.ArgumentParser:
         description="A merge gate that buys adversarial tests, not opinions.",
     )
     p.add_argument(
-        "--version", action="version", version=f"counterproof {__version__} (phase {PHASE})"
+        "--version",
+        action="version",
+        version=f"counterproof {__version__} ({SEASON}; v1 spine phase {PHASE})",
     )
     sub = p.add_subparsers(dest="cmd", required=True)
 
