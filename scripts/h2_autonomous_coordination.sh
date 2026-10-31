@@ -24,6 +24,8 @@ TARGET="${COUNTERPROOF_TARGET_REPO:-$REPO_ROOT/evidence/target/authz_demo}"
 PROFILE="${COUNTERPROOF_PROFILE:-config/telegraph/sepolia.yaml}"
 OUT="${COUNTERPROOF_OUT:-evidence/coordination}"
 KEY_FILE="${COUNTERPROOF_KEY_FILE:-$HOME/.secrets/counterproof-h2.sepolia.key}"
+#: A STABLE epoch: retries share one slot, so a retry can never buy twice.
+EPOCH="${COUNTERPROOF_ACQUISITION_EPOCH:-h2-qualifying-1}"
 SPONSOR_FILE="${COUNTERPROOF_SPONSOR_FILE:-$HOME/.secrets/counterproof-sponsor.sepolia.key}"
 PY="$REPO_ROOT/.venv/bin/python"
 

@@ -1,0 +1,36 @@
+{
+  "autonomy_boundaries": [],
+  "coordination_id": "coord-4f6a59a89b73729d",
+  "coordination_result": "INCONCLUSIVE",
+  "counts": {
+    "actual_payments": 0,
+    "autonomous_transitions": 14,
+    "duplicate_payments": 0,
+    "events": 45,
+    "human_required_transitions": 0,
+    "payment_attempts": 0,
+    "reconciliation_mismatches": 0,
+    "recovery_attempts": 0,
+    "recovery_failures": 0,
+    "recovery_successes": 0,
+    "transitions": 14
+  },
+  "failure_classes": {},
+  "final_state": "EVIDENCE_FINALIZED",
+  "generated_at": "2026-10-31T17:07:13Z",
+  "human_interventions": [],
+  "ratio_definition": "autonomous_transitions / total_transitions over journaled state changes; an experiment-specific engineering metric, not a measure of intelligence",
+  "schema": "cp-autonomy-metrics-v1",
+  "spend": {
+    "funding_gas_wei": "0",
+    "funding_provisioned_atomic": "0",
+    "note": "testnet only; no production revenue implied",
+    "purchase_atomic": "0"
+  },
+  "timing": {
+    "duration_seconds": 25.0,
+    "finished_at": "2026-10-31T17:07:13Z",
+    "started_at": "2026-10-31T17:06:48Z"
+  },
+  "transition_autonomy_ratio": 1.0
+}

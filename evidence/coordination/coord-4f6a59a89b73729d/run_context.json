@@ -1,0 +1,31 @@
+{
+  "buyer": "0xeA426bDBfA2f10f95E56199C0360eBF254285254",
+  "chain": "eip155:11155111",
+  "coordination_id": "coord-4f6a59a89b73729d",
+  "event_window": "PRE_EVENT",
+  "event_window_end_utc": "2026-12-01T23:59:59+00:00",
+  "event_window_start_utc": "2026-11-01T00:00:00+00:00",
+  "git_commit": "06a49f5a6b02208fde76fd5e0bfbc2f77f2c44b6",
+  "git_dirty": true,
+  "honesty": {
+    "irreversibility_not_claimed": true,
+    "no_production_revenue": true,
+    "provider_confidence_is_not_truth": true,
+    "testnet": true
+  },
+  "in_event_window": false,
+  "intent": "SECURITY_REVIEW_GENERAL",
+  "intent_hash": "sha256:b5b06dd87e048c7ea3c09fcdab0848f204191ab8fe252d015f24eb2b181b9999",
+  "job_id": "job-437fbb632bfb2ff5",
+  "notes": [
+    "dry run: no submission, no spend"
+  ],
+  "profile_hash": "sha256:bf12e514ed3099e39ad624419c6b9e7a200560804e36ae9082ed06522d331470",
+  "provider": "5530",
+  "purchase_id": "sha256:8b24f11e1826620d586258c434667acc2e6d13548d59bc21ecb0288301a8a47c",
+  "purpose": "DRY_RUN",
+  "schema": "cp-coordination-run-context-v1",
+  "testnet": true,
+  "utc_now": "2026-10-31T17:07:13Z",
+  "verification_target": "AUTH_NO_ANONYMOUS_WRITE"
+}

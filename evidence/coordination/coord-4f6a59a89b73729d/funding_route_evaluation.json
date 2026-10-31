@@ -1,0 +1,32 @@
+{
+  "routes": [
+    {
+      "available": false,
+      "reason": "balance 2000 < required 12000",
+      "route": "PREEXISTING_TESTNET_BALANCE"
+    },
+    {
+      "available": true,
+      "reason": "sponsor holds gas and the mint call rehearses clean",
+      "route": "SPONSOR_MINT",
+      "sponsor_eth_wei": 204748550590,
+      "sponsor_gas_estimate_wei": 2100000
+    },
+    {
+      "available": true,
+      "reason": "buyer below gas margin",
+      "route": "SPONSOR_GAS_MARGIN"
+    },
+    {
+      "available": true,
+      "reason": "faucet probe runs only if sponsor routes cannot cover the gap",
+      "route": "FAUCET_PROBE"
+    },
+    {
+      "available": true,
+      "changes_boundary": false,
+      "reason": "the x402 'exact' scheme already sponsors buyer gas: the facilitator submits transferWithAuthorization, so the buyer's EIP-3009 signature needs no ETH",
+      "route": "GAS_SPONSORSHIP_EVALUATION"
+    }
+  ]
+}
