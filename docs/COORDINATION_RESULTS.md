@@ -12,6 +12,17 @@ Testnet only. No mainnet, no real money, no production wallets.
 
 ---
 
+## 0. Totals (measured)
+
+| Metric | Value |
+|---|---|
+| real testnet payments | **6** (0.06 test USDC total, all `eth`-facilitator settled) |
+| duplicate payments | **0** |
+| sponsor gas spent provisioned the token | 12 605 076 wei across 6 bounded mint transactions |
+| buyer wallet end state | 0.002 test USDC, **0 ETH** (never needed any) |
+| coordination transitions (sealed runs) | 79 total / 79 autonomous / **0 human-required** |
+| transition autonomy ratio (sealed runs) | **1.0** |
+
 ## 1. Runs attempted
 
 | # | Epoch | Outcome | Why |

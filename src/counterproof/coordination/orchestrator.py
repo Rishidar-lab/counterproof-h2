@@ -815,6 +815,7 @@ def run_coordination(
             notes=["durable at-most-once: nothing was re-sent"],
             reason="slot already attempted",
             window=window_label,
+            slot_already_released=True,
         )
     authorization = payment.authorize(
         profile=profile,
@@ -1280,6 +1281,7 @@ def _finalize(
     notes: list[str],
     reason: str,
     window: str,
+    slot_already_released: bool = False,
 ) -> CoordinationResult:
     if verification is not None and not (ev.path("verification/result.json")).exists():
         ev.write_json("verification/result.json", verification, role="verification-verdict")
@@ -1360,7 +1362,13 @@ def _finalize(
 
     # the sentinel is written only by a QUALIFYING run whose payment was confirmed
     sentinel_written = False
-    if intent.purpose == QUALIFYING and reconciliation.payment_status == "CONFIRMED":
+    # The qualifying purchase counts as done when THIS run confirmed the settlement,
+    # or when the slot was already released in an earlier attempt (a retry must not
+    # buy again, and the sentinel is what stops the timer).
+    qualifying_done = intent.purpose == QUALIFYING and (
+        reconciliation.payment_status == "CONFIRMED" or slot_already_released
+    )
+    if qualifying_done:
         _write_sentinel(
             SENTINEL,
             {
@@ -1371,6 +1379,7 @@ def _finalize(
                 "intent_hash": intent.intent_hash(),
                 "purchase_id": purchase_id,
                 "settlement": reconciliation.payment_status,
+                "slot_already_released_in_earlier_attempt": slot_already_released,
                 "coordination_result": reconciliation.coordination_result,
                 "verdict": verdict,
                 "evidence_dir": str(ev.dir),
