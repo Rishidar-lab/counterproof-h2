@@ -40,7 +40,7 @@ Expected: no failures, `findings: none`, 90 × `OK`, `qualifying slot: CONSUMED`
 
 | # | Decision | Why it needs a human | Default |
 |---|---|---|---|
-| 1 | **Commit the working tree** | 185 uncommitted entries (docs, new reviewer package, new tests, regenerated demo bundles) | commit, then tag the submission revision |
+| 1 | ~~Commit the working tree~~ **DONE** | 274 entries committed as `8c95ca4` (docs, reviewer package, tests, hardened verifier, regenerated demo bundles) | optionally tag the submission revision |
 | 2 | **Push to a remote** | no git remote is configured | add remote + push if the rules need a URL |
 | 3 | Submit the form / upload | irreversible publication | this document's §A list is the payload |
 | 4 | Optional: one more live purchase | the epoch is consumed, so it needs a new epoch or a fresh wallet | not needed for the demo |
@@ -73,5 +73,5 @@ Expected: no failures, `findings: none`, 90 × `OK`, `qualifying slot: CONSUMED`
 - [x] every important claim is reproducible offline without trusting the UI
 - [x] the live purchase is frozen, hash-listed and re-verifiable
 - [x] no further payment is required
-- [ ] committed and (optionally) pushed — **human step C1/C2**
+- [x] committed (`8c95ca4`) and (optionally) pushed — **push is human step C2**
 - [ ] form submitted — **human step C3**
