@@ -15,6 +15,10 @@ dist/
 .ruff_cache/
 .pytest_cache/
 
+# Sandbox temp root. Used when the system temp dir is not visible to the
+# container daemon; see src/counterproof/sandbox/tmp.py.
+.counterproof-tmp/
+
 # Counterproof run output
 out/
 *.tar.gz

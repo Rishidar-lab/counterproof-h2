@@ -88,11 +88,12 @@ purchased signal. No revenue is claimed; costs here are testnet-only.
 Offline, no key, no network, no spend:
 
 ```bash
-make check                                       # ruff + strict mypy + 806 tests
+make check                                       # ruff + strict mypy + the full suite
 make review                                      # renders the read-only judge page
+./scripts/judge_demo.sh                           # ONE command: verify, replay, gate, tamper
 counterproof verify-job evidence/coordination/coord-cf847643ea71044b
 scripts/evidence_manifest.sh --check             # 90 SHA-256 entries
-./scripts/demo.sh                                # both gate outcomes, verified offline
+./scripts/demo.sh                                 # both gate outcomes, verified offline
 ```
 
 ## Live proof
@@ -104,6 +105,9 @@ scripts/evidence_manifest.sh --check             # 90 SHA-256 entries
 
 ## Demo instructions
 
+0. `./scripts/judge_demo.sh` → the whole judge path in one command (verify frozen
+   evidence, replay both gate outcomes, gate the live purchase, tamper a copy and
+   watch it fail closed). No payment, no key, no network.
 1. `make review` → open `docs/hackathon/site/index.html`. The page opens on the
    live sealed run and prints the gate word, its rule, and the artifact.
 2. `counterproof verify-job evidence/coordination/coord-cf847643ea71044b` → 28
@@ -111,8 +115,6 @@ scripts/evidence_manifest.sh --check             # 90 SHA-256 entries
 3. `./scripts/demo.sh` → the mechanism on both outcomes (REJECT and ACCEPT).
 4. `./scripts/h2_autonomous_coordination.sh --status` → window OPEN, slot
    CONSUMED, so **no new payment is required**.
-
-## Boundaries (state these, do not hide them)
 
 ## Boundaries (state these, do not hide them)
 

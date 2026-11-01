@@ -12,7 +12,6 @@ import base64
 import json
 import shutil
 import subprocess
-import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -45,8 +44,14 @@ def parse_harness(stdout: bytes) -> dict[str, Any] | None:
 
 
 def make_harness_dir() -> str:
-    """Temp dir containing the in-sandbox entry script, for a read-only mount."""
-    d = tempfile.mkdtemp(prefix="cp_harness_")
+    """Temp dir containing the in-sandbox entry script, for a read-only mount.
+
+    Rooted through :mod:`counterproof.sandbox.tmp`: the directory is mounted into
+    the sandbox, so it must live somewhere the backend can actually read.
+    """
+    from counterproof.sandbox.tmp import sandbox_mkdtemp
+
+    d = sandbox_mkdtemp("cp_harness_")
     import counterproof.sandbox as _sb
 
     shutil.copy2(Path(_sb.__file__).parent / "_entry.py", Path(d) / "_entry.py")

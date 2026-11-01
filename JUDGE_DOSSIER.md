@@ -12,8 +12,23 @@ projection.
 
 ## 1. Look at this first (60 seconds)
 
+**One command, no payment, no secret, no network:**
+
 ```bash
 cd /home/parzival/counterproof
+./scripts/judge_demo.sh          # = make judge-demo
+```
+
+It verifies the frozen, already-paid purchase, replays both gate outcomes
+offline, prints the gate on the live bundle, then **damages a copy** and shows the
+gate fail closed. It ends `JUDGE DEMO: PASS`; it exits non-zero, with one clear
+`FAIL` line, if any expectation is unmet. Requirements matrix:
+[`docs/hackathon/COMPLIANCE_MATRIX.md`](docs/hackathon/COMPLIANCE_MATRIX.md).
+No-context walkthrough: [`docs/hackathon/JUDGE_QUICKSTART.md`](docs/hackathon/JUDGE_QUICKSTART.md).
+
+Then the page:
+
+```bash
 make review            # builds a static read-only page from the sealed bundle
 xdg-open docs/hackathon/site/index.html
 ```
@@ -48,6 +63,13 @@ Two properties fall out of the table and are unit-tested
 (`tests/unit/test_reviewer.py`): **an unknown shape degrades to HOLD, never to
 ACCEPT**, and **a broken hash chain overrides even a REJECT**. A malformed or
 missing artefact cannot silently become an ACCEPT.
+
+That is tested against the *real sealed bundle*, not a mock:
+`tests/adversarial/test_break_it_gate.py` copies it, applies twelve attacks
+(hash mismatch, missing/malformed/edited manifest, forged `CONFIRMED` claim,
+truncated artifact, deleted required file, path escape), asserts `G0` every time,
+and asserts the canonical bundle is byte-identical afterwards. `./scripts/judge_demo.sh`
+step 6 shows the same thing live on a copy.
 
 Reproduce the mechanism on both outcomes offline (no network, no money):
 
@@ -138,6 +160,8 @@ correct response to that was HOLD rather than a confident merge.
 
 ## 7. Demo sequence (3 minutes)
 
+0. `./scripts/judge_demo.sh` → the whole path in one command: integrity, replay,
+   gate, tamper. Point at `REJECT (G1)`, `ACCEPT (G2)`, `HOLD (G3)`, `HOLD (G0)`.
 1. `make review` → open the page. Point at **HOLD / rule G3** and the artifact it read.
 2. Click an artifact path in section 4 — you are reading the sealed bytes.
 3. Section 7: the paid answer produced no BASE/HEAD runs; the two replay bundles

@@ -22,7 +22,6 @@ boundary never overrides it and never touches the core candidate schema.
 from __future__ import annotations
 
 import shutil
-import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -211,7 +210,9 @@ def reproduce_locally(
         def run_side(sha: str, side: str) -> list[RunOutcome]:
             outcomes: list[RunOutcome] = []
             for i in range(REPEATS):
-                snap = tempfile.mkdtemp(prefix=f"cp_psnap_{side}_")
+                from counterproof.sandbox.tmp import sandbox_mkdtemp
+
+                snap = sandbox_mkdtemp(f"cp_psnap_{side}_")
                 try:
                     git_snapshot(repo, sha, snap)
                     (Path(snap) / PURCHASED_TEST_NAME).write_bytes(pytest_bytes)

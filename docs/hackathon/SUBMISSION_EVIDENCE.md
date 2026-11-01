@@ -72,6 +72,10 @@ the upstream provider is honest (**not tamper-proof**).
 
 ## 4. Verifier instructions
 
+**One command runs all of steps 1–5, plus a tamper case:** `./scripts/judge_demo.sh`
+(= `make judge-demo`). It asserts every expectation and exits non-zero on a
+mismatch. The individual commands:
+
 ```bash
 cd /home/parzival/counterproof
 
@@ -165,3 +169,4 @@ as automatically conflicting; the link is the shared settlement binding
 | "an unreproduced claim cannot reject a patch" | `./scripts/demo.sh` negative case |
 | "no further payment is needed" | `./scripts/h2_autonomous_coordination.sh --status` → slot CONSUMED |
 | "the gate fails closed" | `tests/unit/test_reviewer.py` — unverified overrides REJECT; unknown degrades to HOLD |
+| "tampering a copy is detected and cannot reach ACCEPT" | `./scripts/judge_demo.sh` step 6 → `[TAMPER] hash mismatch`, gate HOLD rule `G0`; `tests/adversarial/test_break_it_gate.py` |

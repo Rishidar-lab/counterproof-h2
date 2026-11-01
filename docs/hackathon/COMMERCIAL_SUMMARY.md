@@ -98,7 +98,7 @@ uv pip install --python .venv/bin/python -e '.[dev]'
 bash sandbox_assets/provision.sh          # one-time; needs network
 ./scripts/demo.sh                         # CONFIRMED/REJECT and REJECTED/NO_EFFECT
 .venv/bin/counterproof verify-job evidence/demo/positive/*-job-*   # exit 0 = intact
-.venv/bin/python -m pytest -ra            # 806 passed
+.venv/bin/python -m pytest -ra            # 801 passed, 17 skipped (bubblewrap), 0 failed
 ```
 
 **Re-verify the real qualifying bundle offline:**
@@ -120,6 +120,23 @@ purchase would need an explicit new epoch; the H2 epoch is consumed.
 
 **Maintainer:** a single independent developer (solo entry). Repository is local-only at the
 qualifying-bundle commit `a43f54bb57b426dfedb10cd781e45a4ee67edf88`; no public remote is configured.
+
+---
+
+## Commercial architecture, stated as fields
+
+| Field | Answer |
+|---|---|
+| **Buyer** | Platform / developer-productivity or security engineering team that already runs coding agents in CI. |
+| **User** | The reviewing engineer (or the agent acting for them) who must decide whether an externally bought claim may block a change. |
+| **High-value workflow** | Merge gating and security triage on agent-authored patches — high frequency (every merge), low tolerance for a confident wrong answer. |
+| **Failure cost** | Two-sided: acting on an unreproduced claim blocks good work and burns reviewer trust; ignoring a real one ships a regression. Both are worse than an explicit HOLD. |
+| **Integration point** | One CLI step in CI, before merge: `counterproof procure` / `counterproof review`; verdicts are ordinary exit codes (`0`/`10`/`20`) plus a sealed directory. |
+| **Pricing surface** | Per-decision, bounded by a per-call ceiling (`0.01 USDC`) and an epoch cap (`0.10`) enforced *before* a signature exists; unpriced local compute is sandboxed and budgeted. |
+| **Why Telegraph is structural, not cosmetic** | The gate needs an *external, falsifiable* signal with a verifiable provenance trail. Telegraph supplies discovery + routing + a machine-priced 402 challenge + on-chain settlement for that signal, so Counterproof can treat a purchase as an auditable artifact instead of an API call with a log line. Removing Telegraph removes the thing the gate is gating. |
+
+This is an argument, not measured demand. There is still **no external user**,
+and that is the largest single weakness — retention is unproven.
 
 ---
 

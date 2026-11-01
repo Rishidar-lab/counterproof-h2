@@ -6,7 +6,7 @@ file-derived number.
 
 Audit context: repository `691c1da`, working tree clean at audit start, 2026-10-31. The 751-test
 baseline and "no qualifying purchase" statements below are **historical to that audit**; the final
-dossier records 806 tests and one sealed qualifying run.
+dossier records 818 tests and one sealed qualifying run.
 
 ---
 

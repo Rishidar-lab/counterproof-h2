@@ -14,7 +14,7 @@
 | **Network** | Ethereum Sepolia (`eip155:11155111`) — **testnet only** |
 | **Asset** | test USDC `0xcc194e1a843B658526D0D5C431f670028582Ae17` (6 decimals) |
 | **Product version** | `counterproof 0.2.0 (h2-2026)` |
-| **Test baseline** | **806 passed / 0 failed / 0 skipped** |
+| **Test baseline** | **818 collected: 801 passed / 0 failed / 17 skipped** (bubblewrap-backend only) |
 | **H2 signal hash** | `0x98bf74226b838362b7aaf3f912422944c54e63230481bac4dc4206830488a92a` |
 | **H2 manifest SHA-256** | `4bf6d10ca6cdad64bda2c75c6c9419ecce90a26c36c6a0b6ee41533dc0c92725` |
 | **H2 payment** | `CONFIRMED_UNDER_POLICY` — block `12037311`, 2 confirmations |
@@ -54,7 +54,7 @@ That is the thesis, executed rather than described: **a successful payment is no
 | Provenance divergence preserved | **ACTIVE, non-fatal** — `SECURITY_REVIEW` vs `FACT_CHECK` |
 | Second qualifying purchase | **BLOCKED** — same epoch consumed |
 
-**What is built and what ran.** A ~25.3 kLOC Python system (112 source modules, 49 test modules)
+**What is built and what ran.** A ~25.7 kLOC Python system (113 source modules, 50 test modules)
 covers the whole path from patch identity to sealed evidence. Seven bounded testnet purchases have
 run — six pre-event, **one inside the window** — with zero duplicates and two lost-response
 recoveries from chain state alone. All seven settle to `status = 1` with matching logs.
@@ -1135,7 +1135,7 @@ bash sandbox_assets/provision.sh          # one-time, needs network
 .venv/bin/counterproof verify-job evidence/demo/positive/*-job-*    # CONFIRMED recomputes
 .venv/bin/counterproof verify-job evidence/demo/negative/*-job-*    # REJECTED recomputes
 
-# 2. full deterministic evidence suite — 806 tests, no network, no money
+# 2. full deterministic evidence suite — 818 tests, no network, no money
 .venv/bin/python -m pytest -ra
 .venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy
 
@@ -1320,13 +1320,13 @@ exact paths and commands.
 
 | Suite | Files | Tests | Result |
 |---|---|---|---|
-| `tests/unit` | 35 | 626 | pass |
-| `tests/integration` | 9 | 78 | pass |
-| `tests/adversarial` | 3 | 61 | pass |
-| **total** | **49** | **806** | **806 passed / 0 failed / 0 skipped** |
+| `tests/unit` | 35 | 649 | pass |
+| `tests/integration` | 9 | 78 | pass (7 bubblewrap-only skips) |
+| `tests/adversarial` | 6 | 91 | pass (10 bubblewrap-only skips) |
+| **total** | **50** | **818** | **801 passed / 0 failed / 17 skipped** |
 
-Static gates: `ruff check .` → clean; `ruff format --check .` → 171 files already formatted;
-`mypy` (strict) → success, 110 source files. CI runs lint, format, typecheck, unit, integration,
+Static gates: `ruff check .` → clean; `ruff format --check .` → 179 files already formatted;
+`mypy` (strict) → success, 114 source files. CI runs lint, format, typecheck, unit, integration,
 adversarial, plus an end-to-end demo gate that must `REJECT`.
 
 What the count means: 626 unit tests are fast, pure and mostly single-behaviour; 78 integration tests

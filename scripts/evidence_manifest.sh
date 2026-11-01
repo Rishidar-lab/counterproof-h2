@@ -13,6 +13,25 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
+
+# Shell `mktemp` obeys $TMPDIR blindly, and some sandboxes export a TMPDIR that is
+# not writable. Pick the first writable candidate rather than dying.
+pick_tmpdir() {
+  local d
+  for d in "${TMPDIR:-}" /tmp "$ROOT/.counterproof-tmp"; do
+    [ -n "$d" ] || continue
+    mkdir -p "$d" 2>/dev/null || continue
+    if touch "$d/.cp_tmp_probe.$$" 2>/dev/null; then
+      rm -f "$d/.cp_tmp_probe.$$"
+      printf '%s' "$d"
+      return 0
+    fi
+  done
+  printf '%s' /tmp
+}
+TMPDIR="$(pick_tmpdir)"
+export TMPDIR
+
 OUT="${OUT:-docs/hackathon/EVIDENCE_MANIFEST.sha256}"
 
 # Immutable roots. New qualifying bundles are added by editing this list, which

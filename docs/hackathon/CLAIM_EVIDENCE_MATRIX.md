@@ -129,8 +129,8 @@ re-run, only its artifacts checked.
 
 | # | Claim | Evidence | Repro | Conf |
 |---|---|---|---|---|
-| 8.1 | **806 passed / 0 failed / 0 skipped** | `pytest -ra` run after the qualifying-run provenance tests | local | A |
-| 8.2 | Split: 649 unit, 78 integration, 79 adversarial | `--collect-only` per suite | local | A |
+| 8.1 | **818 collected / 801 passed / 0 failed / 17 skipped** (bubblewrap-backend only) | `pytest -ra` run after the qualifying-run provenance, reviewer and break-it tests | local | A |
+| 8.2 | Split: 649 unit, 78 integration, 91 adversarial | `--collect-only` per suite | local | A |
 | 8.3 | `ruff check` clean; `ruff format --check` 177 files; `mypy --strict` clean (113 files) | commands run in this audit | local | A |
 | 8.4 | CI runs lint, format, typecheck, three suites, and an e2e gate that must `REJECT` | workflow file | local | A |
 | 8.5 | **No coverage gate and no mutation testing** — the test count is not coverage | absence of config | — | A |

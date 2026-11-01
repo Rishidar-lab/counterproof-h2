@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import shutil
 import subprocess
-import tempfile
 from typing import Any
 
 from counterproof.local import pytest_check
@@ -84,7 +83,9 @@ class SandboxSuiteRunner:
         shutil.rmtree(self._harness, ignore_errors=True)
 
     def run_suite(self, sha: str) -> ExecOutcome:
-        snap = tempfile.mkdtemp(prefix="cp_suite_")
+        from counterproof.sandbox.tmp import sandbox_mkdtemp
+
+        snap = sandbox_mkdtemp("cp_suite_")
         try:
             git_snapshot(self.repo, sha, snap)
             raw = self.backend.run(

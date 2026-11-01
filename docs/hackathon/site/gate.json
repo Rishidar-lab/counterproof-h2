@@ -9,7 +9,7 @@
     "rule_text": "the purchased answer carried no runnable action, so nothing was executed",
     "source": "verification/result.json#/ran + verdict.json#/verdict"
   },
-  "generated_at": "2026-11-01T15:53:57Z",
+  "generated_at": "2026-11-01T16:31:30Z",
   "verification_report": {
     "artifacts_checked": 28,
     "command": "counterproof verify-job evidence/coordination/coord-cf847643ea71044b",

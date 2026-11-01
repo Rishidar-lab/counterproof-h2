@@ -17,7 +17,7 @@ find tests -name 'test_*.py' | wc -l                  # 47
 .venv/bin/counterproof --version                      # counterproof 0.2.0 (h2-2026; v1 spine phase 1)
 ```
 
-Say: *"112 source modules, 49 test modules, 806 tests. Nine subpackages matter: `identity`, `policy`,
+Say: *"113 source modules, 50 test modules, 818 tests. Nine subpackages matter: `identity`, `policy`,
 `job`, `sandbox`, `reproduction`, `evidence`, `procurement/telegraph`, `intelligence`, `coordination`."*
 
 Show the two state machines and the fact that they are separate:

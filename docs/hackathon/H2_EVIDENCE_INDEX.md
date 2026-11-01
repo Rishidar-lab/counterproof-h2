@@ -198,7 +198,7 @@ Expected verdicts: `positive → CONFIRMED / REJECT`; `negative → REJECTED / N
 
 ### 4. Committing test baseline
 ```bash
-.venv/bin/python -m pytest -ra            # 806 passed
+.venv/bin/python -m pytest -ra            # 818 collected: 801 passed / 17 skipped (bwrap)
 .venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy
 ```
 

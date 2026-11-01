@@ -49,3 +49,63 @@ deletion of sealed evidence, no submission. Only locally verifiable work.
 `evidence/demo/{positive,negative}/20261101T1527*-job-*` — the offline replay
 bundles, rebuilt by `./scripts/demo.sh`, which reproduces **identical job ids**.
 Earlier timestamped copies remain in git history.
+
+---
+
+# Release-candidate / submission pass (2026-11-01, later)
+
+Same boundaries: no new payment, no signing, no broadcast, no history rewrite, no
+deletion of sealed evidence, no submission, no push. See
+[`docs/hackathon/RELEASE_FREEZE.md`](docs/hackathon/RELEASE_FREEZE.md) for the
+frozen record and `docs/hackathon/FINAL_PREFLIGHT.md` for the go/no-go.
+
+## Added
+
+| Path | What |
+|---|---|
+| `scripts/judge_demo.sh` | ONE judge command: verify frozen evidence → replay both gate outcomes → gate the live purchase → tamper a copy and fail closed. No money, no key, no network. Asserts every expectation |
+| `Makefile` (`judge-demo`) | the same command as a target |
+| `src/counterproof/sandbox/tmp.py` | sandbox temp roots that the *selected backend* can actually read (see below) |
+| `tests/adversarial/test_break_it_gate.py` | 12 deterministic tamper cases against a copy of the **live** bundle; asserts `G0` and that the canonical bundle is untouched |
+| `docs/hackathon/COMPLIANCE_MATRIX.md` | Telegraph reviewer rules → code / command / artifact / expected output, nothing PASS without evidence |
+| `docs/hackathon/DEMO_SCRIPT.md` | the 3-minute take, keyed to exact commands |
+| `docs/hackathon/JUDGE_QUICKSTART.md` | no-context reviewer walkthrough |
+| `docs/hackathon/RELEASE_FREEZE.md` | frozen revision, totals, limitations |
+| `docs/hackathon/FINAL_PREFLIGHT.md` | READY TO SUBMIT and the manual steps |
+
+## Fixed (both were real, both were reproducible here)
+
+1. **Sandbox mounts from a daemon-invisible temp dir.** A Docker daemon outside
+   the caller's mount namespace cannot see the caller's `/tmp`; every payload and
+   snapshot mounted from it appeared empty and runs failed with
+   `can't open file '/payload/_entry.py'`. Reproduced before the fix (many
+   integration/adversarial tests red, `./scripts/demo.sh` red), fixed by rooting
+   sandbox temp dirs where the backend can read them, with a one-shot visibility
+   probe and an honest fallback. `sandbox_mkdtemp` is now used by the harness,
+   the local-check runner and all three snapshot sites.
+2. **Shell scripts died on an unwritable `$TMPDIR`.** `mktemp` obeys `TMPDIR`
+   blindly; the environment exported a read-only one, so
+   `scripts/evidence_manifest.sh --check` aborted before checking anything.
+   The scripts now pick the first writable candidate.
+3. **`counterproof inspect` refused a sealed job-bundle directory** (`Is a
+   directory`), so the obvious way to inspect the frozen purchase failed.
+   It now lists a job bundle from its own `hashes.sha256`, and `--artifact`
+   pretty-prints a named file; the `run` tar-bundle path is unchanged.
+
+## Changed (docs/UX, evidence bytes untouched)
+
+| Area | Change |
+|---|---|
+| `JUDGE_DOSSIER.md`, `README.md`, `SUBMISSION_COPY.md`, `SUBMISSION_CHECKLIST.md`, `docs/hackathon/SUBMISSION_EVIDENCE.md`, `docs/hackathon/COMMERCIAL_SUMMARY.md` | point at `judge_demo.sh`; corrected test totals to measured values; removed a duplicated heading; added the commercial fields table (buyer/user/workflow/failure cost/integration/pricing/why Telegraph) |
+| `reviewer/render.py` | the page's Reproduce block now shows the one command and the tamper case; footer names the matrix and freeze record |
+| `docs/hackathon/EVIDENCE_MANIFEST.sha256` | resealed over the changed claim-bearing docs (still 90 entries) |
+| `docs/hackathon/site/` | regenerated from the sealed bundle |
+
+## Not changed (deliberately)
+
+* No evidence bytes: all twelve sealed bundles still verify `findings: none`.
+* No new purchase; the epoch slot stays `CONSUMED`.
+* The open security items F1/F7/F9/F11/F13/F14/F16–F19/F21–F23 stay open and
+  documented in `docs/hackathon/SECURITY_FAILURE_REVIEW_H2.md` (F1 is the
+  overlapping-run double-send window; single-process at-most-once is safe).
+

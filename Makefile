@@ -4,7 +4,7 @@
 PY := .venv/bin/python
 CP := .venv/bin/counterproof
 
-.PHONY: help bootstrap check lint type test test-fast review demo dry live wallet doctor ledger clean-evidence
+.PHONY: help bootstrap check lint type test test-fast review judge-demo demo dry live wallet doctor ledger clean-evidence
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -35,6 +35,9 @@ demo: ## offline end-to-end demo (no network, no money) + independent verificati
 review: ## build the static read-only judge page from the sealed bundle (writes docs/hackathon/site/)
 	$(CP) review
 	@echo "open docs/hackathon/site/index.html"
+
+judge-demo: ## ONE judge command: verify frozen evidence, replay both gate outcomes, break a copy (no money)
+	./scripts/judge_demo.sh
 
 dry: ## dry run against the LIVE node (unpaid 402 + real signing)
 	./scripts/h2_run.sh

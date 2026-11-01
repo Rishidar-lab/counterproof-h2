@@ -15,7 +15,7 @@
 | **Network** | Ethereum Sepolia (`eip155:11155111`), **testnet only** |
 | **Asset** | test USDC `0xcc194e1a843B658526D0D5C431f670028582Ae17` (6 decimals) |
 | **Product version** | `counterproof 0.2.0 (h2-2026; v1 spine phase 1)` |
-| **Test baseline** | 751 passed / 0 failed / 0 skipped at the audit baseline; 806 after the qualifying-run provenance + reviewer tests |
+| **Test baseline** | 751 passed / 0 failed / 0 skipped at the audit baseline; 818 collected (801 passed / 17 skipped) after the provenance, reviewer and break-it tests |
 | **Evidence root** | `evidence/h2/`, `evidence/coordination/`, `evidence/demo/` |
 | **Qualifying sentinel** | **`PRESENT`** — epoch `h2-qualifying-1`, settlement `CONFIRMED`, one purchase |
 
@@ -48,7 +48,7 @@ CLAIM  ──▶ NORMALISE ──▶ TELEGRAPH ──▶ provider 5530 ──▶
                                                     RECONCILE ──▶ SEALED EVIDENCE
 ```
 
-**What is genuinely built.** A ~25.3 kLOC Python system (112 source modules, 49 test modules) with:
+**What is genuinely built.** A ~25.7 kLOC Python system (113 source modules, 50 test modules) with:
 exact patch identity; a deterministic risk policy; a real Telegraph x402 `exact` client (discovery,
 402 parsing, EIP-3009 signing, one-shot paid transport); a durable SQLite payment ledger with
 at-most-once semantics and hash-linked events; a signed-and-recovered authorization validated against

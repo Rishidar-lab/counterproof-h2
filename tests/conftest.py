@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import importlib.util
 import shutil
-import tempfile
 from pathlib import Path
 
 import pytest
@@ -24,8 +23,9 @@ def sandbox_probe(backend, script: str, limits=None, src_dir: str | None = None)
     Used by the adversarial tests to observe what the boundary actually enforces.
     """
     from counterproof.sandbox.limits import SandboxLimits
+    from counterproof.sandbox.tmp import sandbox_mkdtemp
 
-    payload = tempfile.mkdtemp(prefix="cp_probe_")
+    payload = sandbox_mkdtemp("cp_probe_")
     try:
         (Path(payload) / "_probe.py").write_text(script, encoding="utf-8")
         return backend.run(payload, "_probe.py", [], limits or SandboxLimits(), src_dir=src_dir)

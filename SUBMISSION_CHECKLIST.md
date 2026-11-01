@@ -14,7 +14,9 @@ been performed. No new payment, no signing, no broadcast has happened in this pa
 | 3 | Live qualifying evidence intact | `counterproof verify-job evidence/coordination/coord-cf847643ea71044b` → 28 artifacts, findings none |
 | 4 | Provenance overlay clean | `counterproof provenance … --check` → sealed drift none |
 | 5 | Evidence package + manifest | `docs/hackathon/SUBMISSION_EVIDENCE.md`, `EVIDENCE_MANIFEST.sha256` (90 entries, `--check` OK) |
-| 6 | Test/lint/type baseline | 806 passed / 0 failed; `ruff check` clean; `ruff format --check` clean; `mypy --strict` clean |
+| 6 | Test/lint/type baseline | 801 passed / 0 failed / 17 skipped (bubblewrap needs unprivileged userns); `ruff check` clean; `ruff format --check` clean; `mypy --strict` clean |
+| 6b | One-command judge path | `./scripts/judge_demo.sh` → `JUDGE DEMO: PASS` (RUN/CHECK/INSPECT/BREAK/REPRODUCE, no money) |
+| 6c | Break-it is tested, not just scripted | `tests/adversarial/test_break_it_gate.py` (12 cases, all fail-closed) |
 | 7 | Offline replay of both outcomes | `./scripts/demo.sh` → CONFIRMED/REJECT and REJECTED/NO_EFFECT, both verified |
 | 8 | Submission prose | `SUBMISSION_COPY.md` |
 | 9 | Judge dossier | `JUDGE_DOSSIER.md` |
@@ -27,6 +29,7 @@ been performed. No new payment, no signing, no broadcast has happened in this pa
 ```bash
 cd /home/parzival/counterproof
 make check                                        # must be fully green
+./scripts/judge_demo.sh                           # must end JUDGE DEMO: PASS
 make review                                       # must print gate HOLD (rule G3)
 counterproof verify-job evidence/coordination/coord-cf847643ea71044b
 scripts/evidence_manifest.sh --check

@@ -346,27 +346,20 @@ def cmd_verify(args: argparse.Namespace) -> int:
     return 0 if report.ok else 1
 
 
-def cmd_inspect(args: argparse.Namespace) -> int:
-    with tempfile.TemporaryDirectory(prefix="cp_inspect_") as tmp:
-        root = Path(tmp) / "bundle"
-        try:
-            safe_extract(args.bundle, root)
-        except Exception as exc:
-            print(f"counterproof: cannot read bundle: {exc}", file=sys.stderr)
+def _inspect_root(root: Path, artifact: str | None) -> int:
+    if artifact:
+        p = root / artifact
+        if not p.is_file():
+            print(f"counterproof: no such artifact: {artifact}", file=sys.stderr)
             return 2
+        raw = p.read_bytes()
+        try:
+            print(json.dumps(json.loads(raw.decode("utf-8")), indent=2, sort_keys=True))
+        except Exception:
+            sys.stdout.buffer.write(raw)
+        return 0
 
-        if args.artifact:
-            p = root / args.artifact
-            if not p.is_file():
-                print(f"counterproof: no such artifact: {args.artifact}", file=sys.stderr)
-                return 2
-            raw = p.read_bytes()
-            try:
-                print(json.dumps(json.loads(raw.decode("utf-8")), indent=2, sort_keys=True))
-            except Exception:
-                sys.stdout.buffer.write(raw)
-            return 0
-
+    if (root / "EVIDENCE_INDEX.json").is_file():
         index = json.loads((root / "EVIDENCE_INDEX.json").read_text(encoding="utf-8"))
         verdict = json.loads((root / "VERDICT.json").read_text(encoding="utf-8"))
         print(f"run_id       : {index['run_id']}")
@@ -380,7 +373,56 @@ def cmd_inspect(args: argparse.Namespace) -> int:
         print(f"{'TRUST':<10} {'STAGE':<13} {'PATH'}")
         for e in index["entries"]:
             print(f"{e['trust']:<10} {e['stage']:<13} {e['path']}")
-    return 0
+        return 0
+
+    # A sealed job bundle (H2 procurement/coordination): list what it holds,
+    # straight from the writer's own `hashes.sha256`, so a reviewer can pick a
+    # path and re-read it with `--artifact`.
+    manifest_path = root / "manifest.json"
+    listing_path = root / "hashes.sha256"
+    if manifest_path.is_file() and listing_path.is_file():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        verdict_path = root / "verdict.json"
+        verdict = (
+            json.loads(verdict_path.read_text(encoding="utf-8")).get("verdict")
+            if verdict_path.is_file()
+            else None
+        )
+        print(f"job          : {manifest.get('job_id')}")
+        print(f"schema       : {manifest.get('schema')}")
+        print(f"artifacts    : {manifest.get('artifact_count')} (claimed; `verify-job` recomputes)")
+        print(f"verdict      : {verdict} (claimed; `verify-job` recomputes)")
+        print(f"manifest     : {manifest.get('manifest_sha256')}")
+        print()
+        print(f"{'BYTES':>9}  {'SHA256':<12}  PATH")
+        for line in listing_path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            digest, _, rel = line.partition("  ")
+            p = root / rel
+            size = p.stat().st_size if p.is_file() else "-"
+            print(f"{size!s:>9}  {digest[:12]:<12}  {rel}")
+        print()
+        print(f"read one     : counterproof inspect {root} --artifact <path>")
+        return 0
+
+    print(f"counterproof: {root} is neither a run bundle nor a sealed job bundle")
+    return 2
+
+
+def cmd_inspect(args: argparse.Namespace) -> int:
+    # A sealed job bundle is a directory on disk; a `run` bundle is a tar archive.
+    if Path(args.bundle).is_dir():
+        return _inspect_root(Path(args.bundle), args.artifact)
+    with tempfile.TemporaryDirectory(prefix="cp_inspect_") as tmp:
+        root = Path(tmp) / "bundle"
+        try:
+            safe_extract(args.bundle, root)
+        except Exception as exc:
+            print(f"counterproof: cannot read bundle: {exc}", file=sys.stderr)
+            return 2
+        return _inspect_root(root, args.artifact)
 
 
 TELEGRAPH_EXIT = {

@@ -28,8 +28,13 @@ intelligence `INCONCLUSIVE` (the paid answer carried no runnable block), and the
 gate therefore **HOLD** rather than a confident merge.
 
 > **Judge, start here:** [`JUDGE_DOSSIER.md`](JUDGE_DOSSIER.md), then
-> `make review` → open `docs/hackathon/site/index.html` for the live evidence as
-> a read-only page. Offline verification package:
+> `./scripts/judge_demo.sh` (or `make judge-demo`) — **one command**, no payment,
+> no secret, no network: it verifies the frozen evidence, replays both gate
+> outcomes, prints the gate on the live purchase, and breaks a copy to show the
+> gate fail closed. Then `make review` → open `docs/hackathon/site/index.html`
+> for the live evidence as a read-only page.
+> Quickstart: [`docs/hackathon/JUDGE_QUICKSTART.md`](docs/hackathon/JUDGE_QUICKSTART.md).
+> Offline verification package:
 > [`docs/hackathon/SUBMISSION_EVIDENCE.md`](docs/hackathon/SUBMISSION_EVIDENCE.md).
 
 See [docs/COORDINATION_RESULTS.md](docs/COORDINATION_RESULTS.md),
@@ -46,6 +51,7 @@ independent-verification path now exists:
 
 ```bash
 counterproof doctor                                   # what is usable right now (unpaid)
+./scripts/judge_demo.sh                               # the whole judge path, offline, no key
 ./scripts/demo.sh                                     # offline end-to-end demo, spends nothing
 ./scripts/h2_run.sh                                   # dry run against the LIVE node
 ./scripts/h2_run.sh --live                            # ONE bounded testnet purchase

@@ -9,7 +9,6 @@ stable environment digest; the classifier decides what it means.
 from __future__ import annotations
 
 import shutil
-import tempfile
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -65,7 +64,9 @@ class ReproductionEngine:
         results: list[dict[str, Any]] = []
         logs: list[tuple[str, bytes]] = []
         for i in range(REPEATS):
-            snap = tempfile.mkdtemp(prefix=f"cp_snap_{side}_")
+            from counterproof.sandbox.tmp import sandbox_mkdtemp
+
+            snap = sandbox_mkdtemp(f"cp_snap_{side}_")
             try:
                 git_snapshot(self.repo, sha, snap)
                 (Path(snap) / CANDIDATE_TEST_NAME).write_bytes(candidate.payload_bytes)

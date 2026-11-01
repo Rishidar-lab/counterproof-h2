@@ -35,7 +35,6 @@ from __future__ import annotations
 
 import re
 import shutil
-import tempfile
 import threading
 from dataclasses import dataclass
 from pathlib import Path
@@ -448,7 +447,9 @@ class SandboxExecutor:
     def run(self, spec: ReproductionSpec, sha: str, side: str, repeat: int) -> ExecutionRecord:
         _validate_side_repeat(side, repeat)
         with self._lock:
-            snap = tempfile.mkdtemp(prefix=f"cp_snap_{side}_")
+            from counterproof.sandbox.tmp import sandbox_mkdtemp
+
+            snap = sandbox_mkdtemp(f"cp_snap_{side}_")
             try:
                 git_snapshot(self.repo, sha, snap)
                 spec.materialize(snap)

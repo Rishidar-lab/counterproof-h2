@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 import shutil
-import tempfile
 from pathlib import Path
 
 import pytest
 
 from counterproof.sandbox.classify_origin import classify_run
 from counterproof.sandbox.limits import SandboxLimits
+from counterproof.sandbox.tmp import sandbox_mkdtemp
 from counterproof.sandbox.workspace import make_harness_dir, parse_harness
 
 pytestmark = pytest.mark.sandbox
@@ -36,7 +36,7 @@ def harness():
 
 
 def make_src(body: str) -> str:
-    d = tempfile.mkdtemp(prefix="cp_src_")
+    d = sandbox_mkdtemp("cp_src_")
     (Path(d) / "cp_candidate_test.py").write_text(body, encoding="utf-8")
     return d
 
@@ -91,7 +91,7 @@ def test_no_tests_collected_is_candidate_origin(backend, harness):
 
 def test_candidate_can_import_the_snapshot_source(backend, harness):
     """The injected test must be able to import the target repo's modules."""
-    src = tempfile.mkdtemp(prefix="cp_src_")
+    src = sandbox_mkdtemp("cp_src_")
     try:
         (Path(src) / "conftest.py").write_text("")
         (Path(src) / "mymod.py").write_text("VALUE = 41\n")

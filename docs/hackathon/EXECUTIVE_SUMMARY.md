@@ -80,7 +80,7 @@ admission layer before any purchased claim can block a merge. It returns a decis
 | External users / customers / revenue | none / none / none |
 | Provider diversity | 1 provider, 4 deliveries, 2 non-executable semantic samples |
 | Mainnet | configuration-shaped; operationally unproven; planned Jan 2027 |
-| Test baseline | 806 passed / 0 failed / 0 skipped; lint, format and strict mypy clean |
+| Test baseline | 818 collected: 801 passed / 0 failed / 17 skipped (bubblewrap-backend only; lint, format and strict mypy clean) |
 
 **Largest weakness: independent adoption.** Zero external users. Everything else is first-party,
 re-verified, and reproducible offline — but first-party.

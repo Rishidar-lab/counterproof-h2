@@ -85,7 +85,7 @@ then the Sepolia tx.
 **Screen:** the four read-only commands, then an end card.
 
 > "Four commands reproduce this with no secret and no network: the demo, the H2 bundle verification,
-> the provenance inspection, and the 806-test suite.
+> the provenance inspection, and the 818-test suite.
 >
 > Honest status: testnet only, no production revenue, no external users yet. Everything you saw is
 > real, and a stranger can re-verify it offline."
