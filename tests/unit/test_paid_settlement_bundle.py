@@ -248,6 +248,37 @@ def test_bundle_verifies_and_detects_edits(tmp_path):
     assert any("verdict mismatch" in f for f in rep.findings)
 
 
+def test_hashes_file_is_checkable_with_sha256sum(tmp_path):
+    """Every `hashes.sha256` line must be the digest of the file as written.
+
+    Regression: the manifest line used to carry the manifest *self*-hash (taken
+    before `manifest_sha256` is inserted), so `sha256sum -c hashes.sha256`
+    reported `manifest.json: FAILED` on every sealed bundle — a reviewer cannot
+    tell that apart from tampering.
+    """
+    import hashlib
+
+    root = tmp_path / "job"
+    w = JobBundleWriter(root=root, job_id="job-1")
+    w.add("verification/result.json", json.dumps({"ran": False}).encode(), role="r")
+    w.add_json("verdict.json", {"verdict": "INCONCLUSIVE"}, role="verdict")
+    manifest = w.flush()
+
+    lines = (root / "hashes.sha256").read_text(encoding="utf-8").strip().splitlines()
+    assert lines, "hashes.sha256 is empty"
+    for line in lines:
+        want, path = line.split("  ", 1)
+        got = hashlib.sha256((root / path).read_bytes()).hexdigest()
+        assert got == want, f"{path}: {got} != {want}"
+
+    # the manifest self-hash is a *different* value, and is still recorded and checked
+    assert (
+        manifest["manifest_sha256"]
+        != hashlib.sha256((root / "manifest.json").read_bytes()).hexdigest()
+    )
+    assert verify_job_bundle(root).ok
+
+
 def test_bundle_refuses_double_add(tmp_path):
     w = JobBundleWriter(root=tmp_path, job_id="j")
     w.add("a", b"1", role="x")

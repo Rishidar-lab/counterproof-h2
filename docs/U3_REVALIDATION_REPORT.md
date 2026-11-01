@@ -67,8 +67,9 @@ with their uncompressed sha256 recorded alongside).
 
 - **Counterproof adapter compatibility:** **NOT yet supported — construction
   required, by design.** Verified on disk:
-  - `src/counterproof/procurement/` contains only `base.py` + `mock.py`; there is
-    **no live/Telegraph adapter**. Phase 1 was deliberately mock-only.
+  - `src/counterproof/procurement/` contained only `base.py` + `mock.py`; there was
+    **no live/Telegraph adapter** at that time (one now exists under
+    `procurement/telegraph/`).
   - The reproduction engine executes **`PYTEST_FILE`** candidates
     (`candidate.payload_bytes` → `cp_candidate_test.py` → pytest). Miner 901
     returns chat prose (`output`/`confidence`/`reason`), **not** a runnable test.

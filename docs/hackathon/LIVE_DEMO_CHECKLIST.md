@@ -45,31 +45,33 @@ credentials.
 - [ ] `curl -s -o /dev/null -w '%{http_code}' https://devnode.telegraphprotocol.com/api/miners` → `200`.
 - [ ] `counterproof doctor` reports `telegraph_discovery … 200, N providers` **and** a live
       `provider:SECURITY_REVIEW_GENERAL` line with a provider id.
-- [ ] `./scripts/h2_run.sh` (dry, ~2 s) completes and prints a bundle path.
+- [ ] Optional: `./scripts/h2_run.sh` (dry, ~2 s) completes and prints a bundle path. It does not spend.
 - [ ] Record the **catalogue hash for today** if you will quote a provider count on camera — it moves.
 
 ## 4. Transaction explorer links
 
-- [ ] `https://sepolia.etherscan.io/tx/<hash>` resolves for at least one PRE_EVENT validation tx
-      (use `0xa6d247d582a696448ad88d7cbd01412fc7309be91e018db89030d83f8f04091c`).
+- [ ] `https://sepolia.etherscan.io/tx/<hash>` resolves for the **qualifying** tx
+      `0xbb19208357f7da5b906dab1a2c3a366a5a834ddb480a51da98f7e20885cb6dfd`.
+- [ ] A pre-event tx is also available if asked: `0xa6d247d582a696448ad88d7cbd01412fc7309be91e018db89030d83f8f04091c`.
 - [ ] Browser tab pre-opened, not typed on camera.
 - [ ] You can state, without looking: block number, status `1`, gas used, and that it carries exactly
       two logs (`AuthorizationUsed`, `Transfer`).
-- [ ] You have one ready sentence for "is that qualifying?" —
-      **"No. The preview run is labelled `PRE_EVENT`. The qualifying run is scheduled."**
+- [ ] You can state plainly that the first tx is the **qualifying** H2 run, epoch `h2-qualifying-1`,
+      and that the epoch is now consumed.
 
 ## 5. Evidence viewer
 
 - [ ] `counterproof inspect <bundle>` works offline and lists artifacts with trust/stage.
 - [ ] `counterproof verify-job <bundle>` works offline and exits **0**.
-- [ ] You can point at, in order: `manifest.json`, `hashes.sha256`, `telegraph/quote.json`,
-      `telegraph/payment.safe.json`, `verification/result.json`, `verdict.json`.
+- [ ] You can point at, in order: `manifest.json`, `hashes.sha256`, `provider_request.json`,
+      `quote.json`, `provider_response.json`, `verification/result.json`, `verdict.json`,
+      `payment_receipt_claims.json`, `settlement_proof.json`.
 - [ ] You can demonstrate the verdict is **re-derived**, not trusted, by editing a copy of
       `verification/result.json` and showing `verify-job` exit non-zero.
 
 ## 6. Spend panel
 
-- [ ] Panel content matches `SPEND_PANEL_SPEC.md` **State A** (pre-event) or **State B** (post-run).
+- [ ] Panel content matches `SPEND_PANEL_SPEC.md` **State A** (the actual qualifying run).
 - [ ] Ceiling, actual, and "real vs standing in for mainnet" are visually distinct.
 - [ ] `counterproof ledger` output is available on a pane.
 - [ ] You have the numbers without looking: per-call `0.01`, epoch `0.10`, requests per run `1`.
@@ -81,9 +83,9 @@ credentials.
 | Provider 402 changes shape / pin mismatch | Say "a drift is a stop by design", show `selection.json` + `SMOKE`/verdict `ERROR`, move on. **Do not debug live for >30 s.** |
 | Telegraph devnode unreachable | Fall back to the sealed bundle. `verify-job` proves it offline. Say "this is a sealed run from today". |
 | Sandbox backend unavailable | `counterproof doctor` shows it; `demo.sh` will skip. Use bubblewrap: `--sandbox bubblewrap`. |
-| Live purchase fails / times out | **Do not re-run blindly.** Show `counterproof ledger` → `BROADCAST_ATTEMPTED`, then `counterproof coordinate --reobserve <dir>`. |
+| You want to buy again on stage | **Do not.** The same epoch is consumed. Show `counterproof ledger`, the sentinel `BLOCK`, and `verify-job` instead. |
 | Docker slow on first call | Pre-warm: run `demo.sh` once before recording. |
-| `--live` blocked by the gate | Expected. Show the sentinel status: `./scripts/h2_autonomous_coordination.sh --status`. |
+| `--live` blocked by the gate | Expected. Show the sentinel status: `./scripts/h2_autonomous_coordination.sh --status` → `CONSUMED`. |
 
 ## 8. No-localhost / portability check
 
@@ -95,7 +97,7 @@ credentials.
 - [ ] Reproduction instructions do not reference `/home/parzival` where avoidable (they do in
       `MANUAL_ACTION_REQUIRED.md`, deliberately — note the path).
 
-## 9. Recovery if a provider is unavailable
+## 9. Recovery if a provider is unavailable (only relevant to a new run)
 
 1. **Try the same profile again** (`doctor` first). The node's provider set changes; a mapped provider
    may have gone quiet.
@@ -103,8 +105,8 @@ credentials.
    `CODE_REVIEW_GENERAL` → `CODE_PATCH_VERIFY_GENERAL`. Record why.
 3. **If the mapped provider is gone entirely**, selection will refuse rather than improvise; that is a
    legitimate, recordable outcome (`IDENTITY` failure class). Say so.
-4. **If nothing is reachable**, present the sealed H2 bundle and the demo. The mechanism is what is on
-   trial, not the node's uptime.
+4. **If nothing is reachable**, present the sealed H2 bundle and the demo. The H2 epoch is already
+   consumed, so no live run is required for the judging demo.
 
 ## 10. Post-record
 

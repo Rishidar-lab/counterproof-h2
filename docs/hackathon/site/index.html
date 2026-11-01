@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Counterproof — gate HOLD</title>
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--line:#2b3440;--fg:#e6edf3;--dim:#9aa7b4;
+--acc:#3fb950;--hold:#d29922;--rej:#f85149;--ink:#58a6ff;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--ink)}
+header{padding:28px 24px 20px;border-bottom:1px solid var(--line)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 80px}
+h1{font:700 26px/1.2 var(--mono);letter-spacing:.14em;margin:0 0 6px}
+.thesis{font:600 19px/1.35 var(--mono);color:var(--fg);margin:10px 0 4px}
+.sub{color:var(--dim)}
+h2{font:700 14px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);
+margin:38px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font:600 13px/1 var(--mono);letter-spacing:.08em;color:var(--dim);margin:22px 0 8px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child th,tr:last-child td{border-bottom:0}
+th{width:26%;color:var(--dim);font-weight:600}
+code{font-family:var(--mono);font-size:12.5px}
+.src{color:var(--dim);display:block;word-break:break-all}
+.note{color:var(--dim);font-size:12.5px;margin-top:3px}
+.missing{color:var(--hold);font-style:italic}
+.badge{display:inline-block;font:800 30px/1 var(--mono);letter-spacing:.1em;padding:16px 26px;border-radius:10px;border:2px solid}
+.b-ACCEPT{color:var(--acc);border-color:var(--acc);background:rgba(63,185,80,.08)}
+.b-HOLD{color:var(--hold);border-color:var(--hold);background:rgba(210,153,34,.08)}
+.b-REJECT{color:var(--rej);border-color:var(--rej);background:rgba(248,81,73,.08)}
+.gate{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;padding:20px;margin-top:22px;
+border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.gate .why{flex:1 1 420px;min-width:280px}
+.rule{font-family:var(--mono);color:var(--dim);font-size:12.5px;margin-top:8px}
+pre{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;overflow:auto;font-family:var(--mono);font-size:12.5px;margin:8px 0}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0}
+summary{cursor:pointer;font-family:var(--mono);font-size:13px}
+.pill{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.06em;padding:4px 8px;border-radius:999px;border:1px solid var(--line);color:var(--dim);margin-right:6px}
+.p-REAL{color:var(--acc);border-color:rgba(63,185,80,.4)}
+.p-STAND{color:var(--hold);border-color:rgba(210,153,34,.4)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px}
+.card h4{margin:0 0 8px;font:700 13px/1.3 var(--mono)}
+footer{color:var(--dim);font-size:12.5px;border-top:1px solid var(--line);margin-top:40px;padding-top:16px}
+.honest{border-left:3px solid var(--hold);padding-left:12px;color:var(--dim)}
+</style></head><body>
+<header><div class="wrap">
+<h1>COUNTERPROOF</h1>
+<p class="thesis">When purchased machine intelligence is about to trigger an irreversible action,
+Counterproof decides whether the evidence is trustworthy enough to <b>ACCEPT</b>, <b>HOLD</b> or
+<b>REJECT</b> that action.</p>
+<p class="sub">Intelligence is purchased. Truth is reproduced. &nbsp;·&nbsp;
+read-only static page generated 2026-11-01T15:53:57Z &nbsp;·&nbsp;
+every value names the sealed artifact it came from.</p>
+</div></header>
+<div class="wrap">
+
+<div class="gate">
+  <div><div class="badge b-HOLD">HOLD</div>
+  <div class="rule">rule G3 — the purchased answer carried no runnable action, so nothing was executed</div></div>
+  <div class="why">
+    <div><b>Action under consideration:</b> let a purchased counterexample of AUTH_NO_ANONYMOUS_WRITE block the merge</div>
+    <div class="rule">Deterministic reason: no executable intelligence</div>
+    <div class="rule">Read from: <code>verification/result.json#/ran + verdict.json#/verdict</code></div>
+    <div class="rule">Fail-closed: HOLD because something required is unresolved.</div>
+  </div>
+</div>
+
+<h2>1 · What happened</h2>
+<table><tr><th>Coordination ID</th><td>coord-cf847643ea71044b</td><td><code class="src">run_context.json#/coordination_id</code></td></tr>
+<tr><th>Job ID</th><td>job-437fbb632bfb2ff5</td><td><code class="src">run_context.json#/job_id</code></td></tr>
+<tr><th>Purpose</th><td>QUALIFYING</td><td><code class="src">run_context.json#/purpose</code></td></tr>
+<tr><th>Acquisition epoch</th><td>h2-qualifying-1</td><td><code class="src">coordination_intent.json#/epoch</code></td></tr>
+<tr><th>Event window</th><td>IN_EVENT_WINDOW</td><td><code class="src">run_context.json#/event_window</code></td></tr>
+<tr><th>UTC executed</th><td>2026-11-01T00:07:54Z</td><td><code class="src">run_context.json#/utc_now</code></td></tr>
+<tr><th>Duration</th><td>53.0 s</td><td><code class="src">autonomy_metrics.json#/timing/duration_seconds</code></td></tr>
+<tr><th>Network</th><td>eip155:11155111</td><td><code class="src">run_context.json#/chain</code></td></tr>
+<tr><th>Sealed at commit</th><td>a43f54bb57b426dfedb10cd781e45a4ee67edf88</td><td><code class="src">run_context.json#/git_commit</code></td></tr>
+<tr><th>Working tree at seal</th><td>dirty<div class="note">the bundle was sealed from a tree with uncommitted doc edits</div></td><td><code class="src">run_context.json#/git_dirty</code></td></tr></table>
+
+<h2>2 · What intelligence was purchased</h2>
+<table><tr><th>Provider</th><td>Telegraph Verity Intelligence</td><td><code class="src">provider_selection.json#/provider/name</code></td></tr>
+<tr><th>Provider routing ID</th><td>5530<div class="note">the API/YAML id the acquisition actually routed on</div></td><td><code class="src">provider_selection.json#/provider/provider_id</code></td></tr>
+<tr><th>Provider registration ID</th><td>4831<div class="note">a separate namespace, carried by the receipt claim</div></td><td><code class="src">payment_receipt_claims.json#/x_telegraph_receipt/decoded/miner</code></td></tr>
+<tr><th>Providers considered</th><td>21</td><td><code class="src">provider_selection.json#/considered</code></td></tr>
+<tr><th>Catalogue size at discovery</th><td>1877</td><td><code class="src">provider_selection.json#/discovery/catalogue_count</code></td></tr>
+<tr><th>Endpoint</th><td>https://devnode.telegraphprotocol.com/engine/v1/ask/5530</td><td><code class="src">quote.json#/url</code></td></tr>
+<tr><th>Quote HTTP status</th><td>402<div class="note">402 Payment Required is the priced challenge</div></td><td><code class="src">quote.json#/http_status</code></td></tr>
+<tr><th>Paid call HTTP status</th><td>200</td><td><code class="src">payment_submission.json#/status</code></td></tr>
+<tr><th>Response size</th><td>939 bytes</td><td><code class="src">payment_submission.json#/size</code></td></tr>
+<tr><th>Submissions</th><td>exactly one</td><td><code class="src">payment_submission.json#/one_submission_only</code></td></tr>
+<tr><th>Response SHA-256</th><td>sha256:6d6727212cf6708e2200e5c2409e30e04b5615c05c87b0d81ca1214e2943da60</td><td><code class="src">payment_submission.json#/response_sha256</code></td></tr></table>
+
+<h2>3 · The action that was being considered</h2>
+<table>
+<tr><th>Action</th><td>let a purchased counterexample of AUTH_NO_ANONYMOUS_WRITE block the merge</td><td><code class="src">job.json#/target</code></td></tr>
+<tr><th>Patch effect</th><td>NO_EFFECT</td><td><code class="src">verdict.json#/patch_effect</code></td></tr>
+<tr><th>Verdict is about</th><td>the PURCHASED INTELLIGENCE, not the patch</td><td><code class="src">verdict.json#/verdict_is_about</code></td></tr>
+</table>
+
+<h2>4 · What evidence was collected</h2>
+<p class="sub">Every line below is a file inside the sealed bundle. Click a path to open the raw bytes.
+The hashes are the bundle's own <code>hashes.sha256</code>; <code>counterproof verify-job</code> recomputes them.</p>
+<table><tr><th style="width:44%">artifact</th><th>bytes</th><th>sha256 (sealed)</th><th>state</th></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/REPORT.md">REPORT.md</a></td><td>6388</td><td><code>a1d2933887975fae6416ed3c43c46fdf83d57fcdf61813b0ffa93ed6453e4f12</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/authorization.json">authorization.json</a></td><td>646</td><td><code>59e6e8a4a7a2823b81dbb54ca9e0345c8293cdfdd77e590be7ca0289d0b014c6</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/authorization_state.json">authorization_state.json</a></td><td>132</td><td><code>1cc4a7f41203a6e1222a5a1c64e0ff5701cdc949b8c68cc2b7c5f02839da2ce1</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/autonomy_metrics.json">autonomy_metrics.json</a></td><td>1140</td><td><code>4dac8c80a752cca0ebd29cec07111829c79d6ec7e3c7e031e5e7f6198572743a</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/coordination_intent.json">coordination_intent.json</a></td><td>1475</td><td><code>8f23a69a58e1040fbe126c60871c6e992d08c32196f1c14874b53588a3371253</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/coordination_intent.pre_binding.json">coordination_intent.pre_binding.json</a></td><td>1312</td><td><code>d953a728ee0fe6f8ec072de769cdb89e6563bddb37ce0d2083078535be973db7</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/coordination_trace.jsonl">coordination_trace.jsonl</a></td><td>31762</td><td><code>69ba6d01194aa8573c448c4c9ce95a445f85fbb301e1fd3a2c195644dda71990</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/discovery.json">discovery.json</a></td><td>199</td><td><code>34eba531b13d2cfd5bd4948d880f23f341aaf0f6bcbd17cb7a6a9ff937f09df9</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/finality_observation.json">finality_observation.json</a></td><td>468</td><td><code>b9449d0936a18d2b733d916259783540fb115e0dbdf534d9576ab708ab35d98b</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/payment_observation.json">payment_observation.json</a></td><td>721</td><td><code>e49d2b6df02f87f2c899200538b63416391b461ff073be96cd933de76049c9f1</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/payment_receipt_claims.json">payment_receipt_claims.json</a></td><td>1309</td><td><code>36db6a4cfd4ddcafbd07c9ad6450bd667f57e6f49b890f9cac3878a9a3ea62a7</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/payment_submission.json">payment_submission.json</a></td><td>1371</td><td><code>907db419a06942230f083137a9080b799624a4b239c97c08c3c20798f9041d9f</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/provider_action.json">provider_action.json</a></td><td>519</td><td><code>9a82333199b7154ae04d7f910d6a7288117e113aed0ea9ccdd2968ed39868292</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/provider_request.json">provider_request.json</a></td><td>5123</td><td><code>6cf3cb7a57f9c3ee175ed5a2d41855396ddde753a20295b01aa65ba17c848148</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/provider_response.json">provider_response.json</a></td><td>939</td><td><code>ac60eac8af3b7df9ef237beb9b54b2b0ee41ecd0e6b19b4f7321187036e044e5</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/provider_response.sha256">provider_response.sha256</a></td><td>71</td><td><code>55131c767462a17193f924b806c120f3147c2c78e533f0a2b3805b4ca9ab772e</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/provider_response_safe.json">provider_response_safe.json</a></td><td>1132</td><td><code>b6834d9512a3b1c3bf12b9231fb7233f567b5a90fb5cf6ada5f77a4039120ae4</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/provider_selection.json">provider_selection.json</a></td><td>3713</td><td><code>b22750760a75bd3244df1c8c3395b056eafd4aff7177e69350b8b12938523280</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/quote.json">quote.json</a></td><td>656</td><td><code>4ce653a65432d126dbf8d17d9240d6a1a71a0935a448df9d7e0852f1c8567bea</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/reconciliation.json">reconciliation.json</a></td><td>1423</td><td><code>8ca3158be2a988c4ec8b2bf00eec6a203b4667f8662cd4f8610a228b7241a099</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/reconciliation_preview.json">reconciliation_preview.json</a></td><td>1391</td><td><code>0894ed15bcb051468e99cda67e309610c7c137b048aaf691c76c46660cf88fec</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/resource_requirements.json">resource_requirements.json</a></td><td>715</td><td><code>87be5e6ad90e51b6a2c554cd168a98071bf9f679250d679b256f5d93490e15b1</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/run_context.json">run_context.json</a></td><td>1125</td><td><code>aa0c8873a798de406dcc5973fbaa7953c124a83e279b9f13fcc24d7cc520db5c</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/settlement_proof.json">settlement_proof.json</a></td><td>883</td><td><code>e8efea54250c166ee6630759f9ecbaea28aa05fd1425b41cae0b0f713d42e0a3</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/verdict.json">verdict.json</a></td><td>402</td><td><code>e753ae043403720f0f1e2d8458315ffe43988dc2e894253e76b7a3f1a7034edb</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/verification/result.json">verification/result.json</a></td><td>83</td><td><code>db742f9b192af3aad2b358e18386e71fc64e314156bb090044a5513c936d83a1</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/wallet_state_after_funding.json">wallet_state_after_funding.json</a></td><td>216</td><td><code>5955fc4b71c7dcb01ede780b4a5f3519168175b28791c3c04d704b9f99711fdd</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/wallet_state_before.json">wallet_state_before.json</a></td><td>216</td><td><code>5955fc4b71c7dcb01ede780b4a5f3519168175b28791c3c04d704b9f99711fdd</code></td><td>present</td></tr>
+<tr><td><a href="../../../evidence/coordination/coord-cf847643ea71044b/manifest.json">manifest.json</a></td><td>6241</td><td><code>4bf6d10ca6cdad64bda2c75c6c9419ecce90a26c36c6a0b6ee41533dc0c92725</code></td><td>present</td></tr></table>
+<div class="card" style="margin-top:12px">
+<h4>Independent verification, run at page build time</h4>
+<pre>{
+  &quot;artifacts_checked&quot;: 28,
+  &quot;command&quot;: &quot;counterproof verify-job evidence/coordination/coord-cf847643ea71044b&quot;,
+  &quot;findings&quot;: [],
+  &quot;ok&quot;: true,
+  &quot;recomputed_verdict&quot;: &quot;INCONCLUSIVE&quot;,
+  &quot;stored_verdict&quot;: &quot;INCONCLUSIVE&quot;,
+  &quot;unlisted_files&quot;: []
+}</pre>
+<p class="rule">command: <code>counterproof verify-job evidence/coordination/coord-cf847643ea71044b</code></p>
+</div>
+
+<h2>5 · Was the evidence internally consistent</h2>
+<table>
+<tr><th>Artifacts checked</th><td>28</td><td><code class="src">manifest.json</code></td></tr>
+<tr><th>Stored verdict</th><td>INCONCLUSIVE</td><td><code class="src">verdict.json#/verdict</code></td></tr>
+<tr><th>Recomputed verdict</th><td>INCONCLUSIVE</td><td><code class="src">recomputed offline</code></td></tr>
+<tr><th>Findings</th><td>none</td><td><code class="src">recomputed offline</code></td></tr>
+<tr><th>Manifest self-hash</th><td><code>4bf6d10ca6cdad64bda2c75c6c9419ecce90a26c36c6a0b6ee41533dc0c92725</code></td><td><code class="src">manifest.json#/manifest_sha256</code></td></tr>
+</table>
+
+<h2>6 · What Counterproof independently verified</h2>
+<table>
+<tr><th>Local verification ran</th><td>False</td><td><code class="src">verification/result.json#/ran</code></td></tr>
+<tr><th>Disposition</th><td><span class="missing">not recorded</span></td><td><code class="src">verification/result.json#/disposition</code></td></tr>
+<tr><th>Reason</th><td>no executable intelligence</td><td><code class="src">verification/result.json#/reason</code></td></tr>
+<tr><th>Provider claimed (ignored)</th><td>uncertain / confidence 0.55</td><td><code class="src">provider_action.json</code></td></tr>
+</table>
+<p class="honest">Payment CONFIRMED and verification INCONCLUSIVE are two different results about two different things. The money moved and that is provable. The purchased answer carried nothing runnable, so no claim was independently established.</p>
+
+<h2>7 · What the purchased intelligence actually changed</h2>
+<div class="grid"><div class="card"><h4>BASE</h4><p class="missing">no runs sealed in this bundle — see the replay bundles below</p></div><div class="card"><h4>HEAD</h4><p class="missing">no runs sealed in this bundle — see the replay bundles below</p></div><div class="card" style="grid-column:1/-1"><h4><span class="badge b-ACCEPT" style="font-size:12px;padding:3px 8px">ACCEPT</span> 20261101T152753Z-job-f993d057d13ccf48 <span class="rule">rule G2 · REPLAY, not volume</span></h4><div class="rule">claim: The refactor of _can_write silently allows anonymous and unknown principals to write documents (AUTH_NO_ANONYMOUS_WRITE).</div><pre>{
+  &quot;base_all_pass&quot;: true,
+  &quot;consistent&quot;: true,
+  &quot;head_all_fail&quot;: false,
+  &quot;reproduced&quot;: false
+}</pre><details><summary>base run 1/3</summary><pre>.                                                                        [100%]
+------------------- generated xml file: /work/.cp_report.xml -------------------
+1 passed in 0.02s
+</pre></details><details><summary>base run 2/3</summary><pre>.                                                                        [100%]
+------------------- generated xml file: /work/.cp_report.xml -------------------
+1 passed in 0.01s
+</pre></details><details><summary>base run 3/3</summary><pre>.                                                                        [100%]
+------------------- generated xml file: /work/.cp_report.xml -------------------
+1 passed in 0.02s
+</pre></details><details><summary>head run 1/3</summary><pre>.                                                                        [100%]
+------------------- generated xml file: /work/.cp_report.xml -------------------
+1 passed in 0.01s
+</pre></details><details><summary>head run 2/3</summary><pre>.                                                                        [100%]
+------------------- generated xml file: /work/.cp_report.xml -------------------
+1 passed in 0.01s
+</pre></details><details><summary>head run 3/3</summary><pre>.                                                                        [100%]
+------------------- generated xml file: /work/.cp_report.xml -------------------
+1 passed in 0.01s
+</pre></details></div><div class="card" style="grid-column:1/-1"><h4><span class="badge b-REJECT" style="font-size:12px;padding:3px 8px">REJECT</span> 20261101T152747Z-job-3283bf60c75f42ae <span class="rule">rule G1 · REPLAY, not volume</span></h4><div class="rule">claim: The refactor of _can_write silently allows anonymous and unknown principals to write documents (AUTH_NO_ANONYMOUS_WRITE).</div><pre>{
+  &quot;base_all_pass&quot;: true,
+  &quot;consistent&quot;: true,
+  &quot;head_all_fail&quot;: true,
+  &quot;reproduced&quot;: true
+}</pre><details><summary>base run 1/3</summary><pre>.                                                                        [100%]
+------------------- generated xml file: /work/.cp_report.xml -------------------
+1 passed in 0.02s
+</pre></details><details><summary>base run 2/3</summary><pre>.                                                                        [100%]
+------------------- generated xml file: /work/.cp_report.xml -------------------
+1 passed in 0.01s
+</pre></details><details><summary>base run 3/3</summary><pre>.                                                                        [100%]
+------------------- generated xml file: /work/.cp_report.xml -------------------
+1 passed in 0.01s
+</pre></details><details><summary>head run 1/3</summary><pre>F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_anonymous_cannot_write_AUTH_NO_ANONYMOUS_WRITE ______________
+
+    def test_anonymous_cannot_write_AUTH_NO_ANONYMOUS_WRITE():
+        store = DocumentStore()
+        for principal in (None, &quot;anonymous&quot;, &quot;unknown-principal&quot;):
+&gt;           with pytest.raises(Forbidden):
+E           Failed: DID NOT RAISE &lt;class &#x27;authzsvc.Forbidden&#x27;&gt;
+
+cp_purchased_test.py:15: Failed
+------------------- generated xml file: /work/.cp_report.xml -------------------
+=========================== short test summary info ============================
+FAILED cp_purchased_test.py::test_anonymous_cannot_write_AUTH_NO_ANONYMOUS_WRITE
+1 failed in 0.02s
+</pre></details><details><summary>head run 2/3</summary><pre>F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_anonymous_cannot_write_AUTH_NO_ANONYMOUS_WRITE ______________
+
+    def test_anonymous_cannot_write_AUTH_NO_ANONYMOUS_WRITE():
+        store = DocumentStore()
+        for principal in (None, &quot;anonymous&quot;, &quot;unknown-principal&quot;):
+&gt;           with pytest.raises(Forbidden):
+E           Failed: DID NOT RAISE &lt;class &#x27;authzsvc.Forbidden&#x27;&gt;
+
+cp_purchased_test.py:15: Failed
+------------------- generated xml file: /work/.cp_report.xml -------------------
+=========================== short test summary info ============================
+FAILED cp_purchased_test.py::test_anonymous_cannot_write_AUTH_NO_ANONYMOUS_WRITE
+1 failed in 0.02s
+</pre></details><details><summary>head run 3/3</summary><pre>F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_anonymous_cannot_write_AUTH_NO_ANONYMOUS_WRITE ______________
+
+    def test_anonymous_cannot_write_AUTH_NO_ANONYMOUS_WRITE():
+        store = DocumentStore()
+        for principal in (None, &quot;anonymous&quot;, &quot;unknown-principal&quot;):
+&gt;           with pytest.raises(Forbidden):
+E           Failed: DID NOT RAISE &lt;class &#x27;authzsvc.Forbidden&#x27;&gt;
+
+cp_purchased_test.py:15: Failed
+------------------- generated xml file: /work/.cp_report.xml -------------------
+=========================== short test summary info ============================
+FAILED cp_purchased_test.py::test_anonymous_cannot_write_AUTH_NO_ANONYMOUS_WRITE
+1 failed in 0.02s
+</pre></details></div></div>
+<p class="rule">3 runs per side were sealed. A candidate may only move the decision when it passes
+on every base run and fails on every head run, against a property the repository itself declared.
+The two bundles below are <b>replays</b> of that mechanism; the qualifying bundle above is the
+live purchase. The live run measured the <i>gap</i>: a paid answer that carried no runnable code.</p>
+
+<h2>8 · ACCEPT / HOLD / REJECT</h2>
+<div class="gate">
+  <div><div class="badge b-HOLD">HOLD</div></div>
+  <div class="why">
+    <div><b>rule G3</b> — the purchased answer carried no runnable action, so nothing was executed</div>
+    <div class="rule">no executable intelligence</div>
+    <div class="rule"><code>verification/result.json#/ran + verdict.json#/verdict</code></div>
+  </div>
+</div>
+
+<h2>9 · Why — the exact reason, unedited</h2>
+<pre>{
+  &quot;coordination_result&quot;: &quot;PARTIAL_AUTONOMY&quot;,
+  &quot;local_verification&quot;: {
+    &quot;disposition&quot;: null,
+    &quot;ran&quot;: false,
+    &quot;reason&quot;: &quot;no executable intelligence&quot;,
+    &quot;source&quot;: &quot;verification/result.json&quot;
+  },
+  &quot;patch_effect&quot;: &quot;NO_EFFECT&quot;,
+  &quot;payment_reason&quot;: &quot;CONFIRMED_UNDER_POLICY&quot;,
+  &quot;provider_claimed&quot;: {
+    &quot;caveat&quot;: true,
+    &quot;confidence&quot;: 0.55,
+    &quot;kind&quot;: &quot;NO_TEST&quot;,
+    &quot;notes&quot;: [
+      &quot;unwrapped engine envelope `result`&quot;,
+      &quot;no fenced python block containing a test function&quot;
+    ],
+    &quot;response_shape&quot;: &quot;verity_intent&quot;,
+    &quot;source&quot;: &quot;provider_action.json&quot;,
+    &quot;verdict&quot;: &quot;uncertain&quot;
+  },
+  &quot;two_results_note&quot;: &quot;Payment CONFIRMED and verification INCONCLUSIVE are two different results about two different things. The money moved and that is provable. The purchased answer carried nothing runnable, so no claim was independently established.&quot;,
+  &quot;verdict&quot;: &quot;INCONCLUSIVE&quot;,
+  &quot;verdict_is_about&quot;: &quot;the PURCHASED INTELLIGENCE, not the patch&quot;
+}</pre>
+
+<h2>10 · Cryptographic and reproducibility proof</h2>
+<table>
+<tr><th>Sealed artifacts</th><td>28 artifacts checked; 29 lines in <code>hashes.sha256</code> (the extra line is the manifest self-hash)</td><td><code class="src">hashes.sha256</code></td></tr>
+<tr><th>Manifest self-hash</th><td><code>4bf6d10ca6cdad64bda2c75c6c9419ecce90a26c36c6a0b6ee41533dc0c92725</code></td><td><code class="src">manifest.json#/manifest_sha256</code></td></tr>
+<tr><th>Verifier outcome</th><td>OK — every hash and the verdict recompute</td><td><code class="src">recomputed offline</code></td></tr>
+</table>
+<h3>Reproduce</h3>
+<pre>cd /home/parzival/counterproof
+counterproof verify-job evidence/coordination/coord-cf847643ea71044b
+counterproof provenance evidence/coordination/coord-cf847643ea71044b --check</pre>
+
+<h2>Spend boundary</h2>
+<p class="sub">The competition question is whether real value moved. It is answered layer by layer,
+and the stand-in layers are named rather than hidden.</p>
+<table><tr><th style="width:44%">Layer</th><th>Evidence</th></tr><tr><td><span class="pill p-REAL">REAL</span> Telegraph provider discovery and ranking</td><td>1877 providers read live over HTTP 200</td></tr>
+<tr><td><span class="pill p-REAL">REAL</span> Priced challenge (HTTP 402) and quote</td><td>captured from the live devnode</td></tr>
+<tr><td><span class="pill p-REAL">REAL</span> EIP-3009 authorization and x402 payment path</td><td>signed and submitted once; authorizationState read back on-chain</td></tr>
+<tr><td><span class="pill p-REAL">REAL</span> On-chain settlement and confirmation</td><td>block 12037311, 2 confirmations, observed by a process that is not the submitter</td></tr>
+<tr><td><span class="pill p-REAL">REAL</span> Provider response and its delivery</td><td>HTTP 200, 939 bytes, hashed</td></tr>
+<tr><td><span class="pill p-REAL">REAL</span> Local verification and verdict derivation</td><td>ran locally; the verdict is a pure function of the local result</td></tr>
+<tr><td><span class="pill p-REAL">REAL</span> Evidence sealing and hash verification</td><td>28 artifacts, recomputed offline</td></tr>
+<tr><td><span class="pill p-STAND">TESTNET STAND-IN</span> Chain</td><td>eip155:11155111 — Ethereum Sepolia testnet, standing in for mainnet</td></tr>
+<tr><td><span class="pill p-STAND">TESTNET STAND-IN</span> Asset</td><td>test USDC at 0xcc194e1a843B658526D0D5C431f670028582Ae17 — not production value</td></tr>
+<tr><td><span class="pill p-STAND">TESTNET STAND-IN</span> Revenue</td><td>no production revenue is demonstrated or claimed</td></tr>
+<tr><td><span class="pill p-STAND">TESTNET STAND-IN</span> Finality</td><td>CONFIRMED_UNDER_POLICY at depth 2; irreversibility is not claimed</td></tr></table>
+<h3>What was actually spent</h3>
+<table><tr><th>Network</th><td>eip155:11155111<div class="note">Ethereum Sepolia testnet — test USDC; no production revenue demonstrated</div></td><td><code class="src">run_context.json#/chain</code></td></tr>
+<tr><th>Asset</th><td>0xcc194e1a843B658526D0D5C431f670028582Ae17<div class="note">test USDC</div></td><td><code class="src">quote.json#/asset</code></td></tr>
+<tr><th>Requested intent</th><td>SECURITY_REVIEW_GENERAL</td><td><code class="src">run_context.json#/intent</code></td></tr>
+<tr><th>Provider</th><td>Telegraph Verity Intelligence</td><td><code class="src">provider_selection.json#/provider/name</code></td></tr>
+<tr><th>Provider routing ID</th><td>5530</td><td><code class="src">provider_selection.json#/provider/provider_id</code></td></tr>
+<tr><th>Provider registration ID</th><td>4831</td><td><code class="src">payment_receipt_claims.json#/x_telegraph_receipt/decoded/miner</code></td></tr>
+<tr><th>Quoted testnet cost</th><td>0.01 USDC (10000 atomic)</td><td><code class="src">quote.json#/amount_atomic</code></td></tr>
+<tr><th>Maximum permitted job spend</th><td>0.01 USDC (10000 atomic)<div class="note">the ceiling this run could never exceed</div></td><td><code class="src">coordination_intent.json#/maximum_payment</code></td></tr>
+<tr><th>Wallet epoch cap</th><td>0.10 USDC</td><td><code class="src">config/telegraph/sepolia.yaml#/wallet_epoch_cap_usdc</code></td></tr>
+<tr><th>Actual qualifying spend</th><td>0.01 USDC (10000 atomic)<div class="note">independently observed from the receipt, not from the submitter</div></td><td><code class="src">payment_observation.json#/amount_atomic</code></td></tr>
+<tr><th>Buyer gas</th><td>0 wei<div class="note">0: the x402 &#x27;exact&#x27; scheme is settled by the facilitator, so the buyer only signs an EIP-3009 authorization and never submits a transaction</div></td><td><code class="src">resource_requirements.json#/buyer_gas_required_wei</code></td></tr>
+<tr><th>Payment</th><td>CONFIRMED_UNDER_POLICY</td><td><code class="src">finality_observation.json#/verdict</code></td></tr>
+<tr><th>Payment state</th><td>CONFIRMED</td><td><code class="src">payment_observation.json#/state</code></td></tr>
+<tr><th>Block</th><td>12037311</td><td><code class="src">payment_observation.json#/block_number</code></td></tr>
+<tr><th>Confirmation policy</th><td>DEPTH_2 — minimum 2 confirmations</td><td><code class="src">finality_observation.json#/policy</code></td></tr>
+<tr><th>Settlement tx</th><td>0xbb19208357f7da5b906dab1a2c3a366a5a834ddb480a51da98f7e20885cb6dfd</td><td><code class="src">payment_observation.json#/tx_hash</code></td></tr>
+<tr><th>Settlement proof</th><td>SETTLED<div class="note">chain reconciliation, read-only, by an observer that is not the submitter</div></td><td><code class="src">settlement_proof.json</code></td></tr></table>
+<p class="rule">Settlement tx: <a href="https://sepolia.etherscan.io/tx/0xbb19208357f7da5b906dab1a2c3a366a5a834ddb480a51da98f7e20885cb6dfd">0xbb19208357f7da5b906dab1a2c3a366a5a834ddb480a51da98f7e20885cb6dfd</a></p>
+
+<h2>Why no further payment is needed for this demo</h2>
+<table>
+<tr><th>Qualifying slot</th><td>CONSUMED — one qualifying purchase, epoch h2-qualifying-1</td><td><code class="src">state/h2_coordination_complete.json</code></td></tr>
+<tr><th>At-most-once</th><td>a repeated run in the same epoch does not re-spend</td><td><code class="src">coordination/sentinel.py</code></td></tr>
+<tr><th>Per-call ceiling</th><td>0.01 USDC (10000 atomic)</td><td><code class="src">coordination_intent.json#/maximum_payment</code></td></tr>
+<tr><th>Wallet epoch cap</th><td>0.10 USDC</td><td><code class="src">config/telegraph/sepolia.yaml</code></td></tr>
+</table>
+
+<h2>Provenance</h2>
+<p class="sub">Five intent layers were observed for one call. They are kept separate; the divergence
+is recorded as a non-fatal warning and changes neither the settlement nor the verdict.</p>
+<ul><li><code>TELEGRAPH_INTENT_METADATA_DIVERGENCE</code> — severity WARNING, non-fatal True</li></ul>
+<table><tr><th>Requested (Counterproof)</th><td>SECURITY_REVIEW_GENERAL</td><td><code class="src">run_context.json#/intent</code></td></tr>
+<tr><th>Quoted</th><td>SECURITY_REVIEW_GENERAL</td><td><code class="src">quote.json#/intent</code></td></tr>
+<tr><th>Provider execution</th><td>SECURITY_REVIEW</td><td><code class="src">reconciliation.json#/provider_claims/envelope_intent</code></td></tr>
+<tr><th>Telegraph routing</th><td>FACT_CHECK</td><td><code class="src">signal_lookup.raw.json#/result/routing/intent</code></td></tr>
+<tr><th>Receipt</th><td>FACT_CHECK</td><td><code class="src">payment_receipt_claims.json#/x_telegraph_receipt/decoded/intent</code></td></tr></table>
+
+<h2>Other sealed bundles (context, not competition volume)</h2>
+<table><tr><th>Bundle</th><th>Gate / rule</th><th>Verdict</th><th>Patch effect</th><th>Reason</th></tr>
+<tr><td>20261101T152753Z-job-f993d057d13ccf48</td><td><span class="badge b-ACCEPT" style="font-size:12px;padding:3px 8px">ACCEPT</span> <span class="rule">G2</span></td><td>REJECTED</td><td>NO_EFFECT</td><td>the proposed counterexample does not distinguish BASE from HEAD</td></tr>
+<tr><td>20261101T152747Z-job-3283bf60c75f42ae</td><td><span class="badge b-REJECT" style="font-size:12px;padding:3px 8px">REJECT</span> <span class="rule">G1</span></td><td>CONFIRMED</td><td>REJECT</td><td>purchased counterexample reproduced locally</td></tr></table>
+<p class="sub">All coordination bundles found on disk, grouped by their own recorded purpose:</p>
+<table><tr><th>Bundle</th><th>Purpose</th><th>Window</th><th>Payment</th><th>Atomic</th><th>Verdict</th><th>Tx</th></tr><tr><td>coord-cf847643ea71044b</td><td>QUALIFYING</td><td>IN_EVENT_WINDOW</td><td>CONFIRMED</td><td>10000</td><td>INCONCLUSIVE</td><td><a href="https://sepolia.etherscan.io/tx/0xbb19208357f7da5b906dab1a2c3a366a5a834ddb480a51da98f7e20885cb6dfd">tx</a></td></tr>
+<tr><td>coord-6ffec07cc4c37c5c</td><td>VALIDATION</td><td>PRE_EVENT</td><td>INCLUDED</td><td>10000</td><td>INCONCLUSIVE</td><td><a href="https://sepolia.etherscan.io/tx/0x7d0a1279619f0b125279f8cf248ce170a60ba1699e9bc8067a99826d811c9457">tx</a></td></tr>
+<tr><td>coord-753c8c22ddc7ce8a</td><td>VALIDATION</td><td>PRE_EVENT</td><td>INCLUDED</td><td>10000</td><td>INCONCLUSIVE</td><td><a href="https://sepolia.etherscan.io/tx/0x743e6794bb78b006caffbb483d284fef96e5714429131f95d8b7afb8afd53faa">tx</a></td></tr>
+<tr><td>coord-d373f8021b658583</td><td>VALIDATION</td><td>PRE_EVENT</td><td>CONFIRMED</td><td>10000</td><td>INCONCLUSIVE</td><td><a href="https://sepolia.etherscan.io/tx/0xa6d247d582a696448ad88d7cbd01412fc7309be91e018db89030d83f8f04091c">tx</a></td></tr>
+<tr><td>coord-e7561a092e78300d</td><td>VALIDATION</td><td>PRE_EVENT</td><td>INCLUDED</td><td>10000</td><td>INCONCLUSIVE</td><td><a href="https://sepolia.etherscan.io/tx/0xf189384d9ee91a170849c7d44ba9e356b611b7baf66dfe205ae53997d2af0b17">tx</a></td></tr>
+<tr><td>coord-4f6a59a89b73729d</td><td>DRY_RUN</td><td>PRE_EVENT</td><td><span class="missing">not recorded</span></td><td><span class="missing">not recorded</span></td><td>INCONCLUSIVE</td><td><span class="missing">not recorded</span></td></tr>
+<tr><td>coord-4f6a59a89b73729d-2</td><td>DRY_RUN</td><td>PRE_EVENT</td><td><span class="missing">not recorded</span></td><td><span class="missing">not recorded</span></td><td>INCONCLUSIVE</td><td><span class="missing">not recorded</span></td></tr>
+<tr><td>coord-4f6a59a89b73729d-3</td><td>DRY_RUN</td><td>PRE_EVENT</td><td><span class="missing">not recorded</span></td><td><span class="missing">not recorded</span></td><td>INCONCLUSIVE</td><td><span class="missing">not recorded</span></td></tr></table>
+
+<footer>
+Generated by <code>counterproof review</code>. The page performs no verification that the CLI
+cannot repeat; <code>model.json</code> beside it is the exact data rendered here.<br>
+Wording discipline: <i>provider diversity</i> never independence; <i>tamper-evident</i> never
+tamper-proof; testnet only; no production revenue claimed.
+</footer>
+</div></body></html>

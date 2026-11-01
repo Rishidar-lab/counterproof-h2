@@ -138,7 +138,8 @@ mark that verifier branch unsupported and fail closed.
 
 That is **already the implemented behaviour** and remains correct:
 
-- `procurement/` contains no live adapter; the only adapter is `mock`.
+- `procurement/` contained no live adapter *at that probe*; it now holds
+  `procurement/telegraph/`, and `mock` is the offline fixture adapter.
 - `policy/verdict.py` HOLDs with `PROCUREMENT_LIVE_UNSUPPORTED` if procurement is
   ever reported live.
 - `verify/bundle.py` fails closed with `LIVE_UNSUPPORTED` /

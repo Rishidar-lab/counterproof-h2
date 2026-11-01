@@ -164,9 +164,16 @@ def compute_metrics(
             reconciliation.get("funding_spend_atomic"),
             reconciliation.get("spend_atomic"),
         )
-        _ = ps
         if fs is not None:
             m.funding_spend_atomic = int(fs)
         if vs is not None:
             m.spend_atomic = int(vs)
+        elif ps in ("CONFIRMED", "CONFIRMED_UNDER_POLICY"):
+            # `spend_atomic` is not a key the reconciliation record ever writes, so
+            # reading only it reported a *settled* purchase as `purchase_atomic: "0"`.
+            # `observed_amount` is the amount the chain actually moved, recomputed
+            # from the receipt; use it whenever the payment is confirmed.
+            observed = reconciliation.get("observed_amount")
+            if observed is not None:
+                m.spend_atomic = int(observed)
     return m

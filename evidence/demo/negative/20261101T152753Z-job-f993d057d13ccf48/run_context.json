@@ -1,0 +1,35 @@
+{
+  "base_sha": "0de56795dd380240aef737b3c6c6108d2244551c",
+  "chain": "eip155:11155111",
+  "event_window": "IN_EVENT_WINDOW",
+  "event_window_end_utc": "2026-12-01T23:59:59+00:00",
+  "event_window_start_utc": "2026-11-01T00:00:00+00:00",
+  "evidence_dir": "/home/parzival/counterproof/evidence/demo/negative/20261101T152753Z-job-f993d057d13ccf48",
+  "git_commit": "a43f54bb57b426dfedb10cd781e45a4ee67edf88",
+  "git_dirty": true,
+  "head_sha": "3397dbdd7ad355e22afc2742dbc5aac69fa3b9cb",
+  "honesty": {
+    "production_revenue_demonstrated": false,
+    "provider_confidence_is_not_truth": true,
+    "testnet": true
+  },
+  "intent": "SECURITY_REVIEW_GENERAL",
+  "live": "sepolia",
+  "notes": [
+    "purchase slot created (UNINITIALIZED)",
+    "200 delivered: settlement still requires independent chain evidence",
+    "provider named no registered ref; defaulted to AUTH_NO_ANONYMOUS_WRITE (recorded)"
+  ],
+  "patch_hash": "sha256:30da083a4155cf5bbd35c022e3d95ddba33dcabdd6c4586e9742e8250f98aa90",
+  "primary_property_ref": "AUTH_NO_ANONYMOUS_WRITE",
+  "profile_hash": "sha256:bf12e514ed3099e39ad624419c6b9e7a200560804e36ae9082ed06522d331470",
+  "purchase_id": "sha256:bd999016b1358d49e616086e612bdb6eb6fff7373eb4e54a8868e9db16b9471e",
+  "registry_refs": [
+    "AUTH_NO_ANONYMOUS_WRITE",
+    "DOC_READ_AFTER_WRITE"
+  ],
+  "schema": "cp-h2-run-context-v1",
+  "signer_address": "0x379cD0E413d74382ea4B3F30818f7857EdD34B0f",
+  "testnet": true,
+  "utc_now": "2026-11-01T15:27:58Z"
+}

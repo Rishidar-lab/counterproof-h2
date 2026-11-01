@@ -320,3 +320,43 @@ def test_verdict_md_is_built_only_from_trusted_structured_fields(policy):
     assert H in md
     # no provider/candidate free text is interpolated anywhere
     assert "mock-provider" not in md
+
+
+# --------------------------------------------------- fail closed (security F5)
+
+
+def test_a_required_check_that_could_not_be_applied_holds_instead_of_merging():
+    """A required pytest on a repo whose suite was never detected is not a pass.
+
+    Before the security review this produced MERGE with the suite never run,
+    because every status other than FAIL/FAIL_PREEXISTING/ERROR was treated as
+    satisfied.
+    """
+    result = compute_verdict(
+        mk_inputs(
+            checks=(
+                ("pytest", True, "NOT_APPLICABLE", "REJECT"),
+                ("ruff", False, "NOT_APPLICABLE", "HOLD"),
+            )
+        )
+    )
+    assert result.verdict == HOLD
+    assert "REQUIRED_CHECK_NOT_APPLICABLE" in codes(result)
+
+
+def test_an_unknown_required_status_holds():
+    result = compute_verdict(mk_inputs(checks=(("pytest", True, "WEIRD", "REJECT"),)))
+    assert result.verdict == HOLD
+    assert "REQUIRED_CHECK_UNKNOWN_STATUS" in codes(result)
+
+
+def test_a_non_required_not_applicable_check_still_merges():
+    result = compute_verdict(
+        mk_inputs(
+            checks=(
+                ("pytest", True, "PASS", "REJECT"),
+                ("mypy", False, "NOT_APPLICABLE", "HOLD"),
+            )
+        )
+    )
+    assert result.verdict == MERGE

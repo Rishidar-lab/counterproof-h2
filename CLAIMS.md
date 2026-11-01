@@ -3,7 +3,7 @@
 This file is normative. If a statement about Counterproof is not in the
 **Supported** list below, do not make it.
 
-Last updated: 2026-10-24 (end of Phase 1).
+Last updated: 2026-11-01 (after the sealed H2 qualifying run).
 
 ---
 
@@ -72,8 +72,9 @@ Last updated: 2026-10-24 (end of Phase 1).
 
 ## Forbidden claims (NOT demonstrated; do not assert)
 
-1. ❌ **"Telegraph integration works."** No live procurement code exists in this
-   repository. The only adapter is `mock`.
+1. ✅ **"Telegraph integration works."** Live procurement exists
+   (`procurement/telegraph/*`) and has executed seven real testnet purchases;
+   `mock` remains only for offline fixtures.
 2. ❌ **"External miners found bugs."** Every candidate in Phase 1 is a fixture
    written by us. No external party has contributed anything.
 3. ❌ **"x402 receipts are verified."** Receipt verification is **unimplemented**.
@@ -117,8 +118,9 @@ preflight, so this limitation cannot be quietly forgotten.
 **A mock bundle is not evidence of live usage.** Any bundle produced from fixtures
 is classified `LOCAL_TEST`, carries `telegraph_adapter = mock`, includes
 `purchases/README.NOT-LIVE.txt`, and states in its own verdict text that it
-establishes nothing about external providers. The verifier cannot emit a live
-classification in this phase at all.
+establishes nothing about external providers. Live bundles are classified from a
+real settlement instead; the verifier still refuses to *trust* a live claim — it
+re-derives it.
 
 ---
 
@@ -172,15 +174,20 @@ anything not listed as Supported is not claimed.
 ## Not (yet) claimed
 
 1. ❌ **"A real payment has been made."** ~~The wallet exists and is unfunded; no
-   send has happened.~~ **SUPERSEDED 2026-10-31:** six real one-shot testnet
-   purchases were executed (0.06 test USDC, zero duplicates). Any statement about
-   a real transaction is still *testnet*: no production money has moved, and **no
-   qualifying event-window purchase has happened yet**.
+   send has happened.~~ **SUPERSEDED 2026-10-31 / 2026-11-01:** seven real one-shot
+   testnet purchases have been executed — six `PRE_EVENT` validation runs
+   (2026-10-31) and **one `QUALIFYING` in-window run** at `2026-11-01T00:07Z`
+   (epoch `h2-qualifying-1`, settlement `CONFIRMED_UNDER_POLICY`). Any statement
+   about a real transaction is still *testnet*: no production money has moved, and
+   the qualifying slot is now `CONSUMED`.
 2. ❌ **"The purchased intelligence found a real bug."** The offline demo's
-   provider response is synthetic; only a live run can show that.
+   provider response is synthetic; the one live qualifying answer carried no
+   runnable block, so its verdict is `INCONCLUSIVE` (patch effect `NO_EFFECT`).
+   A live run that *does* deliver executable code has not happened yet.
 3. ❌ **"Mainnet works."** A mainnet profile exists; nothing has been signed or
    settled there.
-4. ❌ **"Provider quality is measured."** One live purchase is one sample.
+4. ❌ **"Provider quality is measured."** Seven live purchases are still a tiny
+   sample, from one provider.
 5. ❌ **"Receipts prove the response."** A receipt proves a transfer; the response
    bytes are bound only by Counterproof's own capture digest.
 6. ❌ **"Guaranteed no double-spend."** It is at-most-once *submission* under a
@@ -229,8 +236,10 @@ underlying v1 gate.
 
 ## Not claimed
 
-1. ❌ **"The qualifying (event-window) purchase has happened."** All live purchases
-   so far are `VALIDATION` runs made on 2026-10-31 (labelled `PRE_EVENT`).
+1. ✅ **"The qualifying (event-window) purchase has happened."** It completed at
+   `2026-11-01T00:07:54Z` as `coord-cf847643ea71044b` (purpose `QUALIFYING`,
+   `in_event_window: true`, settlement `CONFIRMED_UNDER_POLICY`); the other six
+   remain `VALIDATION`/`PRE_EVENT`, and the epoch is consumed.
 2. ❌ **"Fully autonomous from nothing."** Provisioning needs a *human-created*
    sponsor key funded once; the public faucet path is captcha-gated (recorded as an
    autonomy boundary, not circumvented).
@@ -240,7 +249,8 @@ underlying v1 gate.
 4. ❌ **"The provider produced executable intelligence."** In the sealed live run the
    purchased answer was a static heuristic scan with no runnable block =>
    `INCONCLUSIVE` (sealed) / `PARTIAL_AUTONOMY` (late revision).
-5. ❌ **"Provider quality is measured."** Three deliveries, one provider.
+5. ❌ **"Provider quality is measured."** Six captured deliveries, one provider —
+   still not a quality measure.
 6. ❌ **"Reorg handling is proven live."** Fixture-tested only.
 7. ❌ **"Session keys / smart accounts work."** `SESSION_KEY_EXPERIMENT = DEFERRED`.
 

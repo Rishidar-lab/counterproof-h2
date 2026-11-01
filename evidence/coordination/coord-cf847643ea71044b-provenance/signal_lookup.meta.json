@@ -1,0 +1,14 @@
+{
+  "body_sha256": "sha256:b995aed8b5a185ec35a96bec73a8301e9fe3f04031056b61524d00fbd59f3373",
+  "fetch_utc_from_response_date": "2026-11-01T02:19:23Z",
+  "headers_sha256": "sha256:f555b6c3ada9c0c284d85dc4c540b9194c8f54c17f8ba4f009e4d15924dd1cf0",
+  "http_status": 200,
+  "paid": false,
+  "purpose": "post-hoc read-only retrieval of the stored signal, to populate the provenance layer; the sealed bundle was not touched and no bundle artifact was captured at run time",
+  "request_method": "GET",
+  "schema": "cp-signal-lookup-v1",
+  "sealed_bundle_modified": false,
+  "server_echo_matches": true,
+  "signal_hash": "0x98bf74226b838362b7aaf3f912422944c54e63230481bac4dc4206830488a92a",
+  "url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x98bf74226b838362b7aaf3f912422944c54e63230481bac4dc4206830488a92a"
+}

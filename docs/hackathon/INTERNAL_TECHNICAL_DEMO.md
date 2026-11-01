@@ -10,14 +10,14 @@ can follow Python and JSON-RPC. Every path is real and repository-relative.
 ## 0. Orientation (0:00–1:00)
 
 ```bash
-git rev-parse HEAD                                    # 691c1da242e5801d8f6661826d98740d8bb8d33b
-git status --short                                    # clean
-find src -name '*.py' | wc -l                         # 108
+git rev-parse HEAD                                    # a43f54b… (qualifying bundle)
+git status --short                                    # provenance/docs working tree
+find src -name '*.py' | wc -l                         # 112
 find tests -name 'test_*.py' | wc -l                  # 47
 .venv/bin/counterproof --version                      # counterproof 0.2.0 (h2-2026; v1 spine phase 1)
 ```
 
-Say: *"108 source modules, 47 test modules, 751 tests. Nine subpackages matter: `identity`, `policy`,
+Say: *"112 source modules, 49 test modules, 806 tests. Nine subpackages matter: `identity`, `policy`,
 `job`, `sandbox`, `reproduction`, `evidence`, `procurement/telegraph`, `intelligence`, `coordination`."*
 
 Show the two state machines and the fact that they are separate:
@@ -92,14 +92,14 @@ journal line in a sealed trace.
 
 ```bash
 jq '.state, .reason, .token_logs_matched, .authorization_used, .observer_is_not_the_submitter' \
-  evidence/coordination/coord-d373f8021b658583/payment_observation.json
+  evidence/coordination/coord-cf847643ea71044b/payment_observation.json
 ```
 
 Point at `RANK` and the demotion rules in `observer.py` — it is a *monotonic-ish ranking* so a
 demotion is always visible, never a silent overwrite. Then show the sealed proof:
 
 ```bash
-jq '.status, .finality, .fields' evidence/coordination/coord-d373f8021b658583/settlement_proof.json
+jq '.status, .finality, .fields' evidence/coordination/coord-cf847643ea71044b/settlement_proof.json
 ```
 
 Say: *"Depth is enforced unconditionally. `INCLUDED` is not `CONFIRMED`. The record says
@@ -111,18 +111,20 @@ a **late revision** rather than a rewrite.
 ## 5. Reconciliation and evidence (8:30–10:00)
 
 ```bash
-counterproof --reconcile evidence/coordination/coord-d373f8021b658583
+counterproof --reconcile evidence/coordination/coord-cf847643ea71044b
 ```
 
-Show the `findings` list and, importantly, the intent-vs-receipt conflict it refuses to resolve
-silently (`FACT_CHECK` vs `SECURITY_REVIEW`, miner `4831` vs `5530`).
+Show the `findings` list and, importantly, the intent-vs-receipt metadata divergence it refuses to
+resolve silently (`FACT_CHECK` vs `SECURITY_REVIEW`, miner `4831` vs `5530`). Then run
+`counterproof provenance … --signal … --check`: two identifier namespaces, five intent layers, one
+non-fatal `TELEGRAPH_INTENT_METADATA_DIVERGENCE` warning, payment and verdict unchanged.
 
 Then the sealer: `manifest.json` carries `manifest_sha256` computed **with that field removed**;
 `add()` refuses to overwrite a path with different bytes.
 
 ```bash
-counterproof verify-job evidence/h2/20261031T130231Z-job-9e3df0319f89b75e
-# 17 artifacts, findings: none, exit 0
+counterproof verify-job evidence/coordination/coord-cf847643ea71044b
+# 28 artifacts, findings: none, exit 0, verdict INCONCLUSIVE recomputes
 ```
 
 Prove it re-derives rather than trusts: copy a bundle, flip one character in
@@ -134,7 +136,7 @@ Prove it re-derives rather than trusts: copy a bundle, flip one character in
 git log --oneline -5
 git show e408a57 --stat
 cat state/history/pre_event_validation-20261031T172356Z.json
-./scripts/h2_autonomous_coordination.sh --status
+./scripts/h2_autonomous_coordination.sh --status   # slot CONSUMED, not pending
 ```
 
 Say: *"A pytest run wrote a schema-v1 validation record onto the production sentinel path, pointing
@@ -159,7 +161,8 @@ counterproof doctor
 ```
 
 Close with the boundary, stated by us before anyone else can: *one provider, one chain, one asset,
-one action type, small N, no external users, and the qualifying run has not happened yet.*
+one action type, small N, no external users. The qualifying run happened and is frozen; its verdict
+is `INCONCLUSIVE` because the bought answer had no runnable block.*
 
 ---
 
@@ -173,6 +176,8 @@ one action type, small N, no external users, and the qualifying run has not happ
 | "Why not just run the test the provider sends?" | That *is* the design. The question is where it runs and who decides the verdict. |
 | "What is your false-negative rate?" | `BENCHMARK.md`, N=4, 3 mutated caught, 1 clean control not falsely rejected. Explicitly not significant. |
 | "Two payments were 'recovered' — did you pay twice?" | No. Duplicate payments = 0 in every metric file. The attempt marker made a re-send forbidden; recovery used `authorizationState` + bounded log search. |
+| "The H2 answer was useless — did it fail?" | Only semantically. Payment settled, delivery arrived, evidence sealed, verdict `INCONCLUSIVE`. That is correct behavior, not a failed transaction. |
+| "Are `5530` and `4831` different providers?" | No. Two identifier namespaces over one provider; shared tx, payer, amount and Telegraph intent. |
 | "Why is `maxTimeoutSeconds` capped at 120?" | So a released signature cannot linger valid on mainnet after the run that created it decided something. |
 | "Can a provider's test escape the sandbox?" | Only via a kernel boundary failure. No network, read-only host, cleared env, tmpfs, caps, cgroup limits, wall-clock kill. **No external audit.** |
 | "What stops a re-run from buying twice?" | Purchase identity excludes run ids and paths, plus a machine-verifiable sentinel for the qualifying slot. A same-epoch re-run spends zero. |

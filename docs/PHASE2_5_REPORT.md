@@ -1,6 +1,7 @@
 # Counterproof Phase 2.5 — decision fix + real EIP-3009 payer (pre-payment)
 
-Date: 2026-10-25 (UTC). No payment was made. No real or reused key was used. The
+Date: 2026-10-25 (UTC). **Status at that phase:** no payment was made and no real or
+reused key was used. The
 only key material is an in-memory, unfunded, throwaway Base Sepolia key generated
 for the dry run and never persisted.
 
@@ -104,7 +105,8 @@ for the dry run and never persisted.
 The complete real Telegraph challenge was transformed into a valid, locally
 verified EIP-3009 payment authorization, and Counterproof stops at
 `SIGNED_PAYMENT_READY_BUT_BROADCAST_DISABLED` — solely because broadcast is
-disabled (there is no broadcast code). Nothing was spent.
+disabled (there was no broadcast code yet). Nothing was spent. (Superseded: the
+broadcast path exists and seven testnet purchases have run.)
 
 ### What funding a dedicated test wallet unlocks, and the guardrails already in place
 

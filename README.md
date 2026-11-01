@@ -17,15 +17,24 @@ Counterproof does **not** claim to prove code correct, eliminate hallucinations,
 guarantee security, or offer "trustless" verification. It reproduces specific
 falsifiable counterexamples and records independently-verifiable evidence.
 
-**No real *money* has moved yet — but six real testnet *payments* have.** On
-2026-10-31, six bounded, one-shot purchases were executed against the live devnode
-on Ethereum Sepolia (0.06 test USDC total, zero duplicates, two of them recovered
-from chain state after a lost response without ever re-sending). All six are
-labelled `PRE_EVENT`: **the qualifying purchase inside the 2026-11-01..12-01 event
-window has not happened yet** — a one-shot timer is armed for 00:07 UTC on
-2026-11-01 and the sentinel path is empty. See
-[docs/COORDINATION_RESULTS.md](docs/COORDINATION_RESULTS.md),
-[docs/TELEGRAPH_INTEGRATION.md](docs/TELEGRAPH_INTEGRATION.md) and
+**No real *money* has moved yet — but seven real testnet *payments* have, one of
+them inside the event window and now sealed and frozen.** Six bounded, one-shot
+PRE_EVENT purchases ran on 2026-10-31 (zero duplicates, two recovered from chain
+state after a lost response without ever re-sending). Then the one **qualifying**
+purchase ran on 2026-11-01 at `00:07Z`, settled under policy, and wrote the
+sentinel — the qualifying slot is **CONSUMED**, so a repeated run in the same
+epoch cannot re-spend. Its honest outcome: payment `CONFIRMED`, purchased
+intelligence `INCONCLUSIVE` (the paid answer carried no runnable block), and the
+gate therefore **HOLD** rather than a confident merge.
+
+> **Judge, start here:** [`JUDGE_DOSSIER.md`](JUDGE_DOSSIER.md), then
+> `make review` → open `docs/hackathon/site/index.html` for the live evidence as
+> a read-only page. Offline verification package:
+> [`docs/hackathon/SUBMISSION_EVIDENCE.md`](docs/hackathon/SUBMISSION_EVIDENCE.md).
+
+See [docs/COORDINATION_RESULTS.md](docs/COORDINATION_RESULTS.md),
+[docs/TELEGRAPH_INTEGRATION.md](docs/TELEGRAPH_INTEGRATION.md),
+[docs/hackathon/H2_QUALIFYING_RUN.md](docs/hackathon/H2_QUALIFYING_RUN.md) and
 [MANUAL_ACTION_REQUIRED.md](MANUAL_ACTION_REQUIRED.md).
 
 ---
@@ -206,7 +215,7 @@ production-looking `--mock-telegraph` option.
   reproduced across base and head.
 
 In Phase 1 a MEDIUM or HIGH patch normally **HOLDs**, because its tier requires
-procurement and no procurement is live. That is the intended behaviour: it lets
+procurement and procurement was then a mock. That is the intended behaviour: it lets
 the policy semantics be proven before the market is connected.
 
 ## Documentation

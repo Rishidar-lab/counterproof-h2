@@ -47,12 +47,12 @@ the ones that reproduce count toward verified amplification.
 
 ## Status: measured vs not
 
-> **Updated 2026-10-31 after the first live runs.** Six real testnet purchases have
-> now occurred (`VALIDATION`, all `PRE_EVENT`), so the counters below have a real —
+> **Updated 2026-11-01 after the qualifying run.** Seven real testnet purchases have
+> now occurred — six `VALIDATION`/`PRE_EVENT` plus one `QUALIFYING` run — so the counters below have a real —
 > but very small — sample. Do not read a rate off three deliveries.
 
 Provider economics and amplification are therefore **populated but not
-statistically meaningful yet**: one provider, one chain, one asset, three sealed
+statistically meaningful yet**: one provider, one chain, one asset, six sealed
 deliveries. `empirical_yield` is still reported beside its sample count and
 flagged `low_sample` below `MIN_MEANINGFUL_SAMPLE`.
 

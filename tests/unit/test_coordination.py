@@ -537,6 +537,37 @@ def test_metrics_count_autonomy_and_ratio(tmp_path):
     assert m.autonomy_boundaries == []
 
 
+def test_metrics_report_a_confirmed_purchase_as_spend(tmp_path):
+    """A settled purchase must not be reported as `purchase_atomic: "0"`.
+
+    Regression: `compute_metrics` read only `reconciliation["spend_atomic"]`, a key
+    the reconciliation record never writes, so every confirmed payment was recorded
+    as zero spend in the sealed autonomy metrics.
+    """
+    j = CoordinationJournal(tmp_path / "t.jsonl", "c")
+    j.append(actor=BUYER, event="PAYMENT_SUBMITTED", data={"delivered": True})
+
+    rec = {"payment_status": "CONFIRMED", "observed_amount": "10000", "mismatches": []}
+    doc = compute_metrics(j.path, reconciliation=rec).as_evidence()
+    assert doc["spend"]["purchase_atomic"] == "10000"
+
+    # an explicit spend_atomic still wins, and an unconfirmed payment stays at zero
+    rec_explicit = dict(rec, spend_atomic="7")
+    assert (
+        compute_metrics(j.path, reconciliation=rec_explicit).as_evidence()["spend"][
+            "purchase_atomic"
+        ]
+        == "7"
+    )
+    rec_pending = {"payment_status": "PENDING", "observed_amount": "10000", "mismatches": []}
+    assert (
+        compute_metrics(j.path, reconciliation=rec_pending).as_evidence()["spend"][
+            "purchase_atomic"
+        ]
+        == "0"
+    )
+
+
 # ---------------------------------------------------------------------- result
 
 

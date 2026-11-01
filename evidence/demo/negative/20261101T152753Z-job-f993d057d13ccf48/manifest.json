@@ -1,0 +1,221 @@
+{
+  "artifact_count": 30,
+  "artifacts": [
+    {
+      "path": "README.md",
+      "role": "readme",
+      "sha256": "b28e4b5801fe0a4904a0635c3429ece71090bf1bc6b3cf976476b557a6ebacf3",
+      "size": 1718,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "evidence/registry/invariants.yaml",
+      "role": "registry",
+      "sha256": "b33363d3bcf6b89371b2d833ae0f38aef333cfec92b7f949a7c583eadfce0d0a",
+      "size": 742,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "evidence/state_transitions.json",
+      "role": "state-machine",
+      "sha256": "9fe07b75e27cf035731bf501a5de451e2e11edaeed304ee17daa279ea94eceea",
+      "size": 2558,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "job.json",
+      "role": "job",
+      "sha256": "c1820d91cd337760cc960198ed4cb4bc47fff8ad9f3cd5354618c93acf643ad1",
+      "size": 1733,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "patch/patch.diff",
+      "role": "patch",
+      "sha256": "30da083a4155cf5bbd35c022e3d95ddba33dcabdd6c4586e9742e8250f98aa90",
+      "size": 1241,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "profile/profile.redacted.json",
+      "role": "protocol-profile",
+      "sha256": "5dd1bac3ec70b97bd2c656ae088736e94ea08f03d270296601d24892c9bba434",
+      "size": 1481,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "run_context.json",
+      "role": "run-context",
+      "sha256": "361ef391d02d89d1a4d59b5f4fa380b79a1ae219a21d1c22273923c2de1d30db",
+      "size": 1477,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "telegraph/attempt.json",
+      "role": "attempt",
+      "sha256": "df549efc030aff07f79c96d7e6ffb60de356b6a38f9519a7094a195978a86339",
+      "size": 257,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "telegraph/brief.txt",
+      "role": "provider-brief",
+      "sha256": "71214960a0706fdc354e8c430b6c60dc8aa357a2f96fbea2c47fb2e087944720",
+      "size": 4755,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "telegraph/ledger_export.json",
+      "role": "ledger",
+      "sha256": "93a52a715e489b9687f791b334b62a654f9c9772e79bcefb9ee69d4a14ad2513",
+      "size": 11516,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "telegraph/payment.safe.json",
+      "role": "authorization-secret-free",
+      "sha256": "4457e58b033af715c3e2a42292a9fd981618411a966033e7d39ca8b54894afde",
+      "size": 1090,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "telegraph/quote.json",
+      "role": "x402-challenge-decoded",
+      "sha256": "a8dd8006e3c3296f5e5ae2e3ae4e71b87de6c4586d351fa5031db49da20994f9",
+      "size": 863,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "telegraph/quote.raw.b64",
+      "role": "x402-challenge-raw",
+      "sha256": "c73d3700cdd5add4712b0a317cea595749848ef554d991d1b1e940bb4f2134fd",
+      "size": 856,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "telegraph/receipts.json",
+      "role": "receipt-claims",
+      "sha256": "6c45ae746fbcaf9ec5ee276cf6ffa3aea8f98c4d9f701cc1421b0bee3036e1fa",
+      "size": 1096,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "telegraph/request.json",
+      "role": "request-envelope",
+      "sha256": "6c2752c11299e9967fa9858c3d2fd77ca9446b9fb5fa9299cc06e335876d2b38",
+      "size": 5119,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "telegraph/response.body",
+      "role": "response-body",
+      "sha256": "fb8ec75603f8cf95ed82de79d2bf0237efeaf9d0dc47bf662045e5e5347f79f9",
+      "size": 696,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "telegraph/response.safe_headers.json",
+      "role": "response-headers",
+      "sha256": "66d76486f5e1dcb6e951530d657893f84ff156b3444bc4835367431683c6098a",
+      "size": 605,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "telegraph/selection.json",
+      "role": "selection",
+      "sha256": "0d6bed3cf4273fc5a843e96077761296c2cedb12054b3909db4577c9b3bfd80f",
+      "size": 962,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "telegraph/settlement.json",
+      "role": "settlement",
+      "sha256": "5c40eb6634996ca3181aa9c81fea1df7d81c5cde4ace7ca17065e303fab90611",
+      "size": 590,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "verdict.json",
+      "role": "verdict",
+      "sha256": "f34632c16e2a659ba062d873ee07486b52afb7a578b4b78c47e57ff3eb0b840e",
+      "size": 671,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "verification/action.json",
+      "role": "extracted-action",
+      "sha256": "4b2245831841d7b18c7ab74df4a8ae0618cf60167e0759a7d4002a0fdd97c669",
+      "size": 621,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "verification/environment.json",
+      "role": "environment",
+      "sha256": "a28f98f4f91f4b89be67d54bdd1cbfef3ff00b90f4f55a1734ecb197dec8a717",
+      "size": 482,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "verification/purchased/base-0.stdout",
+      "role": "stream",
+      "sha256": "1fa1fe10c2b36998b51875c89cb2cb9bc6f0b7c36787856dc93943d0e2322c5b",
+      "size": 179,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "verification/purchased/base-1.stdout",
+      "role": "stream",
+      "sha256": "13a02191876da736c4b65bbf675bc5a2d05a1f5d48aa9287338efaec1918a0fe",
+      "size": 179,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "verification/purchased/base-2.stdout",
+      "role": "stream",
+      "sha256": "1fa1fe10c2b36998b51875c89cb2cb9bc6f0b7c36787856dc93943d0e2322c5b",
+      "size": 179,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "verification/purchased/head-0.stdout",
+      "role": "stream",
+      "sha256": "13a02191876da736c4b65bbf675bc5a2d05a1f5d48aa9287338efaec1918a0fe",
+      "size": 179,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "verification/purchased/head-1.stdout",
+      "role": "stream",
+      "sha256": "13a02191876da736c4b65bbf675bc5a2d05a1f5d48aa9287338efaec1918a0fe",
+      "size": 179,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "verification/purchased/head-2.stdout",
+      "role": "stream",
+      "sha256": "13a02191876da736c4b65bbf675bc5a2d05a1f5d48aa9287338efaec1918a0fe",
+      "size": 179,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "verification/result.json",
+      "role": "verification-result",
+      "sha256": "e63d55932ab9ad44b04dfd6b7613cad1bb8ae9336a38e745d64ef40edd5ffb5e",
+      "size": 638,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "verification/summary.json",
+      "role": "verification-summary",
+      "sha256": "d78c6a97f5d495eb64025e7221b84ca6025c0cf3380ae30d75798318bbaecc65",
+      "size": 623,
+      "trust": "TRUSTED"
+    }
+  ],
+  "git_commit": "a43f54bb57b426dfedb10cd781e45a4ee67edf88",
+  "git_dirty": null,
+  "job_id": "job-f993d057d13ccf48",
+  "manifest_sha256": "c7580bd7de693651df99ebf77be19af115a0d6e2fce9bd0cd9283d51a1ec893a",
+  "schema": "cp-job-evidence-manifest-v1",
+  "written_at": "2026-11-01T15:27:58Z"
+}

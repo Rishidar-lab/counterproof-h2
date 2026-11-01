@@ -1,8 +1,9 @@
 # Counterproof Phase 3 — competitive hardening
 
 Date: 2026-10-25 (UTC). Governing boundary preserved everywhere:
-**Intelligence is purchased. Truth is reproduced.** No real payment, no wallet
-funding, no broadcast, no USDC spend. Not pushed to any remote.
+**Intelligence is purchased. Truth is reproduced.** *Status at that phase:* no real
+payment, no wallet funding, no broadcast, no USDC spend. Not pushed to any remote.
+Since superseded: the wallet is funded and seven real testnet purchases have run.
 
 ---
 
@@ -113,8 +114,8 @@ Rationale (honest): the gating subsystems for a first paid run are built and
 verified — differential verifier, evidence DAG + offline verification, both
 routing modes with a live Engine dry run, VoI, multi-claim aggregation, economics,
 dashboard, a working (small) benchmark, and the adversarial/claim guards. But
-Phase 3 as specified is not fully complete: the broadcast path remains unbuilt by
-design, provider-economics/amplification have no live samples, and the benchmark
+Phase 3 as specified was not fully complete at that point: the broadcast path was
+unbuilt by design (it is now built), provider-economics/amplification have no live samples, and the benchmark
 is deliberately small (methodology, not scale). I will not label this
 READY_FOR_SINGLE_PAID_END_TO_END_RUN while the broadcast step — the literal thing
 a paid end-to-end run exercises — does not exist. The honest next step is to build

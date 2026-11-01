@@ -309,7 +309,7 @@ differential verification core"*, plus the uncommitted-then-committed work of th
 run (see git log).
 
 Implemented on top of the F1 layer, following ARCHITECTURE_SPEC §14 steps 1-9
-(step 10, the authorized live acceptance, is still outstanding):
+(step 10, the authorized live acceptance, is now `DONE` — see the table):
 
 | Step | Status | Where |
 |---|---|---|
@@ -321,8 +321,8 @@ Implemented on top of the F1 layer, following ARCHITECTURE_SPEC §14 steps 1-9
 | 6 Candidate/property/reproduction integration | PARTIAL | provider text -> constrained action -> `reproduce_locally` against BASE/HEAD with the BASE-pinned registry; the V2 `oracles.py`/`orchestrator.py` are still not the path used by `procure` |
 | 7 Minimization and expansion | NOT WIRED | libraries exist and are tested; `procure` does not call them |
 | 8 DAG, offline verifier, live verdict adapter | PARTIAL | a v1-style job bundle with manifest + recomputed verdict exists (`evidence/jobbundle.py`, `counterproof verify-job`); the V2 evidence DAG is not used by the new path |
-| 9 Spend report and E2E acceptance | PARTIAL | `counterproof ledger` (text/JSON), no rendered HTML panel yet; offline E2E tests exist |
-| 10 Authorized live acceptance | PENDING | wallet created 2026-10-31, unfunded |
+| 9 Spend report and E2E acceptance | DONE | `counterproof ledger` (text/JSON) **and a rendered read-only page**: `counterproof review` / `make review` writes `docs/hackathon/site/` from the sealed bundle, including a spend-boundary panel; offline E2E tests exist |
+| 10 Authorized live acceptance | DONE | seven real testnet purchases: six `PRE_EVENT` validation runs (2026-10-31) and one `QUALIFYING` in-window run (2026-11-01T00:07Z, `CONFIRMED_UNDER_POLICY`); the qualifying slot is now `CONSUMED` |
 
 Live-vs-doc drift found and recorded: the devnode moved from Base Sepolia
 (`eip155:84532`, USDC `0x036CbD…`, payee `0x5a2324…`) to **Ethereum Sepolia**

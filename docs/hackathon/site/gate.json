@@ -1,0 +1,22 @@
+{
+  "bundle": "evidence/coordination/coord-cf847643ea71044b",
+  "gate": {
+    "action": "let a purchased counterexample of AUTH_NO_ANONYMOUS_WRITE block the merge",
+    "fail_closed": true,
+    "gate": "HOLD",
+    "reason": "no executable intelligence",
+    "rule": "G3",
+    "rule_text": "the purchased answer carried no runnable action, so nothing was executed",
+    "source": "verification/result.json#/ran + verdict.json#/verdict"
+  },
+  "generated_at": "2026-11-01T15:53:57Z",
+  "verification_report": {
+    "artifacts_checked": 28,
+    "command": "counterproof verify-job evidence/coordination/coord-cf847643ea71044b",
+    "findings": [],
+    "ok": true,
+    "recomputed_verdict": "INCONCLUSIVE",
+    "stored_verdict": "INCONCLUSIVE",
+    "unlisted_files": []
+  }
+}

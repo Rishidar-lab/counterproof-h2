@@ -1,7 +1,8 @@
 # Coordination experiment — results
 
-One real, bounded, **Ethereum Sepolia testnet** autonomous coordination run of the
+Six real, bounded, **Ethereum Sepolia testnet** autonomous coordination runs of the
 full lifecycle, with independent observation, reconciliation and sealed evidence.
+A seventh — the qualifying in-window run — is recorded in `H2_QUALIFYING_RUN.md`.
 
 Testnet only. No mainnet, no real money, no production wallets.
 
@@ -16,7 +17,7 @@ Testnet only. No mainnet, no real money, no production wallets.
 
 | Metric | Value |
 |---|---|
-| real testnet payments | **6** (0.06 test USDC total, all `eth`-facilitator settled) |
+| real testnet payments | **6** PRE_EVENT (0.06 test USDC total, all `eth`-facilitator settled); the 7th is the qualifying run |
 | duplicate payments | **0** |
 | sponsor gas spent provisioning the token | **254 052 gas / 8 468 400 wei** across 6 bounded mint txs (recomputed from the receipts; the per-run *estimate* basis was 70 000 gas × 20 wei × 1.5 = 2 100 000 wei/run) |
 | buyer wallet end state | 0.002 test USDC, **0 ETH** (never needed any) |
@@ -75,7 +76,7 @@ JOB_CREATED → RESOURCE_REQUIREMENTS_CALCULATED → WALLET_DISCOVERED → BALAN
   depth and the token's `AuthorizationUsed`/`Transfer` logs — from a different code
   path than the one that released the signature.
 
-## 2b. The final run (validation-6) — end state
+## 2b. The final pre-event run (validation-6) — end state
 
 ```
 finality   : CONFIRMED_UNDER_POLICY   (policy DEPTH_2, 2 confirmations, not "irreversible")
@@ -120,13 +121,16 @@ explicit depth policy (`DEPTH_2`) that is *named in the record*, plus a
 logs) and produced a **late revision** rather than rewriting the sealed bundle.
 Classification: `FINALITY`.
 
-### F4 — Receipt metadata can disagree with the response envelope
+### F4 — Intent/provenance metadata can diverge from the response envelope
 
 The delivered envelope says `miner_id: 5530`, `intent: SECURITY_REVIEW`; the
-`X-TELEGRAPH-RECEIPT` in the same response says `miner: 4831`, `intent: FACT_CHECK`.
-Both are *claims*; the reconciliation records both, flags the conflict, and refuses
-to silently pick one. The executed miner matched the bound provider, so this is a
-recorded conflict, not a failure.
+`X-TELEGRAPH-RECEIPT` in the same response says `miner: 4831`, `intent: FACT_CHECK`,
+and the stored Telegraph signal routes the same call as `intent: FACT_CHECK`.
+`5530` and `4831` are modelled as two identifier namespaces over one provider
+(API/YAML routing id vs registration id), not as an automatic identity conflict.
+The intents stay in separate layers and are never normalised into each other.
+A non-fatal `TELEGRAPH_INTENT_METADATA_DIVERGENCE` warning records the difference;
+settlement, provider output and the verdict are untouched.
 Classification: `IDENTITY` / `RECONCILIATION`.
 
 ### F5 — Paid intelligence can be semantically unusable

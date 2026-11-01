@@ -1,0 +1,614 @@
+{
+  "bundle_path": "evidence/coordination/coord-cf847643ea71044b",
+  "demo": [
+    {
+      "action_sha256": "sha256:d71fc6f4a72c4e1a61fb2871e3dc9ea8e7a50218b9a3769ca5bea35d5c440fd6",
+      "bundle": "20261101T152753Z-job-f993d057d13ccf48",
+      "checked": true,
+      "claim": "The refactor of _can_write silently allows anonymous and unknown principals to write documents (AUTH_NO_ANONYMOUS_WRITE).",
+      "differential": {
+        "base_all_pass": true,
+        "consistent": true,
+        "head_all_fail": false,
+        "reproduced": false
+      },
+      "disposition": "UNREPRODUCED_CLAIM",
+      "label": "REPLAY / DEMO",
+      "patch_effect": "NO_EFFECT",
+      "path": "evidence/demo/negative/20261101T152753Z-job-f993d057d13ccf48",
+      "ran": true,
+      "reason": "the proposed counterexample does not distinguish BASE from HEAD",
+      "verdict": "REJECTED"
+    },
+    {
+      "action_sha256": "sha256:ca0ce58e1c6ef05712f1a7a314d60a56d8cf1404b8c51c00fb5edd109dafe4fe",
+      "bundle": "20261101T152747Z-job-3283bf60c75f42ae",
+      "checked": true,
+      "claim": "The refactor of _can_write silently allows anonymous and unknown principals to write documents (AUTH_NO_ANONYMOUS_WRITE).",
+      "differential": {
+        "base_all_pass": true,
+        "consistent": true,
+        "head_all_fail": true,
+        "reproduced": true
+      },
+      "disposition": "REPRODUCED_CONTRADICTION",
+      "label": "REPLAY / DEMO",
+      "patch_effect": "REJECT",
+      "path": "evidence/demo/positive/20261101T152747Z-job-3283bf60c75f42ae",
+      "ran": true,
+      "reason": "purchased counterexample reproduced locally",
+      "verdict": "CONFIRMED"
+    }
+  ],
+  "generated_at": "2026-11-01T15:53:57Z",
+  "identity": [
+    {
+      "label": "Coordination ID",
+      "note": null,
+      "source": "run_context.json#/coordination_id",
+      "value": "coord-cf847643ea71044b"
+    },
+    {
+      "label": "Job ID",
+      "note": null,
+      "source": "run_context.json#/job_id",
+      "value": "job-437fbb632bfb2ff5"
+    },
+    {
+      "label": "Purpose",
+      "note": null,
+      "source": "run_context.json#/purpose",
+      "value": "QUALIFYING"
+    },
+    {
+      "label": "Acquisition epoch",
+      "note": null,
+      "source": "coordination_intent.json#/epoch",
+      "value": "h2-qualifying-1"
+    },
+    {
+      "label": "Event window",
+      "note": null,
+      "source": "run_context.json#/event_window",
+      "value": "IN_EVENT_WINDOW"
+    },
+    {
+      "label": "UTC executed",
+      "note": null,
+      "source": "run_context.json#/utc_now",
+      "value": "2026-11-01T00:07:54Z"
+    },
+    {
+      "label": "Duration",
+      "note": null,
+      "source": "autonomy_metrics.json#/timing/duration_seconds",
+      "value": "53.0 s"
+    },
+    {
+      "label": "Network",
+      "note": null,
+      "source": "run_context.json#/chain",
+      "value": "eip155:11155111"
+    },
+    {
+      "label": "Sealed at commit",
+      "note": null,
+      "source": "run_context.json#/git_commit",
+      "value": "a43f54bb57b426dfedb10cd781e45a4ee67edf88"
+    },
+    {
+      "label": "Working tree at seal",
+      "note": "the bundle was sealed from a tree with uncommitted doc edits",
+      "source": "run_context.json#/git_dirty",
+      "value": "dirty"
+    }
+  ],
+  "job": {
+    "claim": null,
+    "input_type": null,
+    "target": {
+      "base_sha": null,
+      "expected_output": "ONE executable counterexample (fenced pytest) reproduced locally",
+      "head_sha": null,
+      "patch_hash": null,
+      "registry_ref": "AUTH_NO_ANONYMOUS_WRITE",
+      "repo": null,
+      "verification_policy": "BASE_PINNED_REGISTRY_3x3_STRICT"
+    }
+  },
+  "manifest": {
+    "artifact_count": 28,
+    "self_sha256": "4bf6d10ca6cdad64bda2c75c6c9419ecce90a26c36c6a0b6ee41533dc0c92725",
+    "source": "manifest.json#/manifest_sha256",
+    "written_at": "2026-11-01T00:07:54Z"
+  },
+  "profile": {
+    "explorer_tx_prefix": "https://sepolia.etherscan.io/tx",
+    "label": "Ethereum Sepolia testnet \u2014 test USDC; no production revenue demonstrated",
+    "per_call_cap": "0.01",
+    "source": "config/telegraph/sepolia.yaml",
+    "token_decimals": 6,
+    "token_symbol": "USDC",
+    "wallet_epoch_cap": "0.10"
+  },
+  "provenance": {
+    "effects": [
+      {
+        "label": "Effect on settlement",
+        "note": null,
+        "source": "provenance.json#/effects/payment_status",
+        "value": "NONE \u2014 payment stays CONFIRMED"
+      },
+      {
+        "label": "Effect on Counterproof verdict",
+        "note": null,
+        "source": "provenance.json#/effects/verification_verdict",
+        "value": "NONE \u2014 verdict stays INCONCLUSIVE"
+      }
+    ],
+    "intent_layers": [
+      {
+        "label": "Requested (Counterproof)",
+        "note": null,
+        "source": "run_context.json#/intent",
+        "value": "SECURITY_REVIEW_GENERAL"
+      },
+      {
+        "label": "Quoted",
+        "note": null,
+        "source": "quote.json#/intent",
+        "value": "SECURITY_REVIEW_GENERAL"
+      },
+      {
+        "label": "Provider execution",
+        "note": null,
+        "source": "reconciliation.json#/provider_claims/envelope_intent",
+        "value": "SECURITY_REVIEW"
+      },
+      {
+        "label": "Telegraph routing",
+        "note": null,
+        "source": "signal_lookup.raw.json#/result/routing/intent",
+        "value": "FACT_CHECK"
+      },
+      {
+        "label": "Receipt",
+        "note": null,
+        "source": "payment_receipt_claims.json#/x_telegraph_receipt/decoded/intent",
+        "value": "FACT_CHECK"
+      }
+    ],
+    "mapper_explains": {
+      "from": "SECURITY_REVIEW_GENERAL",
+      "mapper": "verity_intent_v1",
+      "source": "provider_selection.json#/mapper",
+      "to": "SECURITY_REVIEW"
+    },
+    "not_claimed": [
+      "not called fraud",
+      "not called a confirmed Telegraph bug",
+      "not hidden"
+    ],
+    "signal_hash": "0x98bf74226b838362b7aaf3f912422944c54e63230481bac4dc4206830488a92a",
+    "signal_lookup": {
+      "body_sha256": "sha256:b995aed8b5a185ec35a96bec73a8301e9fe3f04031056b61524d00fbd59f3373",
+      "fetched_utc": "2026-11-01T02:19:23Z",
+      "http_status": 200,
+      "paid": false,
+      "sealed_bundle_modified": false,
+      "url": "https://devnode.telegraphprotocol.com/engine/v1/signal/0x98bf74226b838362b7aaf3f912422944c54e63230481bac4dc4206830488a92a"
+    },
+    "warnings": [
+      {
+        "code": "TELEGRAPH_INTENT_METADATA_DIVERGENCE",
+        "detail": "the direct provider request/result identifies the task as 'SECURITY_REVIEW', while Telegraph's stored routing/receipt metadata identifies 'FACT_CHECK' (routing) / 'FACT_CHECK' (receipt); divergent layers: telegraph_routing_intent, receipt_intent. Both values are retained unchanged.",
+        "non_fatal": true,
+        "severity": "WARNING"
+      }
+    ]
+  },
+  "provenance_path": "evidence/coordination/coord-cf847643ea71044b-provenance",
+  "purchase": [
+    {
+      "label": "Provider",
+      "note": null,
+      "source": "provider_selection.json#/provider/name",
+      "value": "Telegraph Verity Intelligence"
+    },
+    {
+      "label": "Provider routing ID",
+      "note": "the API/YAML id the acquisition actually routed on",
+      "source": "provider_selection.json#/provider/provider_id",
+      "value": "5530"
+    },
+    {
+      "label": "Provider registration ID",
+      "note": "a separate namespace, carried by the receipt claim",
+      "source": "payment_receipt_claims.json#/x_telegraph_receipt/decoded/miner",
+      "value": "4831"
+    },
+    {
+      "label": "Providers considered",
+      "note": null,
+      "source": "provider_selection.json#/considered",
+      "value": 21
+    },
+    {
+      "label": "Catalogue size at discovery",
+      "note": null,
+      "source": "provider_selection.json#/discovery/catalogue_count",
+      "value": 1877
+    },
+    {
+      "label": "Endpoint",
+      "note": null,
+      "source": "quote.json#/url",
+      "value": "https://devnode.telegraphprotocol.com/engine/v1/ask/5530"
+    },
+    {
+      "label": "Quote HTTP status",
+      "note": "402 Payment Required is the priced challenge",
+      "source": "quote.json#/http_status",
+      "value": 402
+    },
+    {
+      "label": "Paid call HTTP status",
+      "note": null,
+      "source": "payment_submission.json#/status",
+      "value": 200
+    },
+    {
+      "label": "Response size",
+      "note": null,
+      "source": "payment_submission.json#/size",
+      "value": "939 bytes"
+    },
+    {
+      "label": "Submissions",
+      "note": null,
+      "source": "payment_submission.json#/one_submission_only",
+      "value": "exactly one"
+    },
+    {
+      "label": "Response SHA-256",
+      "note": null,
+      "source": "payment_submission.json#/response_sha256",
+      "value": "sha256:6d6727212cf6708e2200e5c2409e30e04b5615c05c87b0d81ca1214e2943da60"
+    }
+  ],
+  "schema": "cp-reviewer-model-v1",
+  "spend": {
+    "boundary": [
+      {
+        "detail": "1877 providers read live over HTTP 200",
+        "layer": "Telegraph provider discovery and ranking",
+        "status": "REAL"
+      },
+      {
+        "detail": "captured from the live devnode",
+        "layer": "Priced challenge (HTTP 402) and quote",
+        "status": "REAL"
+      },
+      {
+        "detail": "signed and submitted once; authorizationState read back on-chain",
+        "layer": "EIP-3009 authorization and x402 payment path",
+        "status": "REAL"
+      },
+      {
+        "detail": "block 12037311, 2 confirmations, observed by a process that is not the submitter",
+        "layer": "On-chain settlement and confirmation",
+        "status": "REAL"
+      },
+      {
+        "detail": "HTTP 200, 939 bytes, hashed",
+        "layer": "Provider response and its delivery",
+        "status": "REAL"
+      },
+      {
+        "detail": "ran locally; the verdict is a pure function of the local result",
+        "layer": "Local verification and verdict derivation",
+        "status": "REAL"
+      },
+      {
+        "detail": "28 artifacts, recomputed offline",
+        "layer": "Evidence sealing and hash verification",
+        "status": "REAL"
+      },
+      {
+        "detail": "eip155:11155111 \u2014 Ethereum Sepolia testnet, standing in for mainnet",
+        "layer": "Chain",
+        "status": "TESTNET STAND-IN"
+      },
+      {
+        "detail": "test USDC at 0xcc194e1a843B658526D0D5C431f670028582Ae17 \u2014 not production value",
+        "layer": "Asset",
+        "status": "TESTNET STAND-IN"
+      },
+      {
+        "detail": "no production revenue is demonstrated or claimed",
+        "layer": "Revenue",
+        "status": "TESTNET STAND-IN"
+      },
+      {
+        "detail": "CONFIRMED_UNDER_POLICY at depth 2; irreversibility is not claimed",
+        "layer": "Finality",
+        "status": "TESTNET STAND-IN"
+      }
+    ],
+    "rows": [
+      {
+        "label": "Network",
+        "note": "Ethereum Sepolia testnet \u2014 test USDC; no production revenue demonstrated",
+        "source": "run_context.json#/chain",
+        "value": "eip155:11155111"
+      },
+      {
+        "label": "Asset",
+        "note": "test USDC",
+        "source": "quote.json#/asset",
+        "value": "0xcc194e1a843B658526D0D5C431f670028582Ae17"
+      },
+      {
+        "label": "Requested intent",
+        "note": null,
+        "source": "run_context.json#/intent",
+        "value": "SECURITY_REVIEW_GENERAL"
+      },
+      {
+        "label": "Provider",
+        "note": null,
+        "source": "provider_selection.json#/provider/name",
+        "value": "Telegraph Verity Intelligence"
+      },
+      {
+        "label": "Provider routing ID",
+        "note": null,
+        "source": "provider_selection.json#/provider/provider_id",
+        "value": "5530"
+      },
+      {
+        "label": "Provider registration ID",
+        "note": null,
+        "source": "payment_receipt_claims.json#/x_telegraph_receipt/decoded/miner",
+        "value": "4831"
+      },
+      {
+        "label": "Quoted testnet cost",
+        "note": null,
+        "source": "quote.json#/amount_atomic",
+        "value": "0.01 USDC (10000 atomic)"
+      },
+      {
+        "label": "Maximum permitted job spend",
+        "note": "the ceiling this run could never exceed",
+        "source": "coordination_intent.json#/maximum_payment",
+        "value": "0.01 USDC (10000 atomic)"
+      },
+      {
+        "label": "Wallet epoch cap",
+        "note": null,
+        "source": "config/telegraph/sepolia.yaml#/wallet_epoch_cap_usdc",
+        "value": "0.10 USDC"
+      },
+      {
+        "label": "Actual qualifying spend",
+        "note": "independently observed from the receipt, not from the submitter",
+        "source": "payment_observation.json#/amount_atomic",
+        "value": "0.01 USDC (10000 atomic)"
+      },
+      {
+        "label": "Buyer gas",
+        "note": "0: the x402 'exact' scheme is settled by the facilitator, so the buyer only signs an EIP-3009 authorization and never submits a transaction",
+        "source": "resource_requirements.json#/buyer_gas_required_wei",
+        "value": "0 wei"
+      },
+      {
+        "label": "Payment",
+        "note": null,
+        "source": "finality_observation.json#/verdict",
+        "value": "CONFIRMED_UNDER_POLICY"
+      },
+      {
+        "label": "Payment state",
+        "note": null,
+        "source": "payment_observation.json#/state",
+        "value": "CONFIRMED"
+      },
+      {
+        "label": "Block",
+        "note": null,
+        "source": "payment_observation.json#/block_number",
+        "value": 12037311
+      },
+      {
+        "label": "Confirmation policy",
+        "note": null,
+        "source": "finality_observation.json#/policy",
+        "value": "DEPTH_2 \u2014 minimum 2 confirmations"
+      },
+      {
+        "label": "Settlement tx",
+        "note": null,
+        "source": "payment_observation.json#/tx_hash",
+        "value": "0xbb19208357f7da5b906dab1a2c3a366a5a834ddb480a51da98f7e20885cb6dfd"
+      },
+      {
+        "label": "Settlement proof",
+        "note": "chain reconciliation, read-only, by an observer that is not the submitter",
+        "source": "settlement_proof.json",
+        "value": "SETTLED"
+      }
+    ]
+  },
+  "transactions": {
+    "no_payment": [
+      {
+        "amount_atomic": null,
+        "block": null,
+        "bundle": "coord-4f6a59a89b73729d",
+        "confirmations": null,
+        "event_window": "PRE_EVENT",
+        "explorer_url": null,
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "network": "eip155:11155111",
+        "payment_state": null,
+        "provider": "5530",
+        "purpose": "DRY_RUN",
+        "tx_hash": null,
+        "utc": "2026-10-31T17:07:13Z",
+        "verdict": "INCONCLUSIVE"
+      },
+      {
+        "amount_atomic": null,
+        "block": null,
+        "bundle": "coord-4f6a59a89b73729d-2",
+        "confirmations": null,
+        "event_window": "PRE_EVENT",
+        "explorer_url": null,
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "network": "eip155:11155111",
+        "payment_state": null,
+        "provider": "",
+        "purpose": "DRY_RUN",
+        "tx_hash": null,
+        "utc": "2026-10-31T19:19:30Z",
+        "verdict": "INCONCLUSIVE"
+      },
+      {
+        "amount_atomic": null,
+        "block": null,
+        "bundle": "coord-4f6a59a89b73729d-3",
+        "confirmations": null,
+        "event_window": "PRE_EVENT",
+        "explorer_url": null,
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "network": "eip155:11155111",
+        "payment_state": null,
+        "provider": "5530",
+        "purpose": "DRY_RUN",
+        "tx_hash": null,
+        "utc": "2026-10-31T19:20:12Z",
+        "verdict": "INCONCLUSIVE"
+      }
+    ],
+    "pre_event": [
+      {
+        "amount_atomic": "10000",
+        "block": 12035189,
+        "bundle": "coord-6ffec07cc4c37c5c",
+        "confirmations": 0,
+        "event_window": "PRE_EVENT",
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x7d0a1279619f0b125279f8cf248ce170a60ba1699e9bc8067a99826d811c9457",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "network": "eip155:11155111",
+        "payment_state": "INCLUDED",
+        "provider": "5530",
+        "purpose": "VALIDATION",
+        "tx_hash": "0x7d0a1279619f0b125279f8cf248ce170a60ba1699e9bc8067a99826d811c9457",
+        "utc": "2026-10-31T17:00:04Z",
+        "verdict": "INCONCLUSIVE"
+      },
+      {
+        "amount_atomic": "10000",
+        "block": 12035229,
+        "bundle": "coord-753c8c22ddc7ce8a",
+        "confirmations": 0,
+        "event_window": "PRE_EVENT",
+        "explorer_url": "https://sepolia.etherscan.io/tx/0x743e6794bb78b006caffbb483d284fef96e5714429131f95d8b7afb8afd53faa",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "network": "eip155:11155111",
+        "payment_state": "INCLUDED",
+        "provider": "5530",
+        "purpose": "VALIDATION",
+        "tx_hash": "0x743e6794bb78b006caffbb483d284fef96e5714429131f95d8b7afb8afd53faa",
+        "utc": "2026-10-31T17:08:06Z",
+        "verdict": "INCONCLUSIVE"
+      },
+      {
+        "amount_atomic": "10000",
+        "block": 12035248,
+        "bundle": "coord-d373f8021b658583",
+        "confirmations": 2,
+        "event_window": "PRE_EVENT",
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xa6d247d582a696448ad88d7cbd01412fc7309be91e018db89030d83f8f04091c",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "network": "eip155:11155111",
+        "payment_state": "CONFIRMED",
+        "provider": "5530",
+        "purpose": "VALIDATION",
+        "tx_hash": "0xa6d247d582a696448ad88d7cbd01412fc7309be91e018db89030d83f8f04091c",
+        "utc": "2026-10-31T17:12:19Z",
+        "verdict": "INCONCLUSIVE"
+      },
+      {
+        "amount_atomic": "10000",
+        "block": 12035238,
+        "bundle": "coord-e7561a092e78300d",
+        "confirmations": 1,
+        "event_window": "PRE_EVENT",
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xf189384d9ee91a170849c7d44ba9e356b611b7baf66dfe205ae53997d2af0b17",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "network": "eip155:11155111",
+        "payment_state": "INCLUDED",
+        "provider": "5530",
+        "purpose": "VALIDATION",
+        "tx_hash": "0xf189384d9ee91a170849c7d44ba9e356b611b7baf66dfe205ae53997d2af0b17",
+        "utc": "2026-10-31T17:10:09Z",
+        "verdict": "INCONCLUSIVE"
+      }
+    ],
+    "qualifying": [
+      {
+        "amount_atomic": "10000",
+        "block": 12037311,
+        "bundle": "coord-cf847643ea71044b",
+        "confirmations": 2,
+        "event_window": "IN_EVENT_WINDOW",
+        "explorer_url": "https://sepolia.etherscan.io/tx/0xbb19208357f7da5b906dab1a2c3a366a5a834ddb480a51da98f7e20885cb6dfd",
+        "intent": "SECURITY_REVIEW_GENERAL",
+        "network": "eip155:11155111",
+        "payment_state": "CONFIRMED",
+        "provider": "5530",
+        "purpose": "QUALIFYING",
+        "tx_hash": "0xbb19208357f7da5b906dab1a2c3a366a5a834ddb480a51da98f7e20885cb6dfd",
+        "utc": "2026-11-01T00:07:52Z",
+        "verdict": "INCONCLUSIVE"
+      }
+    ]
+  },
+  "verdict": {
+    "coordination_result": "PARTIAL_AUTONOMY",
+    "local_verification": {
+      "disposition": null,
+      "ran": false,
+      "reason": "no executable intelligence",
+      "source": "verification/result.json"
+    },
+    "patch_effect": "NO_EFFECT",
+    "payment_reason": "CONFIRMED_UNDER_POLICY",
+    "provider_claimed": {
+      "caveat": true,
+      "confidence": 0.55,
+      "kind": "NO_TEST",
+      "notes": [
+        "unwrapped engine envelope `result`",
+        "no fenced python block containing a test function"
+      ],
+      "response_shape": "verity_intent",
+      "source": "provider_action.json",
+      "verdict": "uncertain"
+    },
+    "two_results_note": "Payment CONFIRMED and verification INCONCLUSIVE are two different results about two different things. The money moved and that is provable. The purchased answer carried nothing runnable, so no claim was independently established.",
+    "verdict": "INCONCLUSIVE",
+    "verdict_is_about": "the PURCHASED INTELLIGENCE, not the patch"
+  },
+  "verification_report": {
+    "artifacts_checked": 28,
+    "command": "counterproof verify-job evidence/coordination/coord-cf847643ea71044b",
+    "findings": [],
+    "ok": true,
+    "recomputed_verdict": "INCONCLUSIVE",
+    "stored_verdict": "INCONCLUSIVE",
+    "unlisted_files": []
+  }
+}

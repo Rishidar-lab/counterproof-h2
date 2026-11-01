@@ -170,6 +170,35 @@ def _build_parser() -> argparse.ArgumentParser:
     vj.add_argument("dir")
     vj.add_argument("--json", action="store_true")
 
+    pv = sub.add_parser(
+        "provenance",
+        help="read-only: model provider identifier namespaces and the intent provenance "
+        "layers of a sealed bundle. Writes nothing unless --out is given.",
+    )
+    pv.add_argument("dir")
+    pv.add_argument("--signal", default=None, help="raw /engine/v1/signal/<hash> body")
+    pv.add_argument("--out", default=None, help="write the document to this path")
+    pv.add_argument("--check", action="store_true", help="also re-verify the sealed bundle hashes")
+    pv.add_argument("--json", action="store_true")
+
+    rv = sub.add_parser(
+        "review",
+        help="read-only: build the static judge page from the sealed qualifying bundle and "
+        "its provenance overlay. Writes only into --out.",
+    )
+    rv.add_argument("--bundle", default="evidence/coordination/coord-cf847643ea71044b")
+    rv.add_argument(
+        "--provenance",
+        default=None,
+        help="provenance overlay dir (default: <bundle>-provenance when it exists)",
+    )
+    rv.add_argument("--profile", default="config/telegraph/sepolia.yaml")
+    rv.add_argument("--coordination-root", default="evidence/coordination")
+    rv.add_argument("--demo-root", default="evidence/demo")
+    rv.add_argument("--out", default="docs/hackathon/site")
+    rv.add_argument("--generated-at", default=None)
+    rv.add_argument("--json", action="store_true")
+
     lg = sub.add_parser("ledger", help="show the durable payment ledger (no wallet needed)")
     lg.add_argument("--ledger", default="evidence/ledger/payments.sqlite3")
     lg.add_argument("--json", action="store_true")
@@ -620,7 +649,85 @@ def cmd_verify_job(args: argparse.Namespace) -> int:
                 print(f"  [TAMPER] {f}")
         else:
             print("findings           : none (every hash and the verdict recompute)")
+        if rep.unlisted:
+            print("unlisted files     :")
+            for f in rep.unlisted:
+                print(f"  [NOTE  ] {f} (written after the manifest; cannot change the verdict)")
     return 0 if rep.ok else 1
+
+
+def cmd_provenance(args: argparse.Namespace) -> int:
+    from counterproof.coordination import provenance as P
+    from counterproof.identity.run import utc_now_iso
+
+    try:
+        doc = P.build_provenance(args.dir, signal_path=args.signal).as_dict()
+    except P.ProvenanceError as exc:
+        print(f"provenance: {exc}")
+        return 2
+    doc["generated_at"] = utc_now_iso()
+
+    drift: list[str] = []
+    if args.check:
+        drift = P.check_sealed(args.dir)
+    doc["sealed_bundle"] = {"checked": bool(args.check), "findings": drift}
+
+    text = json.dumps(doc, indent=2, sort_keys=True) + "\n"
+    if args.out:
+        Path(args.out).write_text(text, encoding="utf-8")
+    if args.json or args.out:
+        print(text, end="")
+    else:
+        identity = doc["provider_identity"]
+        layers = doc["intent_provenance"]
+        print(f"provider        : {identity['name']}")
+        print(f"routing id      : {identity['routing_id']}")
+        print(f"registration id : {identity['registration_id']}")
+        print(f"requested       : {layers['requested_intent']}")
+        print(f"execution       : {layers['provider_execution_intent']}")
+        print(f"routing         : {layers['telegraph_routing_intent']}")
+        print(f"receipt         : {layers['receipt_intent']}")
+        print(f"warnings        : {', '.join(w['code'] for w in doc['warnings']) or 'none'}")
+        print(f"payment         : {doc['effects']['payment_status']['value']} (unchanged)")
+        print(f"verdict         : {doc['effects']['verification_verdict']['value']} (unchanged)")
+        if args.check:
+            print(f"sealed drift    : {', '.join(drift) or 'none'}")
+    return 1 if drift else 0
+
+
+def cmd_review(args: argparse.Namespace) -> int:
+    """Build the static, read-only judge page. Reads evidence; writes only into --out."""
+    import glob as _glob
+
+    from counterproof.identity.run import utc_now_iso
+    from counterproof.reviewer.model import build_model
+    from counterproof.reviewer.render import render_site
+
+    bundle = Path(args.bundle)
+    if not bundle.is_dir():
+        print(f"review: no sealed bundle at {bundle}")
+        return 2
+
+    prov = Path(args.provenance) if args.provenance else Path(f"{bundle}-provenance")
+    demos = tuple(sorted(_glob.glob(str(Path(args.demo_root) / "*" / "*-job-*"))))
+    model = build_model(
+        bundle,
+        provenance_dir=prov if prov.is_dir() else None,
+        profile_path=args.profile,
+        coordination_root=args.coordination_root,
+        demo_dirs=demos,
+        generated_at=args.generated_at or utc_now_iso(),
+    )
+    summary = render_site(model, args.out)
+
+    if args.json:
+        print(json.dumps(summary, indent=2, sort_keys=True))
+    else:
+        print(f"bundle : {bundle}")
+        print(f"gate   : {summary['gate']}  (rule {summary['rule']})")
+        print(f"written: {summary['out_dir']} -> {', '.join(summary['files'])}")
+        print(f"open   : {Path(summary['out_dir']) / 'index.html'}")
+    return 0
 
 
 COORDINATION_EXIT = {
@@ -856,6 +963,10 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_procure(args)
     if args.cmd == "verify-job":
         return cmd_verify_job(args)
+    if args.cmd == "provenance":
+        return cmd_provenance(args)
+    if args.cmd == "review":
+        return cmd_review(args)
     if args.cmd == "ledger":
         return cmd_ledger(args)
     if args.cmd == "demo":

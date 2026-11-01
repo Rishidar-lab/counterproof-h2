@@ -4,7 +4,9 @@ This file exists so the corrections are auditable. Every item is a **documentati
 writing the dossier, not a product defect; where a number was wrong it is now the chain- or
 file-derived number.
 
-Audit context: repository `691c1da`, working tree clean at audit start, 2026-10-31.
+Audit context: repository `691c1da`, working tree clean at audit start, 2026-10-31. The 751-test
+baseline and "no qualifying purchase" statements below are **historical to that audit**; the final
+dossier records 806 tests and one sealed qualifying run.
 
 ---
 
@@ -15,12 +17,12 @@ described the project as unfunded. These are the *first* files a judge reads, so
 
 | File | Was | Now |
 |---|---|---|
-| `README.md` | "No real payment has been made yet… the H2 testnet wallet was created 2026-10-31 and awaits funding" | six real testnet payments; no *production* money; **no qualifying event-window purchase yet** |
-| `CLAIMS.md` (Not claimed #1) | "A real payment has been made." marked ❌ | marked SUPERSEDED with the six-run fact; the event-window qualification is still ❌ |
+| `README.md` | "No real payment has been made yet… the H2 testnet wallet was created 2026-10-31 and awaits funding" | six real testnet payments; no *production* money; qualifying purchase **done 2026-11-01T00:07:54Z** |
+| `CLAIMS.md` (Not claimed #1) | "A real payment has been made." marked ❌ | marked SUPERSEDED with the six-run fact; the event-window qualification is now ✅ (`coord-cf847643ea71044b`) |
 | `CLAIMS.md` (coordination addendum) | no positive claim about paid purchase | new Supported item 0: six one-shot purchases, zero duplicates, receipts re-verified |
 | `MANUAL_ACTION_REQUIRED.md` | "One thing cannot be done from this machine: funding the testnet wallet" | two once-only human steps (key creation, first sponsor funding); faucet is a *route* boundary, not a blocker; the outstanding item is the **event-window run** |
 | `docs/LIMITATIONS.md` §19 | "Manual funding… the repository cannot complete it" | faucet is browser-gated; the sponsor route completes funding autonomously |
-| `docs/TELEGRAPH_H2_ALIGNMENT.md` §7 | "Real paid purchase during the event window — not yet; the wallet … is unfunded" | two separate rows: paid purchase **done 6×** (PRE_EVENT); event-window purchase **not yet** |
+| `docs/TELEGRAPH_H2_ALIGNMENT.md` §7 | "Real paid purchase during the event window — not yet; the wallet … is unfunded" | two separate rows: paid purchase **done 6×** (PRE_EVENT); event-window purchase **done** (`2026-11-01T00:07:54Z`) |
 | `docs/ECONOMICS.md` | "No live purchase has occurred, so provider economics … have no live samples yet" | six runs exist; sample is real but *not statistically meaningful* |
 
 **Why this was safe to fix rather than a rewrite.** The claim *boundaries* were unchanged — no
@@ -51,7 +53,7 @@ not reproducible. Nothing was deleted.
 
 ## C. An ambiguous "sealed runs" definition
 
-The same totals table said `79 total / 79 autonomous / 0 human-required`. With all seven sealed bundles
+The same totals table said `79 total / 79 autonomous / 0 human-required`. With all eight sealed bundles
 counted, the aggregate is **96 / 95 / 1** (the extra row is a deliberate gate-closed boundary run).
 
 The 79 *is* correct under the intended reading — one row per **distinct coordination id** (5 runs:

@@ -1,0 +1,17 @@
+{
+  "candidate_block_sha256": [],
+  "claimed_ref": null,
+  "extractor_version": "cp-extract-v1",
+  "kind": "NO_TEST",
+  "notes": [
+    "unwrapped engine envelope `result`",
+    "no fenced python block containing a test function"
+  ],
+  "provider_confidence": 0.55,
+  "provider_text_is_not_truth": true,
+  "provider_verdict": "uncertain",
+  "pytest_sha256": null,
+  "pytest_size": null,
+  "response_sha256": "sha256:ac60eac8af3b7df9ef237beb9b54b2b0ee41ecd0e6b19b4f7321187036e044e5",
+  "response_shape": "verity_intent"
+}

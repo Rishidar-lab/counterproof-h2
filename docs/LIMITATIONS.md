@@ -17,8 +17,8 @@ Anything not on the "works" list is a limitation. Nothing here is a promise.
    never calls `transferWithAuthorization` itself, so it cannot prove gas/fee
    mechanics.
 5. **No tx-hash search when the receipt omits it.** If no `tx_hash` appears in a
-   receipt, settlement stays `UNKNOWN` (bounded log search by authorizer/nonce is
-   not implemented).
+   receipt, settlement stays `UNKNOWN` (a bounded `AuthorizationUsed(authorizer, nonce)`
+   log search recovers it; implemented and exercised in the recovery runs).
 6. **One coordinator per wallet/ledger.** Parallel processes are serialised by
    SQLite locking and the durable attempt row; a second machine sharing a wallet
    is out of scope.
@@ -49,9 +49,9 @@ Anything not on the "works" list is a limitation. Nothing here is a promise.
 
 ## Provider intelligence
 
-14. **No measured provider quality.** One live purchase is one sample. The
-    economics helpers (`verification/economics.py`) exist and are unit-tested but
-    carry no live numbers.
+14. **No statistically meaningful provider quality.** Seven live purchases are a real
+    but tiny sample. The economics helpers (`verification/economics.py`) exist and are
+    unit-tested; they now carry live numbers, still flagged low-sample.
 15. **No multi-provider agreement.** The HIGH tier wants two providers; the first
     live run uses one. Quorum/voting is explicitly *not* implemented.
 16. **`signal_hash` lookup is a convenience, not proof.** It is fetched and

@@ -1,7 +1,8 @@
 # Counterproof Phase 2 — live Telegraph adapter (dry-run gated)
 
-Date: 2026-10-24 (UTC). No payment was made. No wallet or key exists in this
-workspace. The acceptance condition is met: Counterproof itself reaches the real
+Date: 2026-10-24 (UTC). **Status at that phase:** no payment was made and no wallet or
+key existed in this workspace. (Superseded 2026-11-01: the wallet exists and seven
+real testnet purchases have run.) The acceptance condition is met: Counterproof itself reaches the real
 live x402 402 through the new adapter and stops solely because
 `max_total_usdc = 0`.
 
@@ -79,7 +80,7 @@ to a paid call is the signer/wallet — exactly the state to stop at.
 
 Counterproof reaches the real live 402 through the new adapter and stops solely
 because `max_total_usdc = 0`. No wallet, key, signing, transaction, or USDC
-movement occurred at any point.
+movement had occurred at that point.
 
 ### What a controlled paid probe still needs (unchanged from the U3 gate)
 

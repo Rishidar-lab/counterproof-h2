@@ -1,0 +1,13 @@
+%% fig10_provenance.mmd — every subsystem keeps its own words.
+%% The divergence is preserved, never normalized into a single "intent".
+flowchart TD
+    A["<b>Counterproof request</b><br/><code>SECURITY_REVIEW_GENERAL</code><br/>intent family"] --> B["<b>Provider execution</b><br/><code>SECURITY_REVIEW</code><br/>native request + result"]
+    B --> C["<b>Telegraph routing metadata</b><br/><code>FACT_CHECK</code><br/>stored signal + receipt"]
+    C --> D["<b>Counterproof evidence model</b><br/>five layers, five source pointers<br/><b>PRESERVE ALL THREE VALUES</b>"]
+    D --> E["<b>PROVENANCE WARNING</b><br/><code>TELEGRAPH_INTENT_METADATA_DIVERGENCE</code><br/>non-fatal · settlement and verdict unchanged"]
+
+    style A fill:#e3f0ff,stroke:#2b5d8a
+    style B fill:#e3f0ff,stroke:#2b5d8a
+    style C fill:#fff3d6,stroke:#a06a00
+    style D fill:#eef2f7,stroke:#5b6b7f
+    style E fill:#1f2937,color:#ffffff,stroke:#111827

@@ -1,0 +1,93 @@
+{
+  "failed_reason": null,
+  "final_state": "EVIDENCE_FINALIZED",
+  "job_id": "job-3283bf60c75f42ae",
+  "schema": "cp-job-transitions-v1",
+  "transitions": [
+    {
+      "at": "2026-11-01T15:27:47Z",
+      "from": null,
+      "reason": "job received",
+      "seq": 0,
+      "to": "RECEIVED"
+    },
+    {
+      "at": "2026-11-01T15:27:47Z",
+      "from": "RECEIVED",
+      "reason": "target, patch and registry frozen from commits",
+      "seq": 1,
+      "to": "NORMALIZED"
+    },
+    {
+      "at": "2026-11-01T15:27:48Z",
+      "from": "NORMALIZED",
+      "reason": "intent SECURITY_REVIEW_GENERAL selected from profile preference",
+      "seq": 2,
+      "to": "INTENT_SELECTED"
+    },
+    {
+      "at": "2026-11-01T15:27:48Z",
+      "from": "INTENT_SELECTED",
+      "reason": "discovery start",
+      "seq": 3,
+      "to": "DISCOVERY_STARTED"
+    },
+    {
+      "at": "2026-11-01T15:27:48Z",
+      "from": "DISCOVERY_STARTED",
+      "reason": "provider 5530 selected for SECURITY_REVIEW_GENERAL (mapper verity_intent_v1)",
+      "seq": 4,
+      "to": "PROVIDER_SELECTED"
+    },
+    {
+      "at": "2026-11-01T15:27:48Z",
+      "from": "PROVIDER_SELECTED",
+      "reason": "402 captured; quote present",
+      "seq": 5,
+      "to": "PAYMENT_REQUIRED"
+    },
+    {
+      "at": "2026-11-01T15:27:48Z",
+      "from": "PAYMENT_REQUIRED",
+      "reason": "EIP-3009 authorization signed and locally recovered (0xEF5bB46cdF0d811614221D7495fCD1466110ABA2)",
+      "seq": 6,
+      "to": "PAYMENT_AUTHORIZED"
+    },
+    {
+      "at": "2026-11-01T15:27:48Z",
+      "from": "PAYMENT_AUTHORIZED",
+      "reason": "durable attempt committed; releasing the signed header",
+      "seq": 7,
+      "to": "PAYMENT_SUBMITTED"
+    },
+    {
+      "at": "2026-11-01T15:27:48Z",
+      "from": "PAYMENT_SUBMITTED",
+      "reason": "HTTP 200 captured (987 B)",
+      "seq": 8,
+      "to": "INTELLIGENCE_RECEIVED"
+    },
+    {
+      "at": "2026-11-01T15:27:48Z",
+      "from": "INTELLIGENCE_RECEIVED",
+      "reason": "executing the proposed counterexample",
+      "seq": 9,
+      "to": "LOCAL_VERIFICATION_STARTED"
+    },
+    {
+      "at": "2026-11-01T15:27:53Z",
+      "from": "LOCAL_VERIFICATION_STARTED",
+      "reason": "reproduced: reproduced a blocking contradiction: passes base, fails head, registered property",
+      "seq": 10,
+      "to": "VERIFIED_TRUE"
+    },
+    {
+      "at": "2026-11-01T15:27:53Z",
+      "from": "VERIFIED_TRUE",
+      "reason": "evidence bundle sealed",
+      "seq": 11,
+      "to": "EVIDENCE_FINALIZED"
+    }
+  ],
+  "verdict": "CONFIRMED"
+}

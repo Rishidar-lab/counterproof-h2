@@ -1,0 +1,10 @@
+{
+  "address": "0xeA426bDBfA2f10f95E56199C0360eBF254285254",
+  "chain_id": 11155111,
+  "eth_wei": 0,
+  "holds_key": false,
+  "nonce": 0,
+  "observed_at_block": 12035236,
+  "read_only": true,
+  "token_atomic": 12000
+}

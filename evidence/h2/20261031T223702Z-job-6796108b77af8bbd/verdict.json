@@ -1,0 +1,19 @@
+{
+  "disposition": null,
+  "job_id": "job-6796108b77af8bbd",
+  "patch_effect": "NO_EFFECT",
+  "patch_effect_note": "REJECT requires a locally reproduced blocking counterexample; a provider's own verdict or confidence can never produce one",
+  "provider_claims": {
+    "confidence": null,
+    "response_shape": null,
+    "verdict": null
+  },
+  "reason_codes": [
+    "DRY_RUN"
+  ],
+  "schema": "cp-job-verdict-v1",
+  "verdict": "INCONCLUSIVE",
+  "verdict_is_about": "the PURCHASED INTELLIGENCE, not the patch",
+  "verdict_reason": "no disposition recorded",
+  "wrote_at": "2026-10-31T22:37:06Z"
+}

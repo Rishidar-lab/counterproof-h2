@@ -56,7 +56,7 @@ classes observed in this run were *not* contract bugs:
 | authorize bounded spending | **Yes.** Chain/token/payee/amount/expiry validated before a signature exists. |
 | establish counterparty identity | **Yes for one hop.** Provider identity comes from a discovery snapshot; there is no attestation, only an id and endpoint. |
 | settle | **Yes for the payment leg**, via a facilitator; the agent never sends a transaction of its own for the purchase. |
-| observe settlement | **Yes, if a tx hash is exposed**; otherwise bounded log/nonce search is needed (not implemented). |
+| observe settlement | **Yes, if a tx hash is exposed**; otherwise a bounded log/nonce search recovers it (implemented and exercised in recovery). |
 | independently reconcile | **Yes.** Reconciliation is recomputed from evidence files and detects intent-vs-observation drift. |
 | recover after losing RPC visibility | **Partially.** Bounded re-observation works; a *second send* is deliberately avoided. |
 | recover from a reorg | **Tested with fixtures only** (demotion + re-observe); no real reorg was induced. |

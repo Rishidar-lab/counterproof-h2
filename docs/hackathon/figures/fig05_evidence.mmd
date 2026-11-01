@@ -1,42 +1,19 @@
-%% fig05_evidence.mmd — what a sealed bundle actually contains.
-%% TRUSTED = produced locally by Counterproof. UNTRUSTED = arrived from the network.
+%% fig05_evidence.mmd — what a sealed acquisition bundle actually contains.
+%% TRUSTED = produced locally. UNTRUSTED = arrived from the network but still hashed.
+%% Actual H2 qualifying bundle: 28 artifacts.
 flowchart TD
-    M["manifest.json<br/>every artifact: path, sha256, size, role, trust<br/>+ manifest_sha256 over the manifest itself"]
-    H["hashes.sha256<br/>coreutils format, includes the manifest line"]
+    M["<b>manifest.json</b><br/>every artifact path · sha256 · size · role · trust<br/>+ manifest_sha256 computed with its own field removed"]
+    H["hashes.sha256 — coreutils format, includes the manifest line"]
     M --- H
+    A["<b>LOCAL (TRUSTED)</b><br/>run_context.json · coordination_intent.json<br/>verdict.json · verification/result.json<br/>settlement_proof.json · payment_observation.json"]
+    B["<b>NETWORK (UNTRUSTED, still hashed)</b><br/>provider_request.json · quote.json<br/>provider_response.json (939 bytes)<br/>payment_receipt_claims.json"]
+    C["<b>PROCESS (TRUSTED, hash-chained)</b><br/>coordination_trace.jsonl — 45 linked events<br/>reconciliation.json — recomputed findings"]
 
-    M --> A1
-    M --> A2
-    M --> A3
-    M --> A4
-    M --> A5
-    M --> A6
+    A --> B --> C --> REV
+    REV["<b>counterproof verify-job &lt;dir&gt;</b><br/>recompute every hash · RE-DERIVE the verdict<br/>no network · no key · no trust in the stored verdict"]
+    REV --> OUT["28 artifacts checked · findings: none · exit 0"]
 
-    subgraph LOCAL["produced locally (TRUSTED)"]
-        A1["run_context.json<br/>UTC, event-window label, network,<br/>commit, dirty flag, profile hash"]
-        A2["job.json + patch/patch.diff<br/>canonical job; exact bytes under review"]
-        A3["verdict.json<br/>verdict ABOUT THE INTELLIGENCE<br/>+ conservative patch_effect"]
-    end
-
-    subgraph NET["arrived from the network (UNTRUSTED, still hashed)"]
-        A4["telegraph/quote.raw.b64 + quote.json<br/>raw 402 + decoded challenge"]
-        A5["telegraph/response.body<br/>delivered bytes, verbatim<br/>+ response digest"]
-        A6["telegraph/receipts.json<br/>PRESENT / NOT_PROVIDED / UNPARSEABLE"]
-    end
-
-    M --> A7
-    subgraph VERIF["local execution (TRUSTED)"]
-        A7["verification/action.json<br/>the constrained action + its hash"]
-        A8["verification/purchased/base-0..2 / head-0..2<br/>six sandbox runs, capped streams"]
-        A9["verification/result.json<br/>classification, differential, origin,<br/>blocking property, disposition"]
-    end
-
-    A7 --> A8 --> A9
-
-    M --> A10["telegraph/settlement.json<br/>read-only chain observation or UNKNOWN+reason"]
-    M --> A11["telegraph/ledger_export.json<br/>durable payment rows + hash-linked event chain"]
-
-    A9 --> REV["counterproof verify-job &lt;dir&gt;<br/>recompute every hash;<br/>RE-DERIVE the verdict from result.json"]
-    A10 --> REV
-    A11 --> REV
-    REV --> OUT["exit 0 intact / 1 findings<br/>no network, no key, no trust in the stored verdict"]
+    style A fill:#eef7ee,stroke:#2f7d3a
+    style B fill:#fff7e6,stroke:#a06a00
+    style C fill:#eef2f7,stroke:#5b6b7f
+    style REV fill:#1f2937,color:#ffffff,stroke:#111827

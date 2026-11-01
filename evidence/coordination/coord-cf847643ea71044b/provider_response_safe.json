@@ -1,0 +1,13 @@
+{
+  "safe_headers": {
+    "cf-ray": "a536a868e8979fb3-SIN",
+    "content-length": "939",
+    "content-type": "application/json; charset=utf-8",
+    "date": "Sun, 01 Nov 2026 00:07:42 GMT",
+    "payment-response": "eyJzdWNjZXNzIjp0cnVlLCJwYXllciI6IjB4ZUE0MjZiREJmQTJmMTBmOTVFNTYxOTlDMDM2MGVCRjI1NDI4NTI1NCIsInRyYW5zYWN0aW9uIjoiMHhiYjE5MjA4MzU3ZjdkYTViOTA2ZGFiMWEyYzNhMzY2YTVhODM0ZGRiNDgwYTUxZGE5OGY3ZTIwODg1Y2I2ZGZkIiwibmV0d29yayI6ImVpcDE1NToxMTE1NTExMSJ9",
+    "server": "cloudflare",
+    "x-telegraph-receipt": "eyJyZWNlaXB0X2hhc2giOiIweDVhMWE4NDEyMTE4ZmRjOTY1YzA3OTU2NzdmYzA2ZmRjYzZhOWQ1ZDY5ODJmYWRmYmUwZGI4NGM3MjY4MTI3YWEiLCJyYWlsIjoieDQwMiIsInBheWVyIjoiMHhlQTQyNmJEQmZBMmYxMGY5NUU1NjE5OUMwMzYwZUJGMjU0Mjg1MjU0IiwibWluZXIiOiI0ODMxIiwiaW50ZW50IjoiRkFDVF9DSEVDSyIsImFtb3VudF91dXNkYyI6IjEwMDAwIiwiZXBvY2hfaWQiOjE5NTEsInNldHRsZW1lbnQiOiJvbmNoYWluIiwiY2hhaW4iOiJlaXAxNTU6MTExNTUxMTEiLCJ0eF9oYXNoIjoiMHhiYjE5MjA4MzU3ZjdkYTViOTA2ZGFiMWEyYzNhMzY2YTVhODM0ZGRiNDgwYTUxZGE5OGY3ZTIwODg1Y2I2ZGZkIiwidGltZXN0YW1wIjoxNzkzNDkxNjYyfQ=="
+  },
+  "sha256": "sha256:ac60eac8af3b7df9ef237beb9b54b2b0ee41ecd0e6b19b4f7321187036e044e5",
+  "status": 200
+}

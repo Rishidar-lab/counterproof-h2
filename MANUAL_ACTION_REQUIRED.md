@@ -12,8 +12,13 @@ the sponsor, discovering a provider, authorizing a bounded payment, submitting o
 observing settlement, recovering from a lost response, verifying locally and sealing
 evidence — has run without a human in the loop (six real testnet runs on 2026-10-31).
 
-**One thing is still outstanding and it is deliberate: no purchase has been made
-inside the event window yet.** All six runs are `VALIDATION`, labelled `PRE_EVENT`.
+**The outstanding item is now done: one qualifying purchase ran inside the event
+window** (`2026-11-01T00:07:01Z`…`00:07:54Z`, epoch `h2-qualifying-1`, settlement
+`CONFIRMED_UNDER_POLICY`, purchased intelligence `INCONCLUSIVE`). Six earlier runs
+on 2026-10-31 are `VALIDATION`, labelled `PRE_EVENT`. The sentinel now blocks a
+second qualifying purchase in the same epoch, so **nothing further is required for
+this submission** — a fresh purchase is optional, and would need either a new
+epoch or a fresh wallet.
 
 ---
 

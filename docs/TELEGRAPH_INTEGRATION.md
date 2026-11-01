@@ -18,7 +18,7 @@ Governing boundary: **Intelligence is purchased. Truth is reproduced.**
 
 This document records the LIVE, observed Telegraph behaviour (not assumptions) and
 where it differs from the published docs. All observations below were captured
-with zero-payment, read-only probes. **No payment has ever been made.**
+with zero-payment, read-only probes. **Seven testnet payments have since been made** (this body is the earlier read-only capture).
 
 ## Node and endpoints (observed live, 2026-10-25)
 
@@ -61,8 +61,8 @@ The paid request uses the `PAYMENT-SIGNATURE` header carrying an EIP-3009
 `TransferWithAuthorization` signed with EIP-712, per the authoritative
 `x402-foundation` `scheme_exact_evm` spec. Counterproof's payer builds and
 **locally verifies** this authorization (signature recovers to the signer; amount,
-asset, recipient, bounded validity window, fresh nonce) and then STOPS — broadcast
-is unimplemented. The signer key is read only from an environment variable or an
+asset, recipient, bounded validity window, fresh nonce) and then STOPS at the ceiling. (Since Season II the live `paid.py` path continues
+to exactly one submission.) The signer key is read only from an environment variable or an
 in-memory throwaway; it is never logged, serialized, or written to evidence.
 
 ## Code-relevant intents (favourable finding)
@@ -94,7 +94,7 @@ miner exists (`5530 Telegraph Verity Intelligence`).
 
 **Status 2026-10-31:** the broadcast step is now built
 (`procurement/telegraph/paid.py` + `service.release_purchase`), the durable ledger
-exists, and the wallet does too. The remaining step is funding it:
+exists, and the wallet does too. The wallet is now funded and has seven purchases against it:
 
 ```bash
 scripts/h2_wallet.sh --fund-cmd   # prints address + funding commands

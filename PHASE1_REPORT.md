@@ -2,7 +2,8 @@
 
 Date: 2026-10-24 (UTC) · Implementation commit: `d64bb4dfe97674e1c28ea76ecdf1d6f082f70dd3`
 
-Phase 2 (live Telegraph integration) has **not** been started, as instructed.
+Phase 2 (live Telegraph integration) has **not** been started, as instructed — it
+has since shipped; see `docs/PHASE3_REPORT.md` and the Season II docs.
 
 ---
 

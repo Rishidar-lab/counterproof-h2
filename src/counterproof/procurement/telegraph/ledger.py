@@ -192,12 +192,31 @@ class Ledger:
         self.path = Path(path)
         if create:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-        self._conn = sqlite3.connect(str(self.path), isolation_level=None, timeout=15.0)
-        self._conn.row_factory = sqlite3.Row
-        self._verify_pragmas()
-        self._init_schema()
+        self.read_only = False
+        self._conn = self._open(self.path)
+        try:
+            self._verify_pragmas()
+            self._init_schema()
+        except sqlite3.OperationalError:
+            # A read-only checkout (or read-only parent) cannot take the WAL write
+            # lock that `PRAGMA journal_mode=WAL` and `CREATE TABLE IF NOT EXISTS`
+            # need. Fall back to a genuinely read-only connection so a reviewer can
+            # still run `counterproof ledger` against a bundle-bearing checkout.
+            self._conn.close()
+            self.read_only = True
+            # `immutable=1` avoids needing to create a `-shm` sidecar in a
+            # read-only directory. The main file is complete because the writer
+            # checkpoints on close; a live `-wal` would be missed, which is the
+            # documented cost of the fallback.
+            self._conn = self._open(Path(f"file:{self.path}?mode=ro&immutable=1"), uri=True)
 
     # ------------------------------------------------------------- plumbing
+    @staticmethod
+    def _open(target: Path, *, uri: bool = False) -> sqlite3.Connection:
+        conn = sqlite3.connect(str(target), isolation_level=None, timeout=15.0, uri=uri)
+        conn.row_factory = sqlite3.Row
+        return conn
+
     def _verify_pragmas(self) -> None:
         c = self._conn
         c.execute("PRAGMA foreign_keys=ON")
@@ -342,7 +361,8 @@ class Ledger:
     # -------------------------------------------------------------- purchase
     def purchase(self, purchase_id: str) -> PurchaseRecord | None:
         r = self._conn.execute(
-            "SELECT p.*, (SELECT n.nonce FROM nonces n WHERE n.purchase_id=p.purchase_id) AS nonce "
+            "SELECT p.*, (SELECT n.nonce FROM nonces n WHERE n.purchase_id=p.purchase_id "
+            "ORDER BY n.rowid DESC LIMIT 1) AS nonce "
             "FROM purchases p WHERE p.purchase_id=?",
             (purchase_id,),
         ).fetchone()

@@ -16,7 +16,8 @@ does.
 3. **Sandbox selection** — pick a backend or **fail closed**.
 4. **Local checks** — run the repository's own suite at head (and base only if
    head fails) inside the sandbox.
-5. **Procurement** — Phase 1: mock fixtures, or nothing.
+5. **Procurement** — Season II: live Telegraph procurement with one-shot paid
+   transport, or `mock` fixtures offline.
 6. **Reproduction** — per candidate: preflight, validate, then 3 runs on a clean
    base snapshot and 3 on head; classify.
 7. **Write artifacts** and collect each one's hash.
@@ -169,7 +170,7 @@ src/counterproof/
 ├── policy/     loader.py   policy model + semantic hash
 │               verdict.py  PURE compute_verdict + fixed language + VERDICT.md
 ├── procurement/ base.py    interface; `live` is the only authority
-│                mock.py    fixture adapter (no live module exists)
+│                mock.py    offline fixture adapter (live: procurement/telegraph/)
 └── verify/     bundle.py   offline verifier
                 verdict.py  independent recomputation + field comparison
 ```

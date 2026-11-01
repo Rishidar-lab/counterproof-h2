@@ -58,4 +58,5 @@ The sandbox inherits no host secrets (`--clearenv` / minimal env).
 - No seccomp profile beyond backend defaults.
 - Phase 3 does not install a target's dependencies; targets must be importable from
   the snapshot root.
-- No live purchase has occurred; the broadcast path is unbuilt by design.
+- Live purchases have occurred (seven testnet) and the broadcast path is built; the
+  remaining limits are mainnet, concurrency and audit.

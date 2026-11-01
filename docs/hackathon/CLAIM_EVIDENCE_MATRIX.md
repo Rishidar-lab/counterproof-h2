@@ -13,6 +13,26 @@ re-run, only its artifacts checked.
 
 ---
 
+## 0. Strict outcome matrix (H2)
+
+| Claim | Status |
+|---|---|
+| Counterproof can discover Telegraph providers | **VERIFIED** — 21 considered, every rejection recorded |
+| Counterproof can autonomously purchase Telegraph intelligence | **VERIFIED** — one qualifying submission |
+| H2 purchase occurred inside event window | **VERIFIED** — `IN_EVENT_WINDOW`, gate preflight |
+| Payment settled | **VERIFIED** — `CONFIRMED_UNDER_POLICY`, block 12037311, depth 2 |
+| Duplicate same-epoch qualifying purchase blocked | **VERIFIED** — sentinel `purchase_count: 1`; gate `BLOCK` |
+| Provider response delivered | **VERIFIED** — 939 bytes, HTTP 200, signal hash |
+| Evidence bundle integrity checks pass | **VERIFIED** — 28 artifacts, findings: none |
+| Verdict independently recomputes | **VERIFIED** — stored = recomputed `INCONCLUSIVE` |
+| Provider security claim was proven | **NOT DEMONSTRATED** — no executable block |
+| Provider security claim was disproven | **NOT DEMONSTRATED** — no local differential |
+| Intent metadata is perfectly consistent across all Telegraph layers | **FALSE FOR OBSERVED RUN** — `SECURITY_REVIEW` vs `FACT_CHECK` |
+| Counterproof is mainnet-production-ready | **NOT DEMONSTRATED** — see `MAINNET_READINESS.md` |
+| Independent external adoption exists | **NOT YET DEMONSTRATED** — zero third-party use |
+
+---
+
 ## 1. Deterministic core (Phase-1 spine)
 
 | # | Claim | Evidence | Location | Repro | Conf |
@@ -34,7 +54,7 @@ re-run, only its artifacts checked.
 | 2.4 | Purchase identity excludes run id, output path, quote and provider | code | `ledger.py::logical_purchase_id` | local | A |
 | 2.5 | Nonce uniqueness is a DB constraint spanning epochs | code | `ledger.py::allocate_nonce` | local | B |
 | 2.6 | Recovery never re-signs: every post-release stage has `may_spend = False` | code + tests | `recovery.py::POLICIES` | local | A |
-| 2.7 | **Six real testnet payments, zero duplicates** | 6 txs re-fetched from RPC; ledger reports 0 duplicates | `evidence/coordination/*/settlement_proof.json` | chain | A |
+| 2.7 | **Seven real testnet payments, zero duplicates** (six pre-event, one qualifying) | 7 txs re-fetched from RPC; ledger reports 0 duplicates | `evidence/coordination/*/settlement_proof.json` | chain | A |
 | 2.8 | A second machine sharing the wallet is **out of scope** | doc | `SECURITY_MODEL.md §7` | — | B |
 | 2.9 | Not proof against a *malicious token contract* | doc | `CLAIMS.md` addendum | — | B |
 
@@ -79,9 +99,9 @@ re-run, only its artifacts checked.
 
 | # | Claim | Evidence | Location | Repro | Conf |
 |---|---|---|---|---|---|
-| 6.1 | 7 sealed coordination bundles, 5 distinct coordination ids | bundles with manifests | `evidence/coordination/*/manifest.json` | local | A |
+| 6.1 | 8 sealed coordination bundles, 5 distinct coordination ids | bundles with manifests | `evidence/coordination/*/manifest.json` | local | A |
 | 6.2 | 79 transitions / 79 autonomous / 0 human-required across the 5 distinct sealed runs | `autonomy_metrics.json` | same | local | A |
-| 6.3 | 96 transitions / 95 autonomous / **1 human-required** across all 7 bundled metric files | `autonomy_metrics.json` | same | local | A |
+| 6.3 | 96 transitions / 95 autonomous / **1 human-required** across all 8 bundled metric files | `autonomy_metrics.json` | same | local | A |
 | 6.4 | `transition_autonomy_ratio = 1.0` is experiment-specific, not a measure of intelligence | the metric's own `ratio_definition` string | same | local | A |
 | 6.5 | Best run reached `SETTLEMENT_CONFIRMED` **inside the run** at depth 2 with matching logs, 18/18 autonomous | sealed bundle | `coord-d373f8021b658583/settlement_proof.json` | chain | A |
 | 6.6 | A **lost HTTP response did not lose the payment**; recovery used two independent chain signals and never re-sent | `RECOVERY_NOTE.md` + `finality_observation.late.json` | `coord-c80bd5b3d6bffaa6`, `coord-fa2cca711a395409` | chain | A |
@@ -90,25 +110,28 @@ re-run, only its artifacts checked.
 | 6.9 | Actors are **roles in one process**, not separate services or models | journal `actor` labels + code layout | `journal.py` | — | A |
 | 6.10 | Fixture-tested reorg handling meaningfully exercises demotion | tests | `tests/unit/test_coordination.py` | local | C |
 
-## 7. Pre-qualification state
+## 7. Qualifying state
 
 | # | Claim | Evidence | Repro | Conf |
 |---|---|---|---|---|
-| 7.1 | **No purchase has been made inside the event window** | every `run_context.json` says `PRE_EVENT`; sentinel `ABSENT` | local | A |
+| 7.1 | **Exactly one purchase has been made inside the event window** and it settled `CONFIRMED` under policy | `coord-cf847643ea71044b/payment_observation.json`, `settlement_proof.json`, sentinel `purchase_count: 1` | chain + local | A |
 | 7.2 | A pre-event validation record can never consume the qualifying slot | 19 unit tests (A–G) + integration | local | A |
 | 7.3 | A qualifying record is machine-verifiable (9 required properties) | code | local | A |
 | 7.4 | Force cannot bypass a valid sentinel for the same epoch | tests | local | A |
-| 7.5 | A one-shot timer is installed and armed for 2026-11-01T00:07Z | `systemctl --user list-timers` | local | A |
+| 7.5 | The scheduled run completed the slot at 2026-11-01T00:07Z | journal `SENTINEL_WRITTEN`; sentinel `completed_at` | local | A |
 | 7.6 | The accidental pre-event marker is preserved, not deleted | file on disk | local | A |
-| 7.7 | The scheduled run will not double-spend the dry-run reservation | distinct slot ids (`slot-qualifying` vs `slot-dry_run`); epoch cap 100 000 vs 20 000 reserved | local | A |
+| 7.7 | A same-epoch retry cannot re-spend the qualifying slot | gate `BLOCK`; `purchase_count == 1`; ledger at-most-once | local | A |
+| 7.8 | Routing id `5530` and registration id `4831` model one provider without an identity conflict | provenance model + 14 tests | local | A |
+| 7.9 | The intent divergence is a non-fatal warning; payment and verdict are untouched | `provenance.json` `effects.*.modified_by_provenance: false` | local | A |
+| 7.10 | The sealed bundle re-verifies byte-identically after a provenance pass | `check_sealed`; immutable test | local | A |
 
 ## 8. Tests and tooling
 
 | # | Claim | Evidence | Repro | Conf |
 |---|---|---|---|---|
-| 8.1 | **751 passed / 0 failed / 0 skipped in 249.25 s** | `pytest -ra` run in this audit | local | A |
-| 8.2 | Split: 612 unit, 78 integration, 61 adversarial | `--collect-only` per suite | local | A |
-| 8.3 | `ruff check` clean; `ruff format --check` 169 files; `mypy --strict` clean (109 files) | commands run in this audit | local | A |
+| 8.1 | **806 passed / 0 failed / 0 skipped** | `pytest -ra` run after the qualifying-run provenance tests | local | A |
+| 8.2 | Split: 649 unit, 78 integration, 79 adversarial | `--collect-only` per suite | local | A |
+| 8.3 | `ruff check` clean; `ruff format --check` 177 files; `mypy --strict` clean (113 files) | commands run in this audit | local | A |
 | 8.4 | CI runs lint, format, typecheck, three suites, and an e2e gate that must `REJECT` | workflow file | local | A |
 | 8.5 | **No coverage gate and no mutation testing** — the test count is not coverage | absence of config | — | A |
 | 8.6 | Offline demo reproduces both cases and re-verifies offline | `scripts/demo.sh` run in this audit | local | A |
@@ -141,7 +164,7 @@ re-run, only its artifacts checked.
 
 | Claim | Status |
 |---|---|
-| "A qualifying event-window purchase has happened" | **NO** |
+| "A qualifying event-window purchase has happened" | **YES — payment `CONFIRMED`.** The semantic result is `INCONCLUSIVE`; the bought answer had no runnable block |
 | "Counterproof is production ready / mainnet ready / audited" | **NO** (no audit; mainnet never touched) |
 | "Fully autonomous" | **NO** — a human created two key files; the funnel to a faucet is a browser |
 | "Provider quality is measured" | **NO** — one provider, three deliveries |

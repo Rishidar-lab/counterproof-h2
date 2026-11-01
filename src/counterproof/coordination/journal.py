@@ -160,10 +160,15 @@ class CoordinationJournal:
         if not p.is_file():
             return []
         out = []
-        for line in p.read_text(encoding="utf-8").splitlines():
+        for number, line in enumerate(p.read_text(encoding="utf-8").splitlines(), start=1):
             line = line.strip()
-            if line:
+            if not line:
+                continue
+            try:
                 out.append(json.loads(line))
+            except json.JSONDecodeError:
+                # Report a broken chain rather than raising out of verify().
+                out.append({"malformed_line": number, "raw_length": len(line)})
         return out
 
     @staticmethod

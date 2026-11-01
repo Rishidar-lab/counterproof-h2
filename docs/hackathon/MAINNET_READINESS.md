@@ -41,20 +41,30 @@ Legend for the classification column:
 
 ---
 
+## What the H2 qualifying run changes in this table
+
+It proves the complete autonomous lifecycle on a public testnet: discovery → binding → bounded
+authorization → one submission → independent settlement observation → delivery capture →
+reconciliation → sealing. For `x402 exact`, the end-to-end path is no longer unexercised.
+
+It does **not** change any row above. Testnet success does not demonstrate mainnet token semantics,
+real-money ceilings, custody, a second provider, concurrency, an external audit, durable storage, RPC
+redundancy or production observability. The correct phrase is **testnet-demonstrated,
+mainnet-shaped — not mainnet-ready**.
+
 ## Summary
 
 **Migrates on configuration (0 code change):** contracts, chain id, token, EIP-712 domain, payee,
 provider discovery, authorization, and — importantly — the buyer's *gas* position.
 
 **Needs real engineering before mainnet:** price/ceiling coupling (6), the escrow rail (10),
-concurrency (18), observability (20), RPC redundancy (17) and rate limiting (21), and multi-language
-target support (24).
+concurrency (18), observability (20), RPC redundancy (17), rate limiting (21), multi-language target
+support (24).
 
 **Needs operational maturity, not code:** key custody, gas for the sponsor, monitoring, evidence
 storage, licence, audit.
 
-**Cannot be claimed yet:** provider diversity, reorg-in-the-wild, session keys, and any statement
-about mainnet economics.
+**Cannot be claimed yet:** provider diversity, reorg-in-the-wild, session keys, mainnet economics.
 
 ### The one-line honest answer
 
@@ -66,6 +76,6 @@ about mainnet economics.
 1. Make the ceiling a *policy* derived from the challenge's demand multiplier, not a constant (6).
 2. Add a second RPC and a bounded cursor for the `eth_getLogs` recovery path (17, 22).
 3. Multi-provider selection so the HIGH tier's `min_provider_diversity: 2` is satisfiable (8).
-4. Observability: a Prometheus-style counter set and an alert when a purchase stalls (20).
+4. Observability: counters and an alert when a purchase stalls (20).
 
-`[Repo: docs/LIMITATIONS.md] [Repo: docs/SECURITY_MODEL.md] [Ref: live `/api/miners`, `eth_getTransactionReceipt` re-read 2026-10-31]`
+`[Repo: docs/LIMITATIONS.md] [Repo: docs/SECURITY_MODEL.md] [Ref: live `/api/miners`, qualifying bundle, 2026-11-01]`

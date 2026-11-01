@@ -1,0 +1,22 @@
+{
+  "acquisition_epoch": "h2-qualifying-1",
+  "completed_at": "2026-11-01T00:07:54Z",
+  "coordination_id": "coord-cf847643ea71044b",
+  "coordination_result": "PARTIAL_AUTONOMY",
+  "event_window_end": "2026-12-01T23:59:59Z",
+  "event_window_start": "2026-11-01T00:00:00Z",
+  "event_window_validated": true,
+  "evidence_dir": "/home/parzival/counterproof/evidence/coordination/coord-cf847643ea71044b",
+  "git_commit": "a43f54bb57b426dfedb10cd781e45a4ee67edf88",
+  "intent_hash": "sha256:0e335d02f06e89054b22f1deb879dd9f1292515070979719d5270cd124e9a35e",
+  "job_id": "job-437fbb632bfb2ff5",
+  "manifest_sha256": "4bf6d10ca6cdad64bda2c75c6c9419ecce90a26c36c6a0b6ee41533dc0c92725",
+  "purchase_count": 1,
+  "purchase_id": "sha256:d754754d9b4c43dfc44b9c50dbff7d15defe7a38808bf560f75a28cfd9024770",
+  "run_class": "QUALIFYING",
+  "schema": "cp-h2-coordination-complete-v2",
+  "settlement": "CONFIRMED",
+  "settlement_source": "observed",
+  "slot_already_released_in_earlier_attempt": false,
+  "verdict": "INCONCLUSIVE"
+}

@@ -1,0 +1,15 @@
+%% fig09_epistemic_stack.mmd — the H2 result as five strict layers.
+%% One box per layer; the tick / warning / result is inside the layer box.
+flowchart TD
+    A["<b>ECONOMIC LAYER</b> — Telegraph purchase, one bounded authorization<br/>Payment confirmed under policy · block 12037311 · depth 2 &nbsp; <b>✓</b>"]
+    B["<b>DELIVERY LAYER</b> — provider response received, 939 bytes hashed<br/>Intelligence delivered · HTTP 200 · signal 0x98bf74… &nbsp; <b>✓</b>"]
+    C["<b>PROVENANCE LAYER</b> — requested / execution / routing metadata compared<br/>Divergence preserved: SECURITY_REVIEW vs FACT_CHECK &nbsp; <b>⚠ non-fatal</b>"]
+    D["<b>VERIFICATION LAYER</b> — can the provider claim be reproduced locally?<br/>No executable proof established · 0 fenced pytest blocks · ran: false"]
+    E["<b>EPISTEMIC RESULT</b> — verdict about the purchased intelligence<br/><b>INCONCLUSIVE</b> · patch effect NO_EFFECT"]
+    A --> B --> C --> D --> E
+
+    style A fill:#eef2f7,stroke:#5b6b7f
+    style B fill:#eef2f7,stroke:#5b6b7f
+    style C fill:#fff3d6,stroke:#a06a00
+    style D fill:#fde8e8,stroke:#9b2c2c
+    style E fill:#1f2937,color:#ffffff,stroke:#111827

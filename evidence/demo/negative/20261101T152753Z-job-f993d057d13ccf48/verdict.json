@@ -1,0 +1,19 @@
+{
+  "disposition": "UNREPRODUCED_CLAIM",
+  "job_id": "job-f993d057d13ccf48",
+  "patch_effect": "NO_EFFECT",
+  "patch_effect_note": "REJECT requires a locally reproduced blocking counterexample; a provider's own verdict or confidence can never produce one",
+  "provider_claims": {
+    "confidence": 0.9,
+    "response_shape": "verity_intent",
+    "verdict": "Secure"
+  },
+  "reason_codes": [
+    "UNREPRODUCED_CLAIM"
+  ],
+  "schema": "cp-job-verdict-v1",
+  "verdict": "REJECTED",
+  "verdict_is_about": "the PURCHASED INTELLIGENCE, not the patch",
+  "verdict_reason": "the proposed counterexample does not distinguish BASE from HEAD",
+  "wrote_at": "2026-11-01T15:27:58Z"
+}

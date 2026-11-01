@@ -6,36 +6,49 @@ They are separated visually and by name throughout.
 | | |
 |---|---|
 | Event window (UTC) | `2026-11-01T00:00:00Z` … `2026-12-01T23:59:59Z` |
-| Machine clock at this audit | `2026-10-31T19:38Z` — **the window was not yet open** |
-| Repository | `/home/parzival/counterproof`, branch `main`, commit `691c1da242e5801d8f6661826d98740d8bb8d33b` |
-| **QUALIFYING EVENT-WINDOW TRANSACTIONS** | **0 as of this writing** |
+| Machine clock at this audit | `2026-11-01T03:32Z` — the window is **open** |
+| Repository | `/home/parzival/counterproof`, branch `main`, qualifying bundle sealed at `a43f54bb57b426dfedb10cd781e45a4ee67edf88` |
+| **QUALIFYING EVENT-WINDOW TRANSACTIONS** | **1** (`coord-cf847643ea71044b`, sealed and frozen) |
 | PRE_EVENT validation transactions | 6 |
-| Qualifying sentinel | `ABSENT` (production path `state/h2_coordination_complete.json` is free) |
+| Qualifying sentinel | **`PRESENT`** — epoch `h2-qualifying-1`, settlement `CONFIRMED`, `purchase_count: 1`; same-epoch repurchase `BLOCKED` |
 | Preserved non-qualifying record | `state/history/pre_event_validation-20261031T172356Z.json` |
-| Scheduled qualifying run | `counterproof-h2-qualifying.timer` → next fire `2026-11-01T00:07:00Z`, retry every 2 h until the sentinel exists |
+| Scheduled qualifying run | `counterproof-h2-qualifying.timer` — the `2026-11-01T00:07Z` fire completed the slot |
 
 ---
 
-## 1. ⛔ H2 QUALIFYING EVENT TRANSACTIONS — currently **none**
+## 1. ✅ H2 QUALIFYING EVENT TRANSACTION — exactly **one**
 
-None. Not one. Any statement of the form "Counterproof qualified" must read:
+The one qualifying purchase ran inside the window and is sealed. It spent once and settled under
+policy. The purchased answer carried no runnable block, so the semantic verdict is `INCONCLUSIVE`.
+No second qualifying payment has occurred; the sentinel blocks one in the same epoch.
 
-> **Not yet.** All live purchases so far are `VALIDATION` runs made on 2026-10-31 and labelled
-> `PRE_EVENT`. The qualifying purchase has not been executed.
+| Field | Value |
+|---|---|
+| Epoch | `h2-qualifying-1` |
+| Coordination / job | `coord-cf847643ea71044b` / `job-437fbb632bfb2ff5` |
+| UTC | created `2026-11-01T00:07:01Z` · submitted `00:07:42Z` · confirmed `00:07:54Z` |
+| Tx hash | `0xbb19208357f7da5b906dab1a2c3a366a5a834ddb480a51da98f7e20885cb6dfd` |
+| Block / confirmations | `12037311` / 2 (`DEPTH_2`, `CONFIRMED_UNDER_POLICY`) |
+| Amount | `10000` atomic test USDC |
+| Purchase id | `sha256:d754754d9b4c43dfc44b9c50dbff7d15defe7a38808bf560f75a28cfd9024770` |
+| Signal hash | `0x98bf74226b838362b7aaf3f912422944c54e63230481bac4dc4206830488a92a` |
+| Manifest self-hash | `4bf6d10ca6cdad64bda2c75c6c9419ecce90a26c36c6a0b6ee41533dc0c92725` |
+| Verdict | `INCONCLUSIVE` / `NO_EFFECT`; provenance warning `TELEGRAPH_INTENT_METADATA_DIVERGENCE` |
+| Evidence | `evidence/coordination/coord-cf847643ea71044b/` |
 
-What *is* ready: the timer is installed and armed; the sentinel gate is unit-tested (19 tests,
-cases A–G); the sentinel path is empty; the epoch's ledger slot is distinct
-(`slot-qualifying` vs the dry run's `slot-dry_run`); ceilings are in place; the wallet holds
-0.002 test USDC and needs one more mint, which the funding ladder performs autonomously.
+```bash
+counterproof verify-job evidence/coordination/coord-cf847643ea71044b   # 28 artifacts, findings: none
+```
 
-**The qualifying run must satisfy, at minimum:** completion `>= 2026-11-01T00:00:00Z`; a sealed
-evidence manifest; settlement `CONFIRMED` under policy; `purchase_count == 1`; run class
-`QUALIFYING`; epoch `h2-qualifying-1`. Anything less is archived to `state/history/` and does **not**
-consume the slot `[Repo: state/README.md]`.
+Full record: `H2_QUALIFYING_RUN.md`. Neutral metadata note: `TELEGRAPH_PROVENANCE_NOTE.md`.
+
+> `sha256sum -c hashes.sha256` reports `manifest.json: FAILED` in both the sealed bundle and the
+> dry-run bundle. That line is the manifest **self-hash**, computed without the field that stores it;
+> `verify-job` recomputes it the same way and passes. All 28 artifact lines verify, by construction.
 
 ---
 
-## 2. ✅ PRE_EVENT VALIDATION TRANSACTIONS (6) — do **not** count these as qualifying volume
+## 2. ⚠️ PRE_EVENT VALIDATION TRANSACTIONS (6) — do **not** count these as qualifying volume
 
 Purpose of these runs: de-risk the qualifying run a few hours before the window opened. All
 `purpose: VALIDATION`, all `event_window: PRE_EVENT`, all on 2026-10-31.
@@ -147,7 +160,12 @@ Verification, offline, no key, no network:
 ```bash
 counterproof verify-job <dir>          # recomputes every hash AND re-derives the verdict
 counterproof coordinate --reconcile <dir>
+counterproof provenance <dir> --signal <raw-signal-body> --check
 ```
+
+The last command models the two provider identifier namespaces and the five intent layers without
+writing into the sealed directory. It emits `TELEGRAPH_INTENT_METADATA_DIVERGENCE` as a non-fatal
+warning and reports sealed drift separately.
 
 ---
 
@@ -180,15 +198,17 @@ Expected verdicts: `positive → CONFIRMED / REJECT`; `negative → REJECTED / N
 
 ### 4. Committing test baseline
 ```bash
-.venv/bin/python -m pytest -ra            # 751 passed
+.venv/bin/python -m pytest -ra            # 806 passed
 .venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy
 ```
 
 ### 5. Re-verify a real testnet bundle (offline)
 ```bash
 .venv/bin/counterproof verify-job evidence/h2/20261031T130231Z-job-9e3df0319f89b75e
+.venv/bin/counterproof verify-job evidence/coordination/coord-cf847643ea71044b   # qualifying, 28 artifacts
 ```
-Expected: `17 artifacts checked · findings: none · exit 0`.
+Expected: `findings: none` and exit 0 for both. The dry run checks 17 artifacts; the qualifying
+bundle checks 28 and recomputes `INCONCLUSIVE`.
 
 ### 6. Unpaid dry run against the LIVE node
 ```bash
@@ -219,9 +239,10 @@ A same-epoch re-run does **not** re-spend. A deliberate repurchase needs a new e
 
 | Path | Size | Contents |
 |---|---|---|
-| `evidence/h2/` | 132 KiB | 1 dry-run bundle (17 artifacts) |
-| `evidence/coordination/` | 1.4 MiB | 7 sealed bundles + 2 partial (recovered later) + ledger |
-| `evidence/demo/` | 852 KiB | 4 sealed demo bundles (positive ×2, negative ×2) |
+| `evidence/h2/` | ~200 KiB | 2 dry-run bundles |
+| `evidence/coordination/` | ~1.4 MiB | 8 sealed bundles (4 pre-event validation, 3 dry runs, 1 qualifying) + 2 partial recovery dirs + ledger |
+| `evidence/coordination/coord-cf847643ea71044b-provenance/` | 8 KiB | additive provenance overlay: raw signal lookup, derived model, hashes (sealed bundle untouched) |
+| `evidence/demo/` | ~450 KiB | 2 sealed demo bundles (positive ×1, negative ×1), regenerated 2026-11-01 |
 | `evidence/ledger/payments.sqlite3` | 76 KiB | durable payment state (git-ignored) |
 | `docs/u3-evidence/` | 1.8 MiB | historical live-probe captures (raw headers, decoded challenges) |
 

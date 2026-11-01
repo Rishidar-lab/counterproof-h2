@@ -1,0 +1,72 @@
+{
+  "failed_reason": null,
+  "final_state": "EVIDENCE_FINALIZED",
+  "job_id": "job-6796108b77af8bbd",
+  "schema": "cp-job-transitions-v1",
+  "transitions": [
+    {
+      "at": "2026-10-31T22:37:02Z",
+      "from": null,
+      "reason": "job received",
+      "seq": 0,
+      "to": "RECEIVED"
+    },
+    {
+      "at": "2026-10-31T22:37:02Z",
+      "from": "RECEIVED",
+      "reason": "target, patch and registry frozen from commits",
+      "seq": 1,
+      "to": "NORMALIZED"
+    },
+    {
+      "at": "2026-10-31T22:37:02Z",
+      "from": "NORMALIZED",
+      "reason": "intent SECURITY_REVIEW_GENERAL selected from profile preference",
+      "seq": 2,
+      "to": "INTENT_SELECTED"
+    },
+    {
+      "at": "2026-10-31T22:37:02Z",
+      "from": "INTENT_SELECTED",
+      "reason": "discovery start",
+      "seq": 3,
+      "to": "DISCOVERY_STARTED"
+    },
+    {
+      "at": "2026-10-31T22:37:05Z",
+      "from": "DISCOVERY_STARTED",
+      "reason": "provider 5530 selected for SECURITY_REVIEW_GENERAL (mapper verity_intent_v1)",
+      "seq": 4,
+      "to": "PROVIDER_SELECTED"
+    },
+    {
+      "at": "2026-10-31T22:37:06Z",
+      "from": "PROVIDER_SELECTED",
+      "reason": "402 captured; quote present",
+      "seq": 5,
+      "to": "PAYMENT_REQUIRED"
+    },
+    {
+      "at": "2026-10-31T22:37:06Z",
+      "from": "PAYMENT_REQUIRED",
+      "reason": "EIP-3009 authorization signed and locally recovered (0xeA426bDBfA2f10f95E56199C0360eBF254285254)",
+      "seq": 6,
+      "to": "PAYMENT_AUTHORIZED"
+    },
+    {
+      "at": "2026-10-31T22:37:06Z",
+      "from": "PAYMENT_AUTHORIZED",
+      "reason": "dry run: quote validated and signed, nothing sent",
+      "seq": 7,
+      "to": "INCONCLUSIVE"
+    },
+    {
+      "at": "2026-10-31T22:37:06Z",
+      "from": "INCONCLUSIVE",
+      "reason": "evidence bundle sealed",
+      "seq": 8,
+      "to": "EVIDENCE_FINALIZED"
+    }
+  ],
+  "verdict": "INCONCLUSIVE"
+}

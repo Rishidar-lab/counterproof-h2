@@ -171,6 +171,31 @@ def compute_verdict(inputs: dict[str, Any]) -> VerdictResult:
                     "detail": f"required check {tool} errored; infrastructure failure is not patch evidence",
                 }
             )
+        elif required and status == "NOT_APPLICABLE":
+            # Fail closed: a *required* check that could not be applied (no suite
+            # detected) must not silently satisfy the policy. Previously every
+            # status other than FAIL/FAIL_PREEXISTING/ERROR passed, so a required
+            # pytest on a repo whose suite was not detected produced MERGE with the
+            # suite never run.
+            hold.append(
+                {
+                    "code": "REQUIRED_CHECK_NOT_APPLICABLE",
+                    "detail": f"required check {tool} could not be applied; the suite never ran",
+                }
+            )
+        elif required and status not in (
+            "PASS",
+            "FAIL",
+            "FAIL_PREEXISTING",
+            "ERROR",
+            "NOT_APPLICABLE",
+        ):
+            hold.append(
+                {
+                    "code": "REQUIRED_CHECK_UNKNOWN_STATUS",
+                    "detail": f"required check {tool} reports unrecognised status {status!r}",
+                }
+            )
 
     # ---- reproduced counterexamples
     for r in inputs["reproductions"]:

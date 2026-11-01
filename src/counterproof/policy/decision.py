@@ -266,6 +266,27 @@ def compute_decision(inputs: DecisionInputs) -> Decision:
             hold.append(_r("FAIL_PREEXISTING", f"check {c.tool} fails at base as well"))
         elif c.status == "ERROR" and c.required:
             hold.append(_r("REQUIRED_CHECK_ERROR", f"required check {c.tool} errored"))
+        elif c.required and c.status in ("NOT_APPLICABLE", "SKIPPED"):
+            hold.append(
+                _r(
+                    "REQUIRED_CHECK_NOT_DECISIVE",
+                    f"required check {c.tool} reports {c.status}; the suite never ran",
+                )
+            )
+        elif c.required and c.status not in (
+            "PASS",
+            "FAIL",
+            "FAIL_PREEXISTING",
+            "ERROR",
+            "NOT_APPLICABLE",
+            "SKIPPED",
+        ):
+            hold.append(
+                _r(
+                    "REQUIRED_CHECK_UNKNOWN_STATUS",
+                    f"required check {c.tool} reports unrecognised status {c.status!r}",
+                )
+            )
 
     # ---- 3. HOLD conditions
     if binding_failed:

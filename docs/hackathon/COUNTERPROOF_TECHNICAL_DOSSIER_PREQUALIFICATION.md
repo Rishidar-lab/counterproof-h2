@@ -6,18 +6,18 @@
 
 | | |
 |---|---|
-| **Document status** | **PRE-QUALIFICATION.** No purchase has yet been made inside the event window. Every testnet payment below is labelled `PRE_EVENT`. |
-| **Document date** | 2026-10-31 (machine clock; `date -u` cross-checked against an HTTP `Date` header during capture) |
+| **Document status** | **QUALIFYING RUN SEALED — source updated, PDF not yet regenerated.** The one qualifying event-window purchase has run and is frozen (`2026-11-01T00:07Z`, epoch `h2-qualifying-1`). All six earlier testnet payments remain labelled `PRE_EVENT`. |
+| **Document date** | 2026-10-31, with a qualifying-run addendum on 2026-11-01 (machine clock, UTC) |
 | **Repository** | `/home/parzival/counterproof` — branch `main`, **no git remote configured** |
-| **Commit inspected** | `691c1da242e5801d8f6661826d98740d8bb8d33b` |
-| **Follow-up commits from this audit** | `e258a2b` (this dossier and its assets) · `ed5c3f3` (documentation corrections, `AUDIT_FINDINGS.md`) |
+| **Commit inspected** | `691c1da242e5801d8f6661826d98740d8bb8d33b` (pre-event audit) · qualifying bundle sealed at `a43f54bb57b426dfedb10cd781e45a4ee67edf88` |
+| **Follow-up commits from this audit** | `e258a2b` (this dossier and its assets) · `ed5c3f3` (documentation corrections, `AUDIT_FINDINGS.md`) · qualifying-run documentation on 2026-11-01 |
 | **Working tree at audit start** | clean (`git status --short` empty) |
 | **Network** | Ethereum Sepolia (`eip155:11155111`), **testnet only** |
 | **Asset** | test USDC `0xcc194e1a843B658526D0D5C431f670028582Ae17` (6 decimals) |
 | **Product version** | `counterproof 0.2.0 (h2-2026; v1 spine phase 1)` |
-| **Test baseline** | 751 passed / 0 failed / 0 skipped |
+| **Test baseline** | 751 passed / 0 failed / 0 skipped at the audit baseline; 806 after the qualifying-run provenance + reviewer tests |
 | **Evidence root** | `evidence/h2/`, `evidence/coordination/`, `evidence/demo/` |
-| **Qualifying sentinel** | `ABSENT` — production path free |
+| **Qualifying sentinel** | **`PRESENT`** — epoch `h2-qualifying-1`, settlement `CONFIRMED`, one purchase |
 
 > **Read the labels.** `VERIFIED FACT` = re-checked in this audit against chain, code, or files.
 > `REPOSITORY-DERIVED` = asserted by repository artifacts. `EXPERIMENTAL RESULT` = produced by a real run.
@@ -48,7 +48,7 @@ CLAIM  ──▶ NORMALISE ──▶ TELEGRAPH ──▶ provider 5530 ──▶
                                                     RECONCILE ──▶ SEALED EVIDENCE
 ```
 
-**What is genuinely built.** A 23.4 kLOC Python system (108 source modules, 47 test modules) with:
+**What is genuinely built.** A ~25.3 kLOC Python system (112 source modules, 49 test modules) with:
 exact patch identity; a deterministic risk policy; a real Telegraph x402 `exact` client (discovery,
 402 parsing, EIP-3009 signing, one-shot paid transport); a durable SQLite payment ledger with
 at-most-once semantics and hash-linked events; a signed-and-recovered authorization validated against
@@ -64,10 +64,13 @@ without re-sending**. All six settlement transactions were independently re-fetc
 read-only Sepolia RPC during this audit: `status = 1`, correct token, exactly two logs
 (`AuthorizationUsed` + `Transfer`), 10 000 base units to the pinned payee.
 
-**What has *not* happened.** The purchase has never been made **inside the event window** — the
-window opened at `2026-11-01T00:00:00Z` and all six payments landed on 2026-10-31 while the machine
-clock still read `PRE_EVENT`. A one-shot systemd timer is armed for `00:07 UTC` and the qualifying
-sentinel path is empty. **That single missing run is the reason this dossier is not labelled final.**
+**What has since happened, inside the window.** One qualifying purchase ran at
+`2026-11-01T00:07Z` under epoch `h2-qualifying-1` (`coord-cf847643ea71044b`). It was paid once,
+settled under policy, and sealed; the sentinel now blocks a second purchase in the same epoch.
+**The transaction succeeded; the semantic verification did not.** The provider returned the same
+kind of non-executable static scan, so the independently computed verdict is `INCONCLUSIVE` and
+the result is `PARTIAL_AUTONOMY`. Full record: `H2_QUALIFYING_RUN.md`.
+**The qualifying evidence is now indexed; the PDF has not yet been regenerated.**
 
 **The honest headline finding.** Paid intelligence arrived, settlement confirmed — and *the answer
 was not executable*. The provider returned a static heuristic scan (`findings: []`,
@@ -270,16 +273,24 @@ intelligence"}`. `[Evidence: …/provider_action.json, kind: "NO_TEST"]`
 
 ### 7.5 Receipt claims are recorded, never assumed
 
-Two independent claim channels were decoded and preserved, including a *conflict between them*:
+Two independent claim channels were decoded and preserved. They differ in two dimensions, and the
+difference is now classified as **Intent/provenance metadata divergence** rather than a provider
+identity conflict:
 
-| Channel | Says |
-|---|---|
-| Response envelope | `miner_id: 5530`, `intent: SECURITY_REVIEW` |
-| `X-TELEGRAPH-RECEIPT` in the same response | `miner: 4831`, `intent: FACT_CHECK` |
+| Channel | Provider identifier | Intent |
+|---|---|---|
+| Response envelope | `miner_id: 5530` | `SECURITY_REVIEW` |
+| Stored Telegraph signal (`result.routing`) | `subnet_id: 5530` | `FACT_CHECK` |
+| `X-TELEGRAPH-RECEIPT` in the same response | `miner: 4831` | `FACT_CHECK` |
 
-The reconciliation records both, flags the conflict, and refuses to silently pick one. The executed
-miner matched the bound provider, so this is a *recorded conflict*, not a failure.
-`[Evidence: …/reconciliation.json]`
+`5530` and `4831` are modelled as **two identifier namespaces over one provider** (API/YAML routing
+id vs registration id), not as automatically conflicting values. Shared settlement bindings — same
+`tx_hash`, payer, amount and Telegraph intent — are what connect them. The intents stay in separate
+layers; `FACT_CHECK` is not normalised into `SECURITY_REVIEW`.
+
+The provenance layer emits one non-fatal warning, `TELEGRAPH_INTENT_METADATA_DIVERGENCE`. It does
+not touch settlement, the provider output, or the verdict. `[Evidence: …/reconciliation.json;
+docs/hackathon/TELEGRAPH_PROVENANCE_NOTE.md]`
 
 Telegraph's own docs explain why `tx_hash` alone is an unsafe reconciliation key — one facilitator
 transaction can carry several calls, measured by the protocol at 40 payments sharing 25 transactions.
@@ -650,7 +661,7 @@ needs a human, the experiment stops there and records it.
 | F1 | A zero-balance, code-less recipient costs ~10× gas. `eth_estimateGas` returned **207 391** (21 000 to a funded account), on two independent RPCs, so a "sensible" 30 000 cap produced an **out-of-gas revert**, not an error message. | reverted funding tx | use estimate × multiplier, bound by *affordability*, never by clamping down | estimate-vs-actual drift on other chains; `RESOURCE`/`IMPLEMENTATION` |
 | F2 | A lost HTTP response after release | 30 s read timeout | recover from chain state only, never re-send (**two independent signals**) | requires the token to expose `authorizationState`; bounded log scan is capped |
 | F3 | Confirmation ≠ inclusion; Sepolia's `finalized` tag lagged the receipt by ~68 blocks (≈13.6 min) | sealed run could only say `PENDING` | name the policy (`DEPTH_2`) in the record; `--reobserve` produces a **late revision** | finality semantics are chain-specific |
-| F4 | Receipt metadata disagreed with the response envelope (`miner 4831 / FACT_CHECK` vs `5530 / SECURITY_REVIEW`) | reconciliation | record both, flag the conflict, refuse to pick silently | a receipt is a claim, not an attestation |
+| F4 | Receipt metadata disagreed with the response envelope (`miner 4831 / FACT_CHECK` vs `5530 / SECURITY_REVIEW`) | reconciliation + provenance layer | model two identifier namespaces, keep five intent layers separate, emit the non-fatal `TELEGRAPH_INTENT_METADATA_DIVERGENCE` warning, refuse to pick silently | a receipt is a claim, not an attestation |
 | F5 | Paid intelligence was semantically unusable (static heuristic scan, no runnable block) | extractor returned `NO_TEST` | verdict `INCONCLUSIVE`, result `PARTIAL_AUTONOMY` | see §19 — this is the headline |
 | F6 | Public faucet is captcha-gated | probe, twice | route around via a configured sponsor; keep the faucet boundary on the record | sponsor key must itself be funded once |
 
@@ -998,21 +1009,24 @@ consistency is not authenticity.
 
 ## 26. Season II evidence — what is qualifying and what is not
 
-**This section is the reason the dossier is pre-qualification.**
+**This section is the qualifying ledger.**
 
 | | Status |
 |---|---|
-| **Qualifying purchase inside 2026-11-01…2026-12-01** | **NOT YET EXECUTED** |
+| **Qualifying purchase inside 2026-11-01…2026-12-01** | **EXECUTED AND SEALED** — `2026-11-01T00:07Z`, epoch `h2-qualifying-1`, exactly one purchase, settlement `CONFIRMED` |
+| Qualifying evidence | `evidence/coordination/coord-cf847643ea71044b/` — 28 artifacts, `verify-job` exit 0 |
+| Qualifying verdict | `INCONCLUSIVE` about the purchased intelligence; patch effect `NO_EFFECT` |
+| Qualifying provenance warning | `TELEGRAPH_INTENT_METADATA_DIVERGENCE` — non-fatal; see `TELEGRAPH_PROVENANCE_NOTE.md` |
 | Pre-event dry run bundle | `evidence/h2/20261031T130231Z-job-9e3df0319f89b75e` — `PRE_EVENT`, `DRY_RUN`, 17 artifacts, `verify-job` exit 0 |
 | Pre-event live purchases (`VALIDATION` ×6) | 2026-10-31T16:54Z…17:12Z, all `PRE_EVENT`, deliberately run *before* the window to de-risk the qualifying run |
-| Qualifying sentinel | `ABSENT`. `state/history/pre_event_validation-20261031T172356Z.json` preserved. |
-| Scheduled run | `counterproof-h2-qualifying.timer`, `OnCalendar=*-*-* 00:07:00 UTC`, `Persistent=true`, retry `OnUnitInactiveSec=2h`, next fire **2026-11-01T00:07Z** |
-| Spend ceilings that will apply | 0.01 USDC per call, 0.10 USDC per epoch, one release per epoch |
-| Wallet at audit | `0xeA426bDBfA2f10f95E56199C0360eBF254285254`, 0.002 test USDC, 0 ETH, nonce 0 |
+| Qualifying sentinel | **`PRESENT`** (`state/h2_coordination_complete.json`); additional purchases in the same epoch are `BLOCKED` |
+| Scheduled run | `counterproof-h2-qualifying.timer`, `OnCalendar=*-*-* 00:07:00 UTC`, `Persistent=true`, retry `OnUnitInactiveSec=2h`; the smoke-test fire completed the slot |
+| Spend actually released | 10 000 atomic (0.01 test USDC), one release; ceiling 0.10 USDC per epoch |
+| Wallet at audit | `0xeA426bDBfA2f10f95E56199C0360eBF254285254`, 0 ETH; buyer never submits a transaction |
 
-The six pre-event payments must **not** be counted as qualifying volume. Note also that the
-event-window run will use slot id `slot-qualifying`, distinct from the dry run's `slot-dry_run`, and
-will add a second 10 000-atomic reservation inside the same epoch — well under the 100 000 cap.
+The six pre-event payments must **not** be counted as qualifying volume. The qualifying run used
+slot id `slot-qualifying`, distinct from the dry run's `slot-dry_run`, and added one 10 000-atomic
+reservation inside its own epoch — well under the 100 000 cap.
 
 `H2_EVIDENCE_INDEX.md` holds the per-transaction appendix, split visually and unmistakably between
 `PRE_EVENT VALIDATION` and `H2 QUALIFYING EVENT TRANSACTIONS`.
@@ -1078,7 +1092,7 @@ separately in `CLAIM_EVIDENCE_MATRIX.md` §6.
 
 | Criterion | Max | Est. | Evidence (real) | Gap | Highest-value fix |
 |---|---|---|---|---|---|
-| Technical quality and mainnet readiness | 35 | **26** | 751 tests, strict mypy, adversarial tamper/isolation tests, real ledger, observer, reconciler; mainnet gap table written honestly | **no qualifying event-window purchase**; concurrency and escrow unproven; no audit | run the qualifying purchase, then one *second* provider |
+| Technical quality and mainnet readiness | 35 | **26** | 751 tests, strict mypy, adversarial tamper/isolation tests, real ledger, observer, reconciler; mainnet gap table written honestly | qualifying purchase **done 2026-11-01T00:07:54Z**; concurrency and escrow unproven; no audit | run the qualifying purchase, then one *second* provider |
 | Commercial viability | 30 | **19** | buyer named, problem sharp, workflow returned as CI exit codes, cost line observed | no users, no retention, no pricing validation | one real third-party trial of `verify-job` on an outside repo |
 | Real independent adoption and retention | 15 | **5** | all evidence is first-party; **zero** third-party use | nothing external yet | get one outside repository gated once |
 | Quality of Telegraph integration and use | 10 | **9** | live discovery, live 402, signed EIP-3009, one paid submission, receipt claims, settlement observation, real provider, real intent, spend ceilings | one provider; `escrow` unused; `signal_hash` not re-derived | add a second provider to the HIGH tier |
@@ -1164,8 +1178,9 @@ stranger which one it got.
 
 ## Appendix A — H2 transactions
 
-See `H2_EVIDENCE_INDEX.md`. Summary: **6 pre-event validation transactions**, **0 qualifying
-event-window transactions** at the time of writing.
+See `H2_EVIDENCE_INDEX.md`. Summary: **6 pre-event validation transactions** and **1 qualifying
+event-window transaction** (`coord-cf847643ea71044b`, `2026-11-01T00:07Z`, settlement `CONFIRMED`,
+verdict `INCONCLUSIVE`). Detailed record: `H2_QUALIFYING_RUN.md`.
 
 ## Appendix B — Reproduction
 
@@ -1186,12 +1201,12 @@ claims marked `NOT YET DEMONSTRATED`).
 | **total** | **47** | **751** | **751 passed / 0 failed / 0 skipped in 249.25 s** (247.64 s on a re-run at `c5bab5e`) |
 
 Static gates: `ruff check .` → clean; `ruff format --check .` → 169 files already formatted;
-`mypy` (strict) → success, 109 source files. CI runs lint, format, typecheck, unit, integration,
+`mypy` (strict) → success, 113 source files. CI runs lint, format, typecheck, unit, integration,
 adversarial, plus an end-to-end demo gate that must `REJECT`.
 
 What the count means: 612 unit tests are fast, pure, and mostly single-behaviour; 78 integration tests
 are the ones that matter for the claims here (real git repos, real sandbox backends, real ledger,
-offline end-to-end); 61 adversarial tests are tamper, sandbox-isolation and malicious-miner cases.
+offline end-to-end); 79 adversarial tests are tamper, sandbox-isolation and malicious-miner cases.
 **The count is not coverage.** There is no coverage gate, `shannon/`-style 100 % thresholds, or
 mutation testing. `doctor` additionally asserts live-telegraph reachability, but is not in the suite.
 

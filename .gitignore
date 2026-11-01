@@ -32,6 +32,12 @@ benchmark/runs/
 !.env.example
 *.key
 wallet*.json
+# ...but `wallet_state_*.json` inside an evidence bundle is a sealed manifest
+# artifact, not a keystore: it holds only public chain reads (address, balances,
+# nonce, `holds_key: false`, `read_only: true`). Excluding them made a clean clone
+# fail `counterproof verify-job` with `[TAMPER] missing artifact`, on the very
+# bundles a reviewer is asked to check.
+!evidence/**/wallet_state_*.json
 
 # Counterproof local run state (evidence/h2 and evidence/demo ARE committed)
 evidence/jobs/

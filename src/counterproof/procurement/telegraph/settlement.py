@@ -8,8 +8,9 @@ Settlement is established only by ALL of:
 
 1. the RPC reports the profile's chain id;
 2. the receipt exists, has ``status == 1`` and a canonical block hash;
-3. that block is at or below the RPC's ``finalized`` head (matched by hash, not
-   only by height);
+3. that block is at or below the RPC's ``finalized`` head. The comparison is by
+   **height**; the receipt's block hash is recorded as evidence but is not
+   ancestry-checked against the finalized head;
 4. the transaction contains, emitted by the **pinned token**:
    ``AuthorizationUsed(authorizer, nonce)`` AND
    ``Transfer(from=authorizer, to=payee, value=amount)``;

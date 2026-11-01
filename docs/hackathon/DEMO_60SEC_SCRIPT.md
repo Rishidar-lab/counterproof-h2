@@ -22,8 +22,8 @@ No secrets on screen. `evidence/demo/` already populated from a prior run.
 | 0:20–0:30 | Cut to the **spend panel** (`SPEND_PANEL_SPEC.md` State A). Hold on the boundary rows. | "The boundary is enforced *before* any signature exists: one cent per call, ten cents per epoch, pinned chain, token, payee, domain, amount." |
 | 0:30–0:38 | Back to the terminal: the `positive` case result. Highlight `CONFIRMED` and `patch effect: REJECT`. | "The provider's words decide *what gets executed*. They never decide *what is true*. Base passes three times, head fails three times, in a sandbox with no network." |
 | 0:38–0:45 | The `negative` case result: highlight provider `verdict: "Secure"`, `confidence: 0.9`, then `REJECTED`, `NO_EFFECT`. | "Here the provider said *Secure* with ninety percent confidence. It didn't reproduce — so it was **thrown away**, not forwarded." |
-| 0:45–0:53 | `counterproof verify-job evidence/demo/positive/*-job-*` → `findings: none`. Then show one real Sepolia tx link. | "Everything is sealed and content-addressed. A stranger recomputes every hash and re-derives the verdict offline — no network, no key, no trust in us." |
-| 0:53–1:00 | End card: **6 real testnet payments · 0 duplicates · 1 provider · next: the event-window run**. | "Six real testnet purchases, zero duplicates, two recovered from chain state without ever re-sending. Telegraph is the market. Counterproof is the proof." |
+| 0:45–0:53 | `counterproof verify-job evidence/coordination/coord-cf847643ea71044b` → **28 artifacts, findings: none, INCONCLUSIVE recomputes**. Then one real Sepolia tx link (`0xbb1920…`). | "The H2 qualifying run: payment settled, answer delivered, evidence sealed. A stranger recomputes every hash and re-derives the verdict offline — no network, no key, no trust in us." |
+| 0:53–1:00 | End card: **7 real testnet payments · 0 duplicates · INCONCLUSIVE is the result**. | "Seven real testnet purchases, zero duplicates, two recovered from chain state without re-sending. Telegraph is the market. Counterproof is the gate." |
 
 ---
 
@@ -37,7 +37,7 @@ If a viewer remembers one sentence, this is it. Do not paraphrase it into someth
 
 1. The patch and the fact that the repo's own suite passes on **both** sides.
 2. The spend boundary with real ceiling numbers.
-3. A reproduced `CONFIRMED` **and** a repudiated `REJECTED`.
+3. A reproduced `CONFIRMED`, a repudiated `REJECTED`, and the real H2 `INCONCLUSIVE`.
 4. `verify-job` exiting clean.
 5. One clickable Sepolia transaction.
 
@@ -67,5 +67,6 @@ If a viewer remembers one sentence, this is it. Do not paraphrase it into someth
 > thrown away, not forwarded.
 >
 > Everything is sealed and content-addressed; a stranger recomputes every hash and re-derives the
-> verdict offline. Six real testnet purchases, zero duplicates, two recovered from chain state without
-> ever re-sending. Telegraph is the market. Counterproof is the proof.
+> verdict offline. In the H2 qualifying run the payment settled and the answer still came back
+> INCONCLUSIVE, because the provider returned no runnable test. That is the gate working. Seven real
+> testnet purchases, zero duplicates. Telegraph is the market. Counterproof is the gate.
