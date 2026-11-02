@@ -14,7 +14,7 @@
 | **Network** | Ethereum Sepolia (`eip155:11155111`) — **testnet only** |
 | **Asset** | test USDC `0xcc194e1a843B658526D0D5C431f670028582Ae17` (6 decimals) |
 | **Product version** | `counterproof 0.2.0 (h2-2026)` |
-| **Test baseline** | **818 collected: 801 passed / 0 failed / 17 skipped** (bubblewrap-backend only) |
+| **Test baseline** | **840 collected: 840 passed / 0 failed / 0 skipped** (both sandbox backends available); 801 passed / 17 skipped where `bwrap` cannot create unprivileged user namespaces |
 | **H2 signal hash** | `0x98bf74226b838362b7aaf3f912422944c54e63230481bac4dc4206830488a92a` |
 | **H2 manifest SHA-256** | `4bf6d10ca6cdad64bda2c75c6c9419ecce90a26c36c6a0b6ee41533dc0c92725` |
 | **H2 payment** | `CONFIRMED_UNDER_POLICY` — block `12037311`, 2 confirmations |
@@ -1320,13 +1320,13 @@ exact paths and commands.
 
 | Suite | Files | Tests | Result |
 |---|---|---|---|
-| `tests/unit` | 35 | 649 | pass |
+| `tests/unit` | 36 | 671 | pass |
 | `tests/integration` | 9 | 78 | pass (7 bubblewrap-only skips) |
 | `tests/adversarial` | 6 | 91 | pass (10 bubblewrap-only skips) |
-| **total** | **50** | **818** | **801 passed / 0 failed / 17 skipped** |
+| **total** | **51** | **840** | **840 passed / 0 failed / 0 skipped** (801 / 17 where `bwrap` is unusable) |
 
-Static gates: `ruff check .` → clean; `ruff format --check .` → 179 files already formatted;
-`mypy` (strict) → success, 114 source files. CI runs lint, format, typecheck, unit, integration,
+Static gates: `ruff check .` → clean; `ruff format --check .` → 181 files already formatted;
+`mypy` (strict) → success, 115 source files. CI runs lint, format, typecheck, unit, integration,
 adversarial, plus an end-to-end demo gate that must `REJECT`.
 
 What the count means: 626 unit tests are fast, pure and mostly single-behaviour; 78 integration tests

@@ -91,7 +91,7 @@ Counterproof is **not** forwarding a paid answer.
 | Endpoint | `https://devnode.telegraphprotocol.com/engine/v1/ask/5530` → HTTP `402`, then one HTTP `200` |
 | Provider | Telegraph Verity Intelligence — routing id `5530`, registration id `4831` |
 | Authorization | EIP-3009, signed locally, recovered locally, `authorizationState = true` read back on-chain by an observer that is **not** the submitter |
-| At-most-once | attempt marker committed before the socket write; repeated epoch does not re-spend |
+| At-most-once | attempt marker committed before the socket write; repeated epoch does not re-spend — and **demonstrated unattended: 18 timer firings with real purchasing enabled, 18 blocked before signing, 0 spend, 0 failures** ([`docs/hackathon/TIMER_AT_MOST_ONCE_EVIDENCE.md`](docs/hackathon/TIMER_AT_MOST_ONCE_EVIDENCE.md)) |
 | Submission count | exactly one — the sealed bundle records `one_submission_only` |
 
 The discovery, the priced challenge, the payment path and the settlement are all
@@ -138,6 +138,38 @@ which is why the documented `sha256sum -c` reports exactly one `FAILED` line
 What hashing does and does not prove: it is **tamper-evident** (edits are
 detected, internal consistency holds). It is not tamper-*proof* and it does not
 prove that execution happened.
+
+### …and one check that is deliberately *not* offline
+
+Offline recomputation proves the bundle is internally consistent. It cannot, by
+construction, tell a real settlement from a self-consistent fabrication — both are
+only bytes in the bundle. So the project's own standard ("a claim is not evidence
+until it is reproduced against something the claimant does not control") is applied
+to Counterproof's own payment claim:
+
+```bash
+make verify-onchain      # read-only: eth_chainId, eth_getTransactionReceipt, eth_getBlockByNumber
+```
+
+Measured 2026-11-02T13:04Z → **`INDEPENDENTLY_CONFIRMED`, exit 0**. Every field the
+bundle asserts — block `12037311`, that block's hash, log indexes `25`/`26`, amount
+`10000` atomic, authorizer, payee and token — was reproduced from a public Sepolia
+endpoint. The capture-time observation used `depth_2_confirmations`; the re-check
+satisfied the **stricter** `finalized_head` rule at 10 940 confirmations. It is
+still `CONFIRMED_UNDER_POLICY`, **not** "irreversible".
+
+All **eight** transaction hashes published across the judge documents (the
+qualifying settlement, the six validation settlements and the two funding
+transactions) were independently confirmed to exist at exactly their claimed block
+numbers with receipt status `1`.
+
+Exit codes matter here, and `UNVERIFIED` is not a failure: a public endpoint that
+does not serve a historical receipt answers `result: null`, which looks exactly
+like a transaction that never existed. The pinned endpoint did that on 4 of 5
+attempts (see [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) §7.3), so the check retries
+and falls through a list of endpoints, and reports `UNVERIFIED` (exit 3) rather than
+`MISMATCH` when nothing could answer — a flaky endpoint must never be able to make a
+true claim look refuted. Only a *served* receipt that disagrees exits 1.
 
 ## 6. Exact live evidence, in one place
 

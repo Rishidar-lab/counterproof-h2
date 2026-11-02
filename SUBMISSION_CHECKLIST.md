@@ -14,10 +14,14 @@ been performed. No new payment, no signing, no broadcast has happened in this pa
 | 3 | Live qualifying evidence intact | `counterproof verify-job evidence/coordination/coord-cf847643ea71044b` → 28 artifacts, findings none |
 | 4 | Provenance overlay clean | `counterproof provenance … --check` → sealed drift none |
 | 5 | Evidence package + manifest | `docs/hackathon/SUBMISSION_EVIDENCE.md`, `EVIDENCE_MANIFEST.sha256` (90 entries, `--check` OK) |
-| 6 | Test/lint/type baseline | 801 passed / 0 failed / 17 skipped (bubblewrap needs unprivileged userns); `ruff check` clean; `ruff format --check` clean; `mypy --strict` clean |
+| 6 | Test/lint/type baseline | **840 passed / 0 failed / 0 skipped** in 251 s where both sandbox backends are available (this host); 801 passed / 17 skipped where `bwrap` cannot create unprivileged user namespaces — same 840 collected either way, see [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) §7.4. `ruff check` clean; `ruff format --check` clean; `mypy --strict` clean |
 | 6b | One-command judge path | `./scripts/judge_demo.sh` → `JUDGE DEMO: PASS` (RUN/CHECK/INSPECT/BREAK/REPRODUCE, no money) |
 | 6c | Break-it is tested, not just scripted | `tests/adversarial/test_break_it_gate.py` (12 cases, all fail-closed) |
-| 7 | Offline replay of both outcomes | `./scripts/demo.sh` → CONFIRMED/REJECT and REJECTED/NO_EFFECT, both verified |
+| 6d | **Settlement independently re-checked on chain** | `make verify-onchain` → `INDEPENDENTLY_CONFIRMED`, exit 0; every claimed field reproduced from a public Sepolia endpoint, under the stricter `finalized_head` rule at 10 940 confirmations (measured 2026-11-02T13:04Z) |
+| 6e | All published tx hashes exist on chain | 8 / 8 confirmed at exactly their claimed blocks, receipt status `1` (qualifying + 6 validation + 2 funding) |
+| 6g | At-most-once proven unattended, not just unit-tested | 18 systemd firings with `COUNTERPROOF_ENABLE_REAL_PURCHASE=true`, 18 × `BLOCKED — nothing signed, nothing spent`, 0 failures, 0 new ledger rows — [`docs/hackathon/TIMER_AT_MOST_ONCE_EVIDENCE.md`](docs/hackathon/TIMER_AT_MOST_ONCE_EVIDENCE.md) + raw journal |
+| 6f | Environment and nondeterminism documented | [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) — measured env, offline/online split, every known nondeterminism with its cause |
+| 7 | Offline replay of both outcomes | `./scripts/demo.sh <dir>` → CONFIRMED/REJECT and REJECTED/NO_EFFECT, both verified |
 | 8 | Submission prose | `SUBMISSION_COPY.md` |
 | 9 | Judge dossier | `JUDGE_DOSSIER.md` |
 | 10 | Stale-claim audit applied | `docs/hackathon/STALE_CLAIM_SWEEP.md`; 61 corrections landed |
@@ -49,6 +53,7 @@ Expected: no failures, `findings: none`, 90 × `OK`, `qualifying slot: CONSUMED`
 | 4 | Optional: one more live purchase | the epoch is consumed, so it needs a new epoch or a fresh wallet | not needed for the demo |
 | 5 | Optional: second provider for diversity | needs a new paid run | not needed; honesty requires calling the sample small either way |
 | 6 | Publish the judge page | could be opened from `file://` or hosted | hosting is optional; the page is offline-safe |
+| 7 | **Leave or disable the armed timer** | `counterproof-h2-qualifying.timer` is still live and re-fires every 2 h with `COUNTERPROOF_ENABLE_REAL_PURCHASE=true`. It has spent nothing in 18 firings because the epoch sentinel blocks it, but it is a standing authorisation and only a human should decide | left armed, exactly as found. `systemctl --user disable --now counterproof-h2-qualifying.timer` stops it |
 
 ## D. Do NOT do in the submission pass
 

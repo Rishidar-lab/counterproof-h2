@@ -93,6 +93,17 @@ It performs exactly ONE purchase (≈0.01 test USDC, real cost ≈ $0), uses the
 purchased intelligence for a real local verification, and seals an evidence bundle.
 Note that only a run **on or after 2026-11-01T00:00Z** is event-window evidence.
 
+> **Still armed, and worth a conscious decision (2026-11-02).** The timer below is
+> *not* spent: `Type=oneshot` describes the service, while
+> `OnUnitInactiveSec=2h` re-fires it every two hours indefinitely, with
+> `COUNTERPROOF_ENABLE_REAL_PURCHASE=true` baked into the unit. It has fired **18
+> times unattended and spent nothing** — the epoch sentinel blocked every one before
+> signing — which is now the strongest at-most-once evidence in the repository
+> ([`docs/hackathon/TIMER_AT_MOST_ONCE_EVIDENCE.md`](docs/hackathon/TIMER_AT_MOST_ONCE_EVIDENCE.md)).
+> It stays safe only while `state/h2_coordination_complete.json` exists and the
+> unit's epoch is unchanged. To stop it:
+> `systemctl --user disable --now counterproof-h2-qualifying.timer`.
+
 There is also an armed one-shot systemd timer
 (`counterproof-h2-qualifying.timer`, `00:07 UTC`) which performs a *coordination*
 qualifying purchase once the window is open. It writes the qualifying sentinel; a

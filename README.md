@@ -56,6 +56,7 @@ counterproof doctor                                   # what is usable right now
 ./scripts/h2_run.sh                                   # dry run against the LIVE node
 ./scripts/h2_run.sh --live                            # ONE bounded testnet purchase
 counterproof verify-job evidence/h2/<dir>             # offline: recompute hashes + verdict
+make verify-onchain                                   # re-check the sealed settlement against public RPCs
 counterproof ledger                                   # durable payment state
 counterproof coordinate --purpose VALIDATION --live …  # the coordination experiment (below)
 ```
@@ -80,6 +81,7 @@ locally reproduced contradiction can move anything, and only a reproduced
 * [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md) — spend guards, idempotency, secret handling
 * [docs/EVIDENCE_FORMAT.md](docs/EVIDENCE_FORMAT.md) — bundle layout and what `verify-job` checks
 * [docs/DEMO.md](docs/DEMO.md) — a reviewer's five minutes
+* [REPRODUCIBILITY.md](REPRODUCIBILITY.md) — exact environment, measured results, and every known source of nondeterminism
 * [docs/LIMITATIONS.md](docs/LIMITATIONS.md) — everything this does *not* claim
 
 ---

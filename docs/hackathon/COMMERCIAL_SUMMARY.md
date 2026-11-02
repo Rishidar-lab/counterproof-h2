@@ -98,7 +98,7 @@ uv pip install --python .venv/bin/python -e '.[dev]'
 bash sandbox_assets/provision.sh          # one-time; needs network
 ./scripts/demo.sh                         # CONFIRMED/REJECT and REJECTED/NO_EFFECT
 .venv/bin/counterproof verify-job evidence/demo/positive/*-job-*   # exit 0 = intact
-.venv/bin/python -m pytest -ra            # 801 passed, 17 skipped (bubblewrap), 0 failed
+.venv/bin/python -m pytest -ra            # 840 passed, 0 failed (17 skip only where bwrap is unusable)
 ```
 
 **Re-verify the real qualifying bundle offline:**

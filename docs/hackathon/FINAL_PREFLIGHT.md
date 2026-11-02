@@ -8,6 +8,21 @@
 
 ---
 
+## Re-measured 2026-11-02 — READY TO SUBMIT: YES (unchanged)
+
+Re-run after the post-freeze additions (on-chain re-check + 22 tests + new
+reproducibility docs): `pytest -ra` → **840 passed / 0 failed / 0 skipped** in
+251.01 s; `ruff check`, `ruff format --check` and strict `mypy` clean; 12/12 sealed
+bundles re-verify; 90-entry manifest OK; `judge_demo.sh` → `JUDGE DEMO: PASS`;
+`make verify-onchain` → **`INDEPENDENTLY_CONFIRMED`**. Full record and the four
+claim corrections: [`RELEASE_FREEZE.md`](RELEASE_FREEZE.md) "Amendment — 2026-11-02"
+and [`REPRODUCIBILITY.md`](../../REPRODUCIBILITY.md).
+
+The verdict below was measured at the frozen commit `8af91fe` and is retained as
+written.
+
+---
+
 ## READY TO SUBMIT: YES
 
 The repository itself proves it: `pytest -ra` → **801 passed / 0 failed / 17

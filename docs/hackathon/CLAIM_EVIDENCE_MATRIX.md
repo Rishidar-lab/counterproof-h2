@@ -129,7 +129,7 @@ re-run, only its artifacts checked.
 
 | # | Claim | Evidence | Repro | Conf |
 |---|---|---|---|---|
-| 8.1 | **818 collected / 801 passed / 0 failed / 17 skipped** (bubblewrap-backend only) | `pytest -ra` run after the qualifying-run provenance, reviewer and break-it tests | local | A |
+| 8.1 | **840 collected / 840 passed / 0 failed / 0 skipped** where both sandbox backends are available; 801 passed / 17 skipped (bubblewrap-backend only) where `bwrap` cannot create unprivileged user namespaces — `REPRODUCIBILITY.md` §7.4 | `pytest -ra`, measured 2026-11-02T13:05:13Z→13:09:24Z, 251.01 s | local | A |
 | 8.2 | Split: 649 unit, 78 integration, 91 adversarial | `--collect-only` per suite | local | A |
 | 8.3 | `ruff check` clean; `ruff format --check` 177 files; `mypy --strict` clean (113 files) | commands run in this audit | local | A |
 | 8.4 | CI runs lint, format, typecheck, three suites, and an e2e gate that must `REJECT` | workflow file | local | A |

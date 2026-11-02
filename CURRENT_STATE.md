@@ -48,7 +48,7 @@ REJECT, with the exact deterministic rule.
 | `evidence/coordination/coord-cf847643ea71044b-provenance` | additive provenance overlay (free read-only signal lookup) | hash-listed, `--check` clean |
 | `evidence/coordination/coord-*` (10 more) | six real PRE_EVENT testnet payments + a gate-closed boundary run + 3 recovery attempts | sealed |
 | `evidence/h2/20261031T130231Z-…`, `…T223702Z-…` | H2 dry-run bundles (no payment) | sealed |
-| `evidence/demo/{positive,negative}/20261101T1527*` | offline replay bundles: reproduced contradiction vs unreproduced claim | sealed, regenerable, job ids deterministic |
+| `evidence/demo/{positive,negative}/20261101T1527*` | offline replay bundles: reproduced contradiction vs unreproduced claim | sealed, regenerable; **job ids are not stable across runs** — see the correction below |
 | `state/h2_coordination_complete.json` | qualifying sentinel | present, `settlement CONFIRMED` |
 | `evidence/ledger/payments.sqlite3` | durable payment ledger | epoch `h2-qualifying-1` reserved=consumed=10000, one `SETTLED` row, event chain ok |
 
@@ -115,3 +115,27 @@ F11, F13, F14, F16–F19).
 
 Items 1–7 are addressed in this pass; see `CHANGES_THIS_PASS.md` and the final
 report.
+
+---
+
+## 9. Correction (2026-11-02, measured in a later pass)
+
+§3 above said the demo bundles' "job ids [are] deterministic". That is true of the
+function and **false of a demo run**. `deterministic_job_id()`
+(`src/counterproof/job/schema.py`) is a pure function of (repository id, base SHA,
+head SHA, claim, input type, intent preference, profile hash, acquisition epoch) —
+but the demo rebuilds its fixture repository every run and
+`fixtures/make_demo_repo.py::_commit` pins `user.name`/`user.email` and *not*
+`GIT_AUTHOR_DATE`/`GIT_COMMITTER_DATE`, so the base/head SHAs change, and with them
+the job id and the bundle directory name.
+
+Measured: committed `positive/…-job-3283bf60c75f42ae` vs a fresh run's
+`positive/…-job-c6749b43a9696d4b`. Everything the demo actually claims **is**
+reproducible: both verdicts, 30 artifacts per bundle, `verify-job` clean on both.
+
+Full statement, with the other three nondeterminism sources and why pinning the
+dates is not a one-line fix: `REPRODUCIBILITY.md` §7 and `POST_HACKATHON.md` §1.
+
+The §5 validation table above remains the measurement of *that* pass. The current
+baseline is 840 passed / 0 failed / 0 skipped; see
+`docs/hackathon/RELEASE_FREEZE.md` "Amendment — 2026-11-02".

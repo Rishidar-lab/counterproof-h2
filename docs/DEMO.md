@@ -27,8 +27,15 @@ downstream (state machine, ledger, EIP-3009 signing with a throwaway key, sandbo
 execution, evidence sealing, verdict recomputation) is real.
 
 ```bash
-./scripts/demo.sh                 # writes evidence/demo/
+./scripts/demo.sh /tmp/cp-demo    # writes the bundles under the directory you name
+./scripts/demo.sh                 # no argument -> writes into evidence/demo/
 ```
+
+With no argument it writes into `evidence/demo/`, which is **tracked**, and it adds
+a new timestamped bundle per run rather than replacing one — so pass a directory if
+you want the working tree to stay clean. The bundle directory name and job id
+change every run; the verdicts do not. `REPRODUCIBILITY.md` §7.2 gives the exact
+cause (the fixture repository is rebuilt with unpinned commit dates).
 
 It runs two cases against the same planted regression:
 

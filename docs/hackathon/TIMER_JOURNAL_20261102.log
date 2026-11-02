@@ -1,0 +1,162 @@
+2026-11-01T07:37:59+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-01T07:37:59+05:30 CYPHERDOME h2_autonomous_coordination.sh[2979362]: == counterproof autonomous coordination (live) ==
+2026-11-01T07:38:00+05:30 CYPHERDOME h2_autonomous_coordination.sh[2979365]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T07:38:00+05:30 CYPHERDOME h2_autonomous_coordination.sh[2979365]: event window : IN_EVENT_WINDOW
+2026-11-01T07:38:00+05:30 CYPHERDOME h2_autonomous_coordination.sh[2979365]: qualifying   : PRESENT
+2026-11-01T07:38:00+05:30 CYPHERDOME h2_autonomous_coordination.sh[2979686]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T07:38:00+05:30 CYPHERDOME h2_autonomous_coordination.sh[2979686]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-01T07:38:00+05:30 CYPHERDOME h2_autonomous_coordination.sh[2979362]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-01T07:38:00+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-01T09:38:04+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-01T09:38:04+05:30 CYPHERDOME h2_autonomous_coordination.sh[3919412]: == counterproof autonomous coordination (live) ==
+2026-11-01T09:38:05+05:30 CYPHERDOME h2_autonomous_coordination.sh[3919416]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T09:38:05+05:30 CYPHERDOME h2_autonomous_coordination.sh[3919416]: event window : IN_EVENT_WINDOW
+2026-11-01T09:38:05+05:30 CYPHERDOME h2_autonomous_coordination.sh[3919416]: qualifying   : PRESENT
+2026-11-01T09:38:05+05:30 CYPHERDOME h2_autonomous_coordination.sh[3919417]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T09:38:05+05:30 CYPHERDOME h2_autonomous_coordination.sh[3919417]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-01T09:38:05+05:30 CYPHERDOME h2_autonomous_coordination.sh[3919412]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-01T09:38:05+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-01T11:38:11+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-01T11:38:11+05:30 CYPHERDOME h2_autonomous_coordination.sh[565520]: == counterproof autonomous coordination (live) ==
+2026-11-01T11:38:12+05:30 CYPHERDOME h2_autonomous_coordination.sh[565533]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T11:38:12+05:30 CYPHERDOME h2_autonomous_coordination.sh[565533]: event window : IN_EVENT_WINDOW
+2026-11-01T11:38:12+05:30 CYPHERDOME h2_autonomous_coordination.sh[565533]: qualifying   : PRESENT
+2026-11-01T11:38:12+05:30 CYPHERDOME h2_autonomous_coordination.sh[565692]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T11:38:12+05:30 CYPHERDOME h2_autonomous_coordination.sh[565692]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-01T11:38:12+05:30 CYPHERDOME h2_autonomous_coordination.sh[565520]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-01T11:38:12+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-01T13:38:14+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-01T13:38:14+05:30 CYPHERDOME h2_autonomous_coordination.sh[1495158]: == counterproof autonomous coordination (live) ==
+2026-11-01T13:38:14+05:30 CYPHERDOME h2_autonomous_coordination.sh[1495161]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T13:38:14+05:30 CYPHERDOME h2_autonomous_coordination.sh[1495161]: event window : IN_EVENT_WINDOW
+2026-11-01T13:38:14+05:30 CYPHERDOME h2_autonomous_coordination.sh[1495161]: qualifying   : PRESENT
+2026-11-01T13:38:14+05:30 CYPHERDOME h2_autonomous_coordination.sh[1495181]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T13:38:14+05:30 CYPHERDOME h2_autonomous_coordination.sh[1495181]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-01T13:38:14+05:30 CYPHERDOME h2_autonomous_coordination.sh[1495158]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-01T13:38:14+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-01T15:38:23+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-01T15:38:23+05:30 CYPHERDOME h2_autonomous_coordination.sh[2337001]: == counterproof autonomous coordination (live) ==
+2026-11-01T15:38:23+05:30 CYPHERDOME h2_autonomous_coordination.sh[2337004]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T15:38:23+05:30 CYPHERDOME h2_autonomous_coordination.sh[2337004]: event window : IN_EVENT_WINDOW
+2026-11-01T15:38:23+05:30 CYPHERDOME h2_autonomous_coordination.sh[2337004]: qualifying   : PRESENT
+2026-11-01T15:38:23+05:30 CYPHERDOME h2_autonomous_coordination.sh[2337005]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T15:38:23+05:30 CYPHERDOME h2_autonomous_coordination.sh[2337005]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-01T15:38:23+05:30 CYPHERDOME h2_autonomous_coordination.sh[2337001]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-01T15:38:23+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-01T17:38:24+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-01T17:38:24+05:30 CYPHERDOME h2_autonomous_coordination.sh[3177184]: == counterproof autonomous coordination (live) ==
+2026-11-01T17:38:24+05:30 CYPHERDOME h2_autonomous_coordination.sh[3177187]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T17:38:24+05:30 CYPHERDOME h2_autonomous_coordination.sh[3177187]: event window : IN_EVENT_WINDOW
+2026-11-01T17:38:24+05:30 CYPHERDOME h2_autonomous_coordination.sh[3177187]: qualifying   : PRESENT
+2026-11-01T17:38:24+05:30 CYPHERDOME h2_autonomous_coordination.sh[3177188]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T17:38:24+05:30 CYPHERDOME h2_autonomous_coordination.sh[3177188]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-01T17:38:24+05:30 CYPHERDOME h2_autonomous_coordination.sh[3177184]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-01T17:38:24+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-01T19:38:27+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-01T19:38:27+05:30 CYPHERDOME h2_autonomous_coordination.sh[4010400]: == counterproof autonomous coordination (live) ==
+2026-11-01T19:38:27+05:30 CYPHERDOME h2_autonomous_coordination.sh[4010403]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T19:38:27+05:30 CYPHERDOME h2_autonomous_coordination.sh[4010403]: event window : IN_EVENT_WINDOW
+2026-11-01T19:38:27+05:30 CYPHERDOME h2_autonomous_coordination.sh[4010403]: qualifying   : PRESENT
+2026-11-01T19:38:28+05:30 CYPHERDOME h2_autonomous_coordination.sh[4010571]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T19:38:28+05:30 CYPHERDOME h2_autonomous_coordination.sh[4010571]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-01T19:38:28+05:30 CYPHERDOME h2_autonomous_coordination.sh[4010400]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-01T19:38:28+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-01T21:38:28+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-01T21:38:28+05:30 CYPHERDOME h2_autonomous_coordination.sh[803439]: == counterproof autonomous coordination (live) ==
+2026-11-01T21:38:28+05:30 CYPHERDOME h2_autonomous_coordination.sh[803443]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T21:38:28+05:30 CYPHERDOME h2_autonomous_coordination.sh[803443]: event window : IN_EVENT_WINDOW
+2026-11-01T21:38:28+05:30 CYPHERDOME h2_autonomous_coordination.sh[803443]: qualifying   : PRESENT
+2026-11-01T21:38:28+05:30 CYPHERDOME h2_autonomous_coordination.sh[803469]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T21:38:28+05:30 CYPHERDOME h2_autonomous_coordination.sh[803469]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-01T21:38:28+05:30 CYPHERDOME h2_autonomous_coordination.sh[803439]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-01T21:38:28+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-01T23:38:28+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-01T23:38:28+05:30 CYPHERDOME h2_autonomous_coordination.sh[1831888]: == counterproof autonomous coordination (live) ==
+2026-11-01T23:38:28+05:30 CYPHERDOME h2_autonomous_coordination.sh[1831891]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T23:38:28+05:30 CYPHERDOME h2_autonomous_coordination.sh[1831891]: event window : IN_EVENT_WINDOW
+2026-11-01T23:38:28+05:30 CYPHERDOME h2_autonomous_coordination.sh[1831891]: qualifying   : PRESENT
+2026-11-01T23:38:28+05:30 CYPHERDOME h2_autonomous_coordination.sh[1831934]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-01T23:38:28+05:30 CYPHERDOME h2_autonomous_coordination.sh[1831934]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-01T23:38:29+05:30 CYPHERDOME h2_autonomous_coordination.sh[1831888]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-01T23:38:29+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-02T01:38:29+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-02T01:38:29+05:30 CYPHERDOME h2_autonomous_coordination.sh[2689169]: == counterproof autonomous coordination (live) ==
+2026-11-02T01:38:29+05:30 CYPHERDOME h2_autonomous_coordination.sh[2689174]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T01:38:29+05:30 CYPHERDOME h2_autonomous_coordination.sh[2689174]: event window : IN_EVENT_WINDOW
+2026-11-02T01:38:29+05:30 CYPHERDOME h2_autonomous_coordination.sh[2689174]: qualifying   : PRESENT
+2026-11-02T01:38:29+05:30 CYPHERDOME h2_autonomous_coordination.sh[2689225]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T01:38:29+05:30 CYPHERDOME h2_autonomous_coordination.sh[2689225]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-02T01:38:29+05:30 CYPHERDOME h2_autonomous_coordination.sh[2689169]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-02T01:38:29+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-02T03:38:32+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-02T03:38:32+05:30 CYPHERDOME h2_autonomous_coordination.sh[3513290]: == counterproof autonomous coordination (live) ==
+2026-11-02T03:38:32+05:30 CYPHERDOME h2_autonomous_coordination.sh[3513310]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T03:38:32+05:30 CYPHERDOME h2_autonomous_coordination.sh[3513310]: event window : IN_EVENT_WINDOW
+2026-11-02T03:38:32+05:30 CYPHERDOME h2_autonomous_coordination.sh[3513310]: qualifying   : PRESENT
+2026-11-02T03:38:32+05:30 CYPHERDOME h2_autonomous_coordination.sh[3513491]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T03:38:32+05:30 CYPHERDOME h2_autonomous_coordination.sh[3513491]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-02T03:38:32+05:30 CYPHERDOME h2_autonomous_coordination.sh[3513290]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-02T03:38:32+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-02T05:37:10+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-02T05:37:10+05:30 CYPHERDOME h2_autonomous_coordination.sh[150081]: == counterproof autonomous coordination (live) ==
+2026-11-02T05:37:10+05:30 CYPHERDOME h2_autonomous_coordination.sh[150085]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T05:37:10+05:30 CYPHERDOME h2_autonomous_coordination.sh[150085]: event window : IN_EVENT_WINDOW
+2026-11-02T05:37:10+05:30 CYPHERDOME h2_autonomous_coordination.sh[150085]: qualifying   : PRESENT
+2026-11-02T05:37:10+05:30 CYPHERDOME h2_autonomous_coordination.sh[150194]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T05:37:10+05:30 CYPHERDOME h2_autonomous_coordination.sh[150194]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-02T05:37:10+05:30 CYPHERDOME h2_autonomous_coordination.sh[150081]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-02T05:37:10+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-02T07:37:14+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-02T07:37:14+05:30 CYPHERDOME h2_autonomous_coordination.sh[1072925]: == counterproof autonomous coordination (live) ==
+2026-11-02T07:37:14+05:30 CYPHERDOME h2_autonomous_coordination.sh[1072928]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T07:37:14+05:30 CYPHERDOME h2_autonomous_coordination.sh[1072928]: event window : IN_EVENT_WINDOW
+2026-11-02T07:37:14+05:30 CYPHERDOME h2_autonomous_coordination.sh[1072928]: qualifying   : PRESENT
+2026-11-02T07:37:14+05:30 CYPHERDOME h2_autonomous_coordination.sh[1072936]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T07:37:14+05:30 CYPHERDOME h2_autonomous_coordination.sh[1072936]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-02T07:37:14+05:30 CYPHERDOME h2_autonomous_coordination.sh[1072925]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-02T07:37:14+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-02T09:37:24+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-02T09:37:24+05:30 CYPHERDOME h2_autonomous_coordination.sh[1904178]: == counterproof autonomous coordination (live) ==
+2026-11-02T09:37:24+05:30 CYPHERDOME h2_autonomous_coordination.sh[1904181]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T09:37:24+05:30 CYPHERDOME h2_autonomous_coordination.sh[1904181]: event window : IN_EVENT_WINDOW
+2026-11-02T09:37:24+05:30 CYPHERDOME h2_autonomous_coordination.sh[1904181]: qualifying   : PRESENT
+2026-11-02T09:37:24+05:30 CYPHERDOME h2_autonomous_coordination.sh[1904223]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T09:37:24+05:30 CYPHERDOME h2_autonomous_coordination.sh[1904223]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-02T09:37:24+05:30 CYPHERDOME h2_autonomous_coordination.sh[1904178]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-02T09:37:24+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-02T11:37:33+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-02T11:37:33+05:30 CYPHERDOME h2_autonomous_coordination.sh[2786465]: == counterproof autonomous coordination (live) ==
+2026-11-02T11:37:34+05:30 CYPHERDOME h2_autonomous_coordination.sh[2786468]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T11:37:34+05:30 CYPHERDOME h2_autonomous_coordination.sh[2786468]: event window : IN_EVENT_WINDOW
+2026-11-02T11:37:34+05:30 CYPHERDOME h2_autonomous_coordination.sh[2786468]: qualifying   : PRESENT
+2026-11-02T11:37:34+05:30 CYPHERDOME h2_autonomous_coordination.sh[2786658]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T11:37:34+05:30 CYPHERDOME h2_autonomous_coordination.sh[2786658]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-02T11:37:34+05:30 CYPHERDOME h2_autonomous_coordination.sh[2786465]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-02T11:37:34+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-02T13:37:35+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-02T13:37:35+05:30 CYPHERDOME h2_autonomous_coordination.sh[3614400]: == counterproof autonomous coordination (live) ==
+2026-11-02T13:37:36+05:30 CYPHERDOME h2_autonomous_coordination.sh[3614403]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T13:37:36+05:30 CYPHERDOME h2_autonomous_coordination.sh[3614403]: event window : IN_EVENT_WINDOW
+2026-11-02T13:37:36+05:30 CYPHERDOME h2_autonomous_coordination.sh[3614403]: qualifying   : PRESENT
+2026-11-02T13:37:36+05:30 CYPHERDOME h2_autonomous_coordination.sh[3614528]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T13:37:36+05:30 CYPHERDOME h2_autonomous_coordination.sh[3614528]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-02T13:37:36+05:30 CYPHERDOME h2_autonomous_coordination.sh[3614400]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-02T13:37:36+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-02T15:37:36+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-02T15:37:36+05:30 CYPHERDOME h2_autonomous_coordination.sh[249814]: == counterproof autonomous coordination (live) ==
+2026-11-02T15:37:36+05:30 CYPHERDOME h2_autonomous_coordination.sh[249817]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T15:37:36+05:30 CYPHERDOME h2_autonomous_coordination.sh[249817]: event window : IN_EVENT_WINDOW
+2026-11-02T15:37:36+05:30 CYPHERDOME h2_autonomous_coordination.sh[249817]: qualifying   : PRESENT
+2026-11-02T15:37:36+05:30 CYPHERDOME h2_autonomous_coordination.sh[249844]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T15:37:36+05:30 CYPHERDOME h2_autonomous_coordination.sh[249844]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-02T15:37:36+05:30 CYPHERDOME h2_autonomous_coordination.sh[249814]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-02T15:37:36+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).
+2026-11-02T17:37:44+05:30 CYPHERDOME systemd[2049]: Starting counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only)...
+2026-11-02T17:37:44+05:30 CYPHERDOME h2_autonomous_coordination.sh[1075429]: == counterproof autonomous coordination (live) ==
+2026-11-02T17:37:44+05:30 CYPHERDOME h2_autonomous_coordination.sh[1075434]: sentinel     : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T17:37:44+05:30 CYPHERDOME h2_autonomous_coordination.sh[1075434]: event window : IN_EVENT_WINDOW
+2026-11-02T17:37:44+05:30 CYPHERDOME h2_autonomous_coordination.sh[1075434]: qualifying   : PRESENT
+2026-11-02T17:37:44+05:30 CYPHERDOME h2_autonomous_coordination.sh[1075437]: sentinel   : QUALIFYING (state/h2_coordination_complete.json)
+2026-11-02T17:37:44+05:30 CYPHERDOME h2_autonomous_coordination.sh[1075437]: gate       : BLOCK — qualifying sentinel already present for epoch h2-qualifying-1: settlement CONFIRMED; no signing, no spending (force does not bypass the same epoch)
+2026-11-02T17:37:44+05:30 CYPHERDOME h2_autonomous_coordination.sh[1075429]: gate       : BLOCKED — nothing signed, nothing spent.
+2026-11-02T17:37:44+05:30 CYPHERDOME systemd[2049]: Finished counterproof-h2-qualifying.service - Counterproof H2 qualifying coordination run (one-shot, testnet only).

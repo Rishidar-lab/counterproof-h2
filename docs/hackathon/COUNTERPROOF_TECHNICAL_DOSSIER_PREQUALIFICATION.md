@@ -15,7 +15,7 @@
 | **Network** | Ethereum Sepolia (`eip155:11155111`), **testnet only** |
 | **Asset** | test USDC `0xcc194e1a843B658526D0D5C431f670028582Ae17` (6 decimals) |
 | **Product version** | `counterproof 0.2.0 (h2-2026; v1 spine phase 1)` |
-| **Test baseline** | 751 passed / 0 failed / 0 skipped at the audit baseline; 818 collected (801 passed / 17 skipped) after the provenance, reviewer and break-it tests |
+| **Test baseline** | 751 passed / 0 failed / 0 skipped at the audit baseline; 840 collected, **840 passed / 0 skipped** after the provenance, reviewer, break-it and on-chain re-check tests (801 / 17 where `bwrap` is unusable) |
 | **Evidence root** | `evidence/h2/`, `evidence/coordination/`, `evidence/demo/` |
 | **Qualifying sentinel** | **`PRESENT`** — epoch `h2-qualifying-1`, settlement `CONFIRMED`, one purchase |
 
