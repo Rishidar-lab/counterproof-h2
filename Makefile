@@ -4,7 +4,7 @@
 PY := .venv/bin/python
 CP := .venv/bin/counterproof
 
-.PHONY: help bootstrap check lint type test test-fast review judge-demo demo dry live wallet doctor ledger clean-evidence
+.PHONY: help bootstrap check lint type test test-fast review judge-demo demo verify-onchain dry live wallet doctor ledger clean-evidence
 
 help:
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -38,6 +38,9 @@ review: ## build the static read-only judge page from the sealed bundle (writes 
 
 judge-demo: ## ONE judge command: verify frozen evidence, replay both gate outcomes, break a copy (no money)
 	./scripts/judge_demo.sh
+
+verify-onchain: ## re-check the sealed settlement claim against public RPCs (read-only, needs network)
+	$(PY) -m counterproof.evidence.onchain evidence/coordination/coord-cf847643ea71044b
 
 dry: ## dry run against the LIVE node (unpaid 402 + real signing)
 	./scripts/h2_run.sh
