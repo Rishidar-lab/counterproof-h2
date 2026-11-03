@@ -11,7 +11,8 @@ COUNTERPROOF:            FROZEN — main @ 1d252b7; tests 852/0/0; verdict INCON
 MILESTONE REPORT:        NOT SENT — report PREPARED (ops/h2/milestone/milestone-report.md); posting is
                          human-gated (no official form; channel is Discord/X; GitHub suspended)
 MILESTONE PROOF:         none yet (will be a Discord/X message URL after the operator posts)
-REVIEWER ACCESS:         git bundle out/counterproof-main-1d252b7.bundle (6.9M, verify OK) + clone →
+REVIEWER ACCESS:         git bundle out/counterproof-h2-submission.bundle (tag h2-submission = 1d252b7 +
+                         paperwork fix; 6.9M, verify OK) → clone → git checkout h2-submission →
                          ./scripts/judge_demo.sh; offline judge page docs/hackathon/site/index.html
                          (multi-run table; links resolve inside a checkout). NO live URL (no remote +
                          GitHub suspended). Hosted static option assessed, not deployed (needs operator nod)
@@ -47,6 +48,9 @@ NEXT EXECUTABLE ACTION:  operator posts the prepared milestone update (Discord/X
   the current evaluation-data schema, and confirmation of *which* wallet is the registered participant
   signer (must not be silently substituted).
 
-## Finding carried from H2_CONTROL_ROOM.md §3
-Commit-hash drift: `SUBMISSION_CHECKLIST.md` says `8c95ca4`, `key_facts.json` says `9f8e539`, HEAD is
-`1d252b7`. Reconcile/tag before the operator submits.
+## Finding carried from H2_CONTROL_ROOM.md §3 — RESOLVED 2026-11-03
+Commit-hash drift reconciled: annotated tag `h2-submission` created on commit `6e9e830` (= `1d252b7`
++ the two paperwork fixes, on branch `submission/h2-final`). `SUBMISSION_CHECKLIST.md` and
+`submission/artifacts/key_facts.json` now name the submission revision as tag `h2-submission`
+(`1d252b7`) with the lineage noted; nothing rewritten, `main` stays at `1d252b7`. Canonical reviewer
+bundle regenerated from the tag → `out/counterproof-h2-submission.bundle`.
