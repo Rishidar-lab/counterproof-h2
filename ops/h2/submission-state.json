@@ -1,0 +1,37 @@
+{
+  "schema": "counterproof-h2-submission-state-v1",
+  "idempotency_key": "counterproof-h2-apps-1d252b7",
+  "state": "READY",
+  "blocker": "EXTERNAL_BLOCKER:FORM_NOT_OPEN",
+  "application_commit": "1d252b7a2ec212e910084531fc235cbc0e9c307c",
+  "payload": "ops/h2/submission-payload.json",
+  "payload_validated": true,
+  "form": {
+    "open": false,
+    "deadline_utc": "2026-12-01T23:59:00Z",
+    "last_checked_utc": "2026-11-03T16:43:48Z",
+    "last_result": "; https://anjoman.ai/submit=404/CLOSED; https://anjoman.ai/submit-app=404/CLOSED; https://anjoman.ai/dashboard/submit=404/CLOSED; https://anjoman.ai/hackathon/submit=404/CLOSED",
+    "candidate_urls": [
+      "https://anjoman.ai/submit",
+      "https://anjoman.ai/submit-app",
+      "https://anjoman.ai/dashboard/submit",
+      "https://anjoman.ai/hackathon/submit"
+    ]
+  },
+  "submitted": {
+    "done": false,
+    "confirmation_id": null,
+    "confirmation_url": null,
+    "submitted_at": null,
+    "verified": false
+  },
+  "transitions_log": [
+    {
+      "at": "2026-11-03T16:40Z",
+      "to": "READY",
+      "by": "jen",
+      "note": "payload prepared + validated; waiting on form-open, then HUMAN_ACTION_REQUIRED for auth + submit"
+    }
+  ],
+  "notes": "Idempotency: before any SUBMITTING transition, re-query the operator's entries for idempotency_key; a timeout must re-enter PREFLIGHT and verify no existing entry before filing. The final submit is HUMAN_ACTION_REQUIRED (irreversible)."
+}

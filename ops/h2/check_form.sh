@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# ops/h2/check_form.sh — read-only discovery: is the Telegraph H2 Apps & Agents submission form open?
+# Safe to run on a timer. No auth, no payment, single GET per URL, generic user-agent.
+# Updates ops/h2/submission-state.json (form.open / last_checked / last_result) and appends
+# ops/h2/form-checks.log. Exit 0 = closed/unknown (normal), 10 = looks OPEN (human should verify + file).
+set -uo pipefail
+cd "$(dirname "$0")"
+TS="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+LOG="form-checks.log"
+STATE="submission-state.json"
+UA="counterproof-h2-formcheck/1.0 (+hackathon entrant; read-only)"
+
+URLS=(
+  "https://anjoman.ai/submit"
+  "https://anjoman.ai/submit-app"
+  "https://anjoman.ai/dashboard/submit"
+  "https://anjoman.ai/hackathon/submit"
+)
+
+open_hit=0
+summary=""
+for u in "${URLS[@]}"; do
+  body="$(curl -sS -L --max-time 20 -A "$UA" "$u" 2>/dev/null)"
+  code="$(curl -sS -L --max-time 20 -A "$UA" -o /dev/null -w '%{http_code}' "$u" 2>/dev/null)"
+  verdict="UNKNOWN"
+  if printf '%s' "$body" | grep -qiE 'could not be found|404|page not found|opens later|coming soon'; then
+    verdict="CLOSED"
+  elif printf '%s' "$body" | grep -qiE '<form|name="project|name="track"|submission form|<textarea|type="file"'; then
+    verdict="LOOKS_OPEN"; open_hit=1
+  fi
+  line="$TS  [$code $verdict] $u"
+  echo "$line" | tee -a "$LOG"
+  summary="$summary; $u=$code/$verdict"
+done
+
+# Update state JSON with stdlib python (no deps). Never hard-fail the checker on a JSON hiccup.
+python3 -I - "$STATE" "$TS" "$open_hit" "${summary# ; }" <<'PY' 2>/dev/null || echo "WARN: state update skipped"
+import json,sys
+path,ts,open_hit,summary=sys.argv[1],sys.argv[2],sys.argv[3]=="1",sys.argv[4]
+d=json.load(open(path))
+d.setdefault("form",{})
+d["form"]["open"]=bool(open_hit)
+d["form"]["last_checked_utc"]=ts
+d["form"]["last_result"]=summary
+if open_hit:
+    d["blocker"]="HUMAN_ACTION_REQUIRED:FORM_OPEN_AUTH_AND_SUBMIT"
+json.dump(d,open(path,"w"),indent=2); open(path,"a").write("\n")
+PY
+
+if [ "$open_hit" = "1" ]; then
+  echo "$TS  RESULT: a candidate URL LOOKS OPEN — a human must verify the real form and file the entry (auth + irreversible submit)." | tee -a "$LOG"
+  exit 10
+fi
+echo "$TS  RESULT: form not open (or SPA shell). No action." | tee -a "$LOG"
+exit 0

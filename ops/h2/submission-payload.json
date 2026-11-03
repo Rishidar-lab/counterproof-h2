@@ -1,0 +1,102 @@
+{
+  "schema": "counterproof-h2-apps-submission-v1",
+  "prepared_by": "Jennifer (Claude Opus 4.8)",
+  "prepared_at": "2026-11-03T16:40Z",
+  "idempotency_key": "counterproof-h2-apps-1d252b7",
+  "application_commit": "1d252b7a2ec212e910084531fc235cbc0e9c307c",
+
+  "project": {
+    "name": "Counterproof",
+    "track": "Apps & Agents",
+    "mission": "Model Economy",
+    "intent": "SECURITY_REVIEW_GENERAL",
+    "one_line": "Purchased intelligence is a claim, not proof — Counterproof independently reproduces it locally before any irreversible action is allowed.",
+    "team_contact": "PENDING_OPERATOR — confirm the name/email/handle to file (do not bake the account email into a submission artifact without the operator's say-so)"
+  },
+
+  "reviewer_access": {
+    "model": "downloadable git bundle (full history, offline) + one-command reproduction; CLI tool, not a web app",
+    "git_bundle": "out/counterproof-main-1d252b7.bundle",
+    "git_bundle_verified": "git bundle verify → complete history, ref main @ 1d252b7",
+    "reproduce": "git clone out/counterproof-main-1d252b7.bundle counterproof && cd counterproof && make bootstrap && ./scripts/judge_demo.sh",
+    "offline_judge_page": "docs/hackathon/site/index.html",
+    "offline_judge_page_note": "multi-run evidence table; relative links resolve inside a checkout/clone",
+    "hosted_url": "NONE yet — no git remote and the operator GitHub account is suspended; a static deploy of the judge page + its evidence dirs is prepared but not published (operator nod required)",
+    "quickstart_doc": "docs/hackathon/JUDGE_QUICKSTART.md"
+  },
+
+  "demo": {
+    "scripts": ["docs/hackathon/DEMO_3MIN_SCRIPT.md", "docs/hackathon/DEMO_60SEC_SCRIPT.md", "submission/demo.md", "submission/optional-video-script.md"],
+    "video": "NOT RECORDED — human-gated (needs a recorder). Proposed accepted-equivalent: the offline judge page + ./scripts/judge_demo.sh run, per rules 'demo video or accepted equivalent'",
+    "one_command": "./scripts/judge_demo.sh"
+  },
+
+  "x402_proof": {
+    "network": "Ethereum Sepolia (eip155:11155111)",
+    "rail": "x402 exact / EIP-3009 TransferWithAuthorization (buyer gas 0, facilitator settles)",
+    "provider": "5530 Telegraph Verity Intelligence (routing id 5530 / registration id 4831)",
+    "settlement_tx": "0xbb19208357f7da5b906dab1a2c3a366a5a834ddb480a51da98f7e20885cb6dfd",
+    "block_number": 12037311,
+    "amount_atomic": "10000",
+    "amount_usd": "0.01",
+    "asset": "0xcc194e1a843b658526d0d5c431f670028582ae17",
+    "receipt_status": 1,
+    "independent_onchain_recheck": "make verify-onchain → INDEPENDENTLY_CONFIRMED (2026-11-02)"
+  },
+
+  "signal_and_receipt": {
+    "signal_hash": "0x98bf74226b838362b7aaf3f912422944c54e63230481bac4dc4206830488a92a",
+    "provider_response_sha256": "sha256:ac60eac8af3b7df9ef237beb9b54b2b0ee41ecd0e6b19b4f7321187036e044e5",
+    "intent_hash": "sha256:0e335d02f06e89054b22f1deb879dd9f1292515070979719d5270cd124e9a35e",
+    "x_telegraph_receipt": "PRESENT (epoch 1951, 10000 uusdc, tx matches settlement)",
+    "provenance_note": "receipt labels miner 4831 / intent FACT_CHECK vs bound 5530 / SECURITY_REVIEW_GENERAL — same provider (reg vs routing id); recorded + classified TELEGRAPH_INTENT_METADATA_DIVERGENCE (non-fatal)"
+  },
+
+  "counterproof_verdict": {
+    "purchased_intelligence": "INCONCLUSIVE (the paid answer carried no runnable counterexample; kind=NO_TEST)",
+    "independent_reproduction": "did not run — no executable intelligence to reproduce",
+    "gate": "HOLD (rule G3) — correct refusal to promote unverified paid intelligence into an accepted decision",
+    "coordination_result": "PARTIAL_AUTONOMY",
+    "bundle": "evidence/coordination/coord-cf847643ea71044b (28 artifacts, sealed, verify-job clean)",
+    "narrative_guard": "do NOT say the paid answer was proven false; its status is INCONCLUSIVE and HOLD is a correct refusal"
+  },
+
+  "test_report": {
+    "command": "make check",
+    "result": "852 passed / 0 failed / 0 skipped; ruff + ruff format + mypy --strict clean; exit 0",
+    "measured_at": "2026-11-03T15:58Z"
+  },
+
+  "commercial_questions": {
+    "who_is_it_for": "Builders of agent/automation pipelines that let an AI act on purchased intelligence — auto-merge bots, agentic CI, on-chain settlement/resolution agents.",
+    "what_it_improves": "Stops software from acting on an unverified paid claim: it converts 'a provider said so' into 'we reproduced it, deterministically' before any irreversible step.",
+    "what_it_does_today": "Autonomously buys a counterexample over Telegraph x402 on testnet, independently reproduces it (pass-on-BASE / fail-on-HEAD, 3/3), and gates ACCEPT/HOLD/REJECT with sealed evidence.",
+    "why_adopt": "Purchased intelligence is unaccountable by default; Counterproof adds a deterministic, evidence-sealed, reproducible gate and reports the gap honestly instead of over-trusting the paid answer.",
+    "how_to_try": "Clone the git bundle and run ./scripts/judge_demo.sh (offline, no key, no payment); full source at commit 1d252b7.",
+    "source_doc": "docs/hackathon/COMMERCIAL_SUMMARY.md"
+  },
+
+  "public_summary": "docs/hackathon/EXECUTIVE_SUMMARY.md + SUBMISSION_COPY.md",
+  "known_limitations": "one provider, one chain (Sepolia testnet), one asset, one action type, small N (provider diversity, not independence); zero external users; x402 receipts treated as claims, not cryptographically verified; mainnet config-only; no third-party audit/coverage/mutation gate; LICENSE.PENDING unresolved. Full: CLAIMS.md, docs/LIMITATIONS.md, REPRODUCIBILITY.md §8",
+
+  "showcase_permission": {
+    "status": "PENDING_OPERATOR",
+    "proposed_default": "public-safe materials (docs, offline judge page, demo scripts, this evidence) MAY be shared publicly; buyer introductions = operator's choice",
+    "note": "rules §10 asks which text/images/recordings/experiences may be shared and whether buyer intros are agreed; these choices do not affect technical scores"
+  },
+
+  "human_gated_before_submit": [
+    "the H2 website submission form must be open (currently not open; see check_form.sh)",
+    "operator authentication to the H2 site",
+    "operator confirms team_contact + showcase_permission",
+    "operator presses the final (irreversible) submit; Jen stops at PREFLIGHT"
+  ],
+
+  "source_files": {
+    "control_room": "H2_CONTROL_ROOM.md",
+    "submission_copy": "SUBMISSION_COPY.md",
+    "checklist": "SUBMISSION_CHECKLIST.md",
+    "dossier": "JUDGE_DOSSIER.md",
+    "claims": "CLAIMS.md"
+  }
+}
