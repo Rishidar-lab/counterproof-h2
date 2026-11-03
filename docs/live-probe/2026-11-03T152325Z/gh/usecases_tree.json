@@ -1,0 +1,3464 @@
+{
+  "sha": "73beda92429d8b7decb885567bb45b834b2dea6f",
+  "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/73beda92429d8b7decb885567bb45b834b2dea6f",
+  "tree": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a05e6b7602c24f02f96ed6f8c8c7649a0b4f7bff",
+      "size": 23,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/a05e6b7602c24f02f96ed6f8c8c7649a0b4f7bff"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e2b1bf307bfe4d9ea5d12545e2e1639ae37b53a",
+      "size": 4133,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/0e2b1bf307bfe4d9ea5d12545e2e1639ae37b53a"
+    },
+    {
+      "path": "telegraph-adguard",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f95a33770a82672c51973e33e4fd396d14005122",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/f95a33770a82672c51973e33e4fd396d14005122"
+    },
+    {
+      "path": "telegraph-adguard/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4bd9c3a55608040677e5d5b60cbaf5abdd8bb21",
+      "size": 4933,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/e4bd9c3a55608040677e5d5b60cbaf5abdd8bb21"
+    },
+    {
+      "path": "telegraph-adguard/api",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "324ff4be7fb70b53141ef0a14e77af3dbe7e5532",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/324ff4be7fb70b53141ef0a14e77af3dbe7e5532"
+    },
+    {
+      "path": "telegraph-adguard/api/.env.example",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40fd1d22bbe2d1e6939eaf425ed3f234903d439a",
+      "size": 955,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/40fd1d22bbe2d1e6939eaf425ed3f234903d439a"
+    },
+    {
+      "path": "telegraph-adguard/api/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54850f3b1ad6c32e3362d08ad95b971e9b69909d",
+      "size": 24,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/54850f3b1ad6c32e3362d08ad95b971e9b69909d"
+    },
+    {
+      "path": "telegraph-adguard/api/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "105a9cde1af97d87225c9d6e4407e42f4d8e8582",
+      "size": 84788,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/105a9cde1af97d87225c9d6e4407e42f4d8e8582"
+    },
+    {
+      "path": "telegraph-adguard/api/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98f7855802a53606a6ff674e80ce1bf8fa777c56",
+      "size": 732,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/98f7855802a53606a6ff674e80ce1bf8fa777c56"
+    },
+    {
+      "path": "telegraph-adguard/api/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e0682154e4b5324f801843b8c6c1a9347c1fb9c2",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/e0682154e4b5324f801843b8c6c1a9347c1fb9c2"
+    },
+    {
+      "path": "telegraph-adguard/api/src/app.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "15f0cfc73c9fd42fa3cb623c4a4611ffd1a4e45e",
+      "size": 2734,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/15f0cfc73c9fd42fa3cb623c4a4611ffd1a4e45e"
+    },
+    {
+      "path": "telegraph-adguard/api/src/clients",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4ce7b68ab4b1c889ae5457faa27be48c00bee649",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/4ce7b68ab4b1c889ae5457faa27be48c00bee649"
+    },
+    {
+      "path": "telegraph-adguard/api/src/clients/bitmindClient.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a71a3a60d3590b6901467d27a08af1c1b915ed0",
+      "size": 2854,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/7a71a3a60d3590b6901467d27a08af1c1b915ed0"
+    },
+    {
+      "path": "telegraph-adguard/api/src/clients/googleAdsClient.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "781a8521edaa5922eb01cadc577fd04f799fd8f8",
+      "size": 5350,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/781a8521edaa5922eb01cadc577fd04f799fd8f8"
+    },
+    {
+      "path": "telegraph-adguard/api/src/clients/itsAiClient.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8bbf71fb713257c0a13d8505600cfcce4a8ca6c",
+      "size": 2922,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/d8bbf71fb713257c0a13d8505600cfcce4a8ca6c"
+    },
+    {
+      "path": "telegraph-adguard/api/src/config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10afd6690f40981a32c7c773297eb8c96fcece8a",
+      "size": 2058,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/10afd6690f40981a32c7c773297eb8c96fcece8a"
+    },
+    {
+      "path": "telegraph-adguard/api/src/errors.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13a7dfc0beff8169c0e59d8e9f160f32b66417c0",
+      "size": 1604,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/13a7dfc0beff8169c0e59d8e9f160f32b66417c0"
+    },
+    {
+      "path": "telegraph-adguard/api/src/loadLocalEnv.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48eb27f1e9856fb0a8971685b737143df9dae0b0",
+      "size": 985,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/48eb27f1e9856fb0a8971685b737143df9dae0b0"
+    },
+    {
+      "path": "telegraph-adguard/api/src/routes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "95ce10a2bc1cefe290c1fb804aa73aa7ab7ed8ce",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/95ce10a2bc1cefe290c1fb804aa73aa7ab7ed8ce"
+    },
+    {
+      "path": "telegraph-adguard/api/src/routes/campaignsRoute.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fe5591f97835bbf6dd848b28f86b70aba2a7692",
+      "size": 1273,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/1fe5591f97835bbf6dd848b28f86b70aba2a7692"
+    },
+    {
+      "path": "telegraph-adguard/api/src/routes/scanRoute.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "416b3efe48b718557cd9b6db3b3247e0d84bbeb0",
+      "size": 2768,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/416b3efe48b718557cd9b6db3b3247e0d84bbeb0"
+    },
+    {
+      "path": "telegraph-adguard/api/src/server.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d12757dff4751e4adbefa7cf561706f9ef7e9026",
+      "size": 1217,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/d12757dff4751e4adbefa7cf561706f9ef7e9026"
+    },
+    {
+      "path": "telegraph-adguard/api/src/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ba4ca571d4f1d07b508c7a41de05a33534d77cb7",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/ba4ca571d4f1d07b508c7a41de05a33534d77cb7"
+    },
+    {
+      "path": "telegraph-adguard/api/src/services/campaignGuardService.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83ee8de1e1ebfbc563f2abcaaaf3c27ef4c85fe0",
+      "size": 2063,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/83ee8de1e1ebfbc563f2abcaaaf3c27ef4c85fe0"
+    },
+    {
+      "path": "telegraph-adguard/api/src/services/contentExtractorService.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "873c2710c4ab6e6d21f5600a2aab93d42c46345f",
+      "size": 6032,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/873c2710c4ab6e6d21f5600a2aab93d42c46345f"
+    },
+    {
+      "path": "telegraph-adguard/api/src/services/threatAnalysisService.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88f164ba27f5fb0124d3a508a336c4249a5f35b4",
+      "size": 5862,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/88f164ba27f5fb0124d3a508a336c4249a5f35b4"
+    },
+    {
+      "path": "telegraph-adguard/api/src/types.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9aaab2ec7080c2075635d935fbc9ff8395334bf6",
+      "size": 1917,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/9aaab2ec7080c2075635d935fbc9ff8395334bf6"
+    },
+    {
+      "path": "telegraph-adguard/api/src/x402Fetch.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49b9e6a42fe1275b3a99a78ff28d1713fc8fd84a",
+      "size": 2850,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/49b9e6a42fe1275b3a99a78ff28d1713fc8fd84a"
+    },
+    {
+      "path": "telegraph-adguard/api/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60f2ef2a0a5939b031741b36fb8a6fd319e9fc0d",
+      "size": 307,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/60f2ef2a0a5939b031741b36fb8a6fd319e9fc0d"
+    },
+    {
+      "path": "telegraph-adguard/frontend",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "de16f4e5cd719ec7813dc5b2993371f2a9338cf3",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/de16f4e5cd719ec7813dc5b2993371f2a9338cf3"
+    },
+    {
+      "path": "telegraph-adguard/frontend/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54850f3b1ad6c32e3362d08ad95b971e9b69909d",
+      "size": 24,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/54850f3b1ad6c32e3362d08ad95b971e9b69909d"
+    },
+    {
+      "path": "telegraph-adguard/frontend/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b749160cedaab5e86dcc8454525c2b0ee293361",
+      "size": 552,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/2b749160cedaab5e86dcc8454525c2b0ee293361"
+    },
+    {
+      "path": "telegraph-adguard/frontend/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78757c27f99bdd40e967c8c41de7729d5a958f6d",
+      "size": 238089,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/78757c27f99bdd40e967c8c41de7729d5a958f6d"
+    },
+    {
+      "path": "telegraph-adguard/frontend/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1136966f6b52824cd1d427eb482f09a6906e911b",
+      "size": 1001,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/1136966f6b52824cd1d427eb482f09a6906e911b"
+    },
+    {
+      "path": "telegraph-adguard/frontend/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "16990943e6cc2f4757599079335b8e29f6b8a851",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/16990943e6cc2f4757599079335b8e29f6b8a851"
+    },
+    {
+      "path": "telegraph-adguard/frontend/src/App.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2555ed5498e0b61940aa0bd1050685fcb686fa8",
+      "size": 412,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/c2555ed5498e0b61940aa0bd1050685fcb686fa8"
+    },
+    {
+      "path": "telegraph-adguard/frontend/src/components",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ca6f021551844171130c89bed277e37d3446f3f0",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/ca6f021551844171130c89bed277e37d3446f3f0"
+    },
+    {
+      "path": "telegraph-adguard/frontend/src/components/TerminalFeed.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea4442e25139dd080a68af7bffed869124cfb7cb",
+      "size": 10425,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ea4442e25139dd080a68af7bffed869124cfb7cb"
+    },
+    {
+      "path": "telegraph-adguard/frontend/src/index.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec73b9e97ef2626e8d305fbb177bc60aada6bc8c",
+      "size": 21176,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ec73b9e97ef2626e8d305fbb177bc60aada6bc8c"
+    },
+    {
+      "path": "telegraph-adguard/frontend/src/main.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9a1a6deac8775b5598874b2bc3c7971d82cf211",
+      "size": 229,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b9a1a6deac8775b5598874b2bc3c7971d82cf211"
+    },
+    {
+      "path": "telegraph-adguard/frontend/src/pages",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "019468f8968d88c429a308a0260ae4df989e69f5",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/019468f8968d88c429a308a0260ae4df989e69f5"
+    },
+    {
+      "path": "telegraph-adguard/frontend/src/pages/DashboardPage.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd9b9abf127d18f2bdde67e9f3aea993109f3754",
+      "size": 26952,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/fd9b9abf127d18f2bdde67e9f3aea993109f3754"
+    },
+    {
+      "path": "telegraph-adguard/frontend/src/pages/DashboardShell.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c30aa43605b43c2a1413a3e55dcb6f1d4cbd27b",
+      "size": 237,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/2c30aa43605b43c2a1413a3e55dcb6f1d4cbd27b"
+    },
+    {
+      "path": "telegraph-adguard/frontend/src/pages/LandingPage.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37e2d4ebd5998039061369b4e8382babcfcb805e",
+      "size": 2041,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/37e2d4ebd5998039061369b4e8382babcfcb805e"
+    },
+    {
+      "path": "telegraph-adguard/frontend/src/solana",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "19957c6e7cb09083abff6cf861937f95fdbadaab",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/19957c6e7cb09083abff6cf861937f95fdbadaab"
+    },
+    {
+      "path": "telegraph-adguard/frontend/src/solana/SolanaProviders.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90660490e5fe206104e07dd39c5f376f5767c214",
+      "size": 921,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/90660490e5fe206104e07dd39c5f376f5767c214"
+    },
+    {
+      "path": "telegraph-adguard/frontend/src/solana/WalletBalances.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b40430f83e90976faa9c042e056ce8f7c2e521a4",
+      "size": 2065,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b40430f83e90976faa9c042e056ce8f7c2e521a4"
+    },
+    {
+      "path": "telegraph-adguard/frontend/src/solana/devnet.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "728b3631f4819946f5786e376a5ad646c02d3c07",
+      "size": 445,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/728b3631f4819946f5786e376a5ad646c02d3c07"
+    },
+    {
+      "path": "telegraph-adguard/frontend/src/useMousePosition.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c673f2543f165c4fb17e119d47e3232035b6914",
+      "size": 510,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6c673f2543f165c4fb17e119d47e3232035b6914"
+    },
+    {
+      "path": "telegraph-adguard/frontend/vite.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8259719fbae80b344bad0b3110fdda530fcbbe02",
+      "size": 260,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/8259719fbae80b344bad0b3110fdda530fcbbe02"
+    },
+    {
+      "path": "telegraph-reviewradar",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3a1f110458a3ba44835913c67e2928afca594363",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/3a1f110458a3ba44835913c67e2928afca594363"
+    },
+    {
+      "path": "telegraph-reviewradar/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48d948307aea9fb983ad9d2f842a0ee58671331d",
+      "size": 3468,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/48d948307aea9fb983ad9d2f842a0ee58671331d"
+    },
+    {
+      "path": "telegraph-reviewradar/api",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5f765c08e5c31bb89eddd20df211372b3c25d326",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/5f765c08e5c31bb89eddd20df211372b3c25d326"
+    },
+    {
+      "path": "telegraph-reviewradar/api/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "deed335be2e2ec2e2ac0bba075b6586c3214ba2b",
+      "size": 25,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/deed335be2e2ec2e2ac0bba075b6586c3214ba2b"
+    },
+    {
+      "path": "telegraph-reviewradar/api/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7a97b3ea35bdcc8f8d492c910a0d5bd39b25a87",
+      "size": 10493,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/a7a97b3ea35bdcc8f8d492c910a0d5bd39b25a87"
+    },
+    {
+      "path": "telegraph-reviewradar/api/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93fef29532a7e375ad632ea637a3760d9bb8187a",
+      "size": 92356,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/93fef29532a7e375ad632ea637a3760d9bb8187a"
+    },
+    {
+      "path": "telegraph-reviewradar/api/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1654d402b8aa31bf1fe825b65883873563917671",
+      "size": 628,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/1654d402b8aa31bf1fe825b65883873563917671"
+    },
+    {
+      "path": "telegraph-reviewradar/api/reviews.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "660aacad3d823573c538007de11c1566a949b3ea",
+      "size": 58,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/660aacad3d823573c538007de11c1566a949b3ea"
+    },
+    {
+      "path": "telegraph-reviewradar/api/scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6d3a8e3b2670d3ef80c61c41137e407d94937f3e",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/6d3a8e3b2670d3ef80c61c41137e407d94937f3e"
+    },
+    {
+      "path": "telegraph-reviewradar/api/scripts/test-serpapi.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1bd1e490b079de910e7bb89346182191451cf99e",
+      "size": 2336,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/1bd1e490b079de910e7bb89346182191451cf99e"
+    },
+    {
+      "path": "telegraph-reviewradar/api/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2911294fbdb7fa43da50f8b9cf14bebf362a5155",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/2911294fbdb7fa43da50f8b9cf14bebf362a5155"
+    },
+    {
+      "path": "telegraph-reviewradar/api/src/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1a6fbf7134559423221437ca545ca19e438c9e7",
+      "size": 2247,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b1a6fbf7134559423221437ca545ca19e438c9e7"
+    },
+    {
+      "path": "telegraph-reviewradar/api/src/lib",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f19fe7bc835a90efcec9286d2632322476280171",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/f19fe7bc835a90efcec9286d2632322476280171"
+    },
+    {
+      "path": "telegraph-reviewradar/api/src/lib/amazon.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "72e05c50e0b2beb9a37f4956ea208a17fad4505e",
+      "size": 901,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/72e05c50e0b2beb9a37f4956ea208a17fad4505e"
+    },
+    {
+      "path": "telegraph-reviewradar/api/src/lib/itsai.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90bcef75b8fc878a79b045f1bd93b1d84829aacb",
+      "size": 2853,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/90bcef75b8fc878a79b045f1bd93b1d84829aacb"
+    },
+    {
+      "path": "telegraph-reviewradar/api/src/lib/serpapi.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f76f1ffa07e6b37d14273e7aedd63e75b9a01883",
+      "size": 3589,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/f76f1ffa07e6b37d14273e7aedd63e75b9a01883"
+    },
+    {
+      "path": "telegraph-reviewradar/api/src/lib/x402.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ea2bc031281bd9d9626819640b7933a671cea15",
+      "size": 3194,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/9ea2bc031281bd9d9626819640b7933a671cea15"
+    },
+    {
+      "path": "telegraph-reviewradar/api/src/routes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "762c8bf04ffb78d8d329f47edf0aa41958fabfd6",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/762c8bf04ffb78d8d329f47edf0aa41958fabfd6"
+    },
+    {
+      "path": "telegraph-reviewradar/api/src/routes/analyze.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2dff1d5b42974c2b154abded512c6218ed953439",
+      "size": 3733,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/2dff1d5b42974c2b154abded512c6218ed953439"
+    },
+    {
+      "path": "telegraph-reviewradar/api/tsconfig.build.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2062b2968d5fa8b75f89eeaa9b07180d30586b3d",
+      "size": 196,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/2062b2968d5fa8b75f89eeaa9b07180d30586b3d"
+    },
+    {
+      "path": "telegraph-reviewradar/api/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "866258573cd90aaef8346b44d0214d9979ec8711",
+      "size": 254,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/866258573cd90aaef8346b44d0214d9979ec8711"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c991948a47eca19530a34efc27c9faef59560d94",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/c991948a47eca19530a34efc27c9faef59560d94"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bdfa6b815298631d446ae10b8f2783adb5b49835",
+      "size": 22,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/bdfa6b815298631d446ae10b8f2783adb5b49835"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d325948004cec9e0248d4d3ec154af7f3df4e11d",
+      "size": 5121,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/d325948004cec9e0248d4d3ec154af7f3df4e11d"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecab5063cf679655e08d448ba3dc79f9d6e44778",
+      "size": 515,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ecab5063cf679655e08d448ba3dc79f9d6e44778"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbae0c557327aecc78d9055774043dbff622d47d",
+      "size": 33504,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/bbae0c557327aecc78d9055774043dbff622d47d"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "adf5957a5ed2fb5d65272d15eb808fd9c30545fe",
+      "size": 529,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/adf5957a5ed2fb5d65272d15eb808fd9c30545fe"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/public",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4ae4318b5da8deb3fc3b443efe05810bc815af97",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/4ae4318b5da8deb3fc3b443efe05810bc815af97"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/public/favicon.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fecfadd60945760a33e82b492d86a678655e7a2",
+      "size": 587,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/7fecfadd60945760a33e82b492d86a678655e7a2"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "13a74dd244a82eda68036b6173864f88b99024c2",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/13a74dd244a82eda68036b6173864f88b99024c2"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/src/App.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44294d796dc4c13d44ff5d64589e513e5870c07a",
+      "size": 15582,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/44294d796dc4c13d44ff5d64589e513e5870c07a"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/src/App.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9ac9e47aca9814271cf7d399e0735e01e030848",
+      "size": 13445,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/d9ac9e47aca9814271cf7d399e0735e01e030848"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/src/api.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21b864f7d5188cbe40cb37fe741561b310734d4e",
+      "size": 3524,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/21b864f7d5188cbe40cb37fe741561b310734d4e"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/src/components",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "be852e89f825ac3b028c73f0ba32c3f4e6de1a06",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/be852e89f825ac3b028c73f0ba32c3f4e6de1a06"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/src/components/TerminalFeed.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6068229fa14b033905dd3b07ca6b036746438bd9",
+      "size": 7953,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6068229fa14b033905dd3b07ca6b036746438bd9"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/src/index.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61e347ee30aa6917567c3820d0defdc317598621",
+      "size": 608,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/61e347ee30aa6917567c3820d0defdc317598621"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/src/main.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eff7ccc677608297138b2a1a799344089325c99c",
+      "size": 235,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/eff7ccc677608297138b2a1a799344089325c99c"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/src/vite-env.d.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07ae77742e80e5d18b02bbf172536a508829f1ad",
+      "size": 519,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/07ae77742e80e5d18b02bbf172536a508829f1ad"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/tsconfig.app.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43974f3c525ac023bd7ce1d6abc7234c15ebd670",
+      "size": 578,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/43974f3c525ac023bd7ce1d6abc7234c15ebd670"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ffef600d959ec9e396d5a260bd3f5b927b2cef8",
+      "size": 119,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/1ffef600d959ec9e396d5a260bd3f5b927b2cef8"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/tsconfig.node.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77ff88d922984530eaf6f0f2e500c32498f98f08",
+      "size": 536,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/77ff88d922984530eaf6f0f2e500c32498f98f08"
+    },
+    {
+      "path": "telegraph-reviewradar/frontend/vite.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82418e71ea9dbd56799fc3c516bf817fcfd021b8",
+      "size": 666,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/82418e71ea9dbd56799fc3c516bf817fcfd021b8"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "423e9b791a30e294154eaa56aa76deb5cf2b8e32",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/423e9b791a30e294154eaa56aa76deb5cf2b8e32"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7e44be39c277a0a67196c0aac62fb954167d1ff",
+      "size": 719,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/f7e44be39c277a0a67196c0aac62fb954167d1ff"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/eslint.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef614d25c11dd1e89a8df0b2eaf934170b44daa8",
+      "size": 591,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ef614d25c11dd1e89a8df0b2eaf934170b44daa8"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a12efee40eea4b03ae1e16d4df42d2eab024429a",
+      "size": 503,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/a12efee40eea4b03ae1e16d4df42d2eab024429a"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e3b6be4439be6be1b5506479bc2859f3e661043",
+      "size": 96543,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/5e3b6be4439be6be1b5506479bc2859f3e661043"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f3e607f011c26c8d9baef354333cb1e785124e1",
+      "size": 745,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/7f3e607f011c26c8d9baef354333cb1e785124e1"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/public",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8bbb5ee6c07004e372ddd3fd49ee75964c2c9e75",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/8bbb5ee6c07004e372ddd3fd49ee75964c2c9e75"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/public/favicon.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6893eb13237060adc0c968a690149a49faa2d7d3",
+      "size": 9522,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6893eb13237060adc0c968a690149a49faa2d7d3"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/public/icons.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9522193d9f796a9748e9ad8c952a5df73c87db9",
+      "size": 5031,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/e9522193d9f796a9748e9ad8c952a5df73c87db9"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "784b701d0e4d1c00dfd61e3a05a002e39d3d7ae2",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/784b701d0e4d1c00dfd61e3a05a002e39d3d7ae2"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/src/App.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1cdcfb14ddc5b31089f2972e73958a471d828a6",
+      "size": 7608,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b1cdcfb14ddc5b31089f2972e73958a471d828a6"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/src/App.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "602aa4869a15fd69784eaf876a273dc172a5f67a",
+      "size": 8229,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/602aa4869a15fd69784eaf876a273dc172a5f67a"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/src/assets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cff299901617c708226dccca2b0bf0ab0378c5fa",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/cff299901617c708226dccca2b0bf0ab0378c5fa"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/src/assets/hero.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02251f4b956c55af2d76fd0788124d7eee2b45eb",
+      "size": 13057,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/02251f4b956c55af2d76fd0788124d7eee2b45eb"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/src/assets/react.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c87de9bb3358469122cc991d5cf578927246184",
+      "size": 4126,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6c87de9bb3358469122cc991d5cf578927246184"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/src/assets/vite.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5101b674df391399da71c767aa5c976426c9dc7a",
+      "size": 8709,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/5101b674df391399da71c767aa5c976426c9dc7a"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/src/index.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d392135e982ef3a57a1c8cacdb24b51e6a8c76c3",
+      "size": 444,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/d392135e982ef3a57a1c8cacdb24b51e6a8c76c3"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/src/main.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bef5202a32cbd0632c43de40f6e908532903fd42",
+      "size": 230,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/bef5202a32cbd0632c43de40f6e908532903fd42"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/tsconfig.app.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f42e5f7cd2e79c7b5a25b753e56b1bcf94e1381",
+      "size": 617,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/7f42e5f7cd2e79c7b5a25b753e56b1bcf94e1381"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ffef600d959ec9e396d5a260bd3f5b927b2cef8",
+      "size": 119,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/1ffef600d959ec9e396d5a260bd3f5b927b2cef8"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/tsconfig.node.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3c52ea64c6cd6bad118474410f5322f48e257a6",
+      "size": 591,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/d3c52ea64c6cd6bad118474410f5322f48e257a6"
+    },
+    {
+      "path": "telegraph-reviewradar/landing-page/vite.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b0f57b91aeb45c54467e29f983a0893dc83c4d9",
+      "size": 161,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/8b0f57b91aeb45c54467e29f983a0893dc83c4d9"
+    },
+    {
+      "path": "telegraph-scholarguard",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "efb73d003874d3723a4b096c5683d515a41ac0ca",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/efb73d003874d3723a4b096c5683d515a41ac0ca"
+    },
+    {
+      "path": "telegraph-scholarguard/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2907db5855c2ea5122c20567dcc212e9e9c7acba",
+      "size": 3410,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/2907db5855c2ea5122c20567dcc212e9e9c7acba"
+    },
+    {
+      "path": "telegraph-scholarguard/api",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "249f72d5f88edad63be9f863b0504dce4b3a951b",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/249f72d5f88edad63be9f863b0504dce4b3a951b"
+    },
+    {
+      "path": "telegraph-scholarguard/api/.env.example",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d7929b852570b2839359a00db99bd8bdab6d4fd0",
+      "size": 422,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/d7929b852570b2839359a00db99bd8bdab6d4fd0"
+    },
+    {
+      "path": "telegraph-scholarguard/api/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a6488f431ed4390995a6b973975192b9bbc7c49",
+      "size": 34,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/8a6488f431ed4390995a6b973975192b9bbc7c49"
+    },
+    {
+      "path": "telegraph-scholarguard/api/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95615249797e007d049de5795d2cd20fb04e871b",
+      "size": 12677,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/95615249797e007d049de5795d2cd20fb04e871b"
+    },
+    {
+      "path": "telegraph-scholarguard/api/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b04634963933af169c0c00cf413d39be507afcb",
+      "size": 133713,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/7b04634963933af169c0c00cf413d39be507afcb"
+    },
+    {
+      "path": "telegraph-scholarguard/api/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cee9717cf9697a9f94c4b4127c530109a096961d",
+      "size": 844,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/cee9717cf9697a9f94c4b4127c530109a096961d"
+    },
+    {
+      "path": "telegraph-scholarguard/api/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8acfbc8a894d0e582b0d2d3a9c7e772c4628fff6",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/8acfbc8a894d0e582b0d2d3a9c7e772c4628fff6"
+    },
+    {
+      "path": "telegraph-scholarguard/api/src/app.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81372e4260200668783a7202c7a270ce7a1fae82",
+      "size": 2807,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/81372e4260200668783a7202c7a270ce7a1fae82"
+    },
+    {
+      "path": "telegraph-scholarguard/api/src/clients",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "11c8252c8c20a2259709852a1d03f712f126455f",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/11c8252c8c20a2259709852a1d03f712f126455f"
+    },
+    {
+      "path": "telegraph-scholarguard/api/src/clients/bitmindClient.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce473c7cb61d1da2cdff80ef30cb13672de2fb85",
+      "size": 3265,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ce473c7cb61d1da2cdff80ef30cb13672de2fb85"
+    },
+    {
+      "path": "telegraph-scholarguard/api/src/clients/itsAiClient.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8a4c26122b13dc70ea5f38284b7fb3c8195ed10",
+      "size": 3590,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/c8a4c26122b13dc70ea5f38284b7fb3c8195ed10"
+    },
+    {
+      "path": "telegraph-scholarguard/api/src/config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb947077adc8a5883988c3a1b607e11ad1e6dba4",
+      "size": 618,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/bb947077adc8a5883988c3a1b607e11ad1e6dba4"
+    },
+    {
+      "path": "telegraph-scholarguard/api/src/errors.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e365ef4f099c3322fe4120ba8eb339a830ce477b",
+      "size": 1688,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/e365ef4f099c3322fe4120ba8eb339a830ce477b"
+    },
+    {
+      "path": "telegraph-scholarguard/api/src/loadLocalEnv.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ff28e9c4343b4bfb3d9b4d25286bb5d86fe63bb",
+      "size": 1169,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/2ff28e9c4343b4bfb3d9b4d25286bb5d86fe63bb"
+    },
+    {
+      "path": "telegraph-scholarguard/api/src/routes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6c23252ba991d21720bc60b1fa3cf867e491e4be",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/6c23252ba991d21720bc60b1fa3cf867e491e4be"
+    },
+    {
+      "path": "telegraph-scholarguard/api/src/routes/verifyRoute.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84aae79193752dcc7828ee65c84903726d009af8",
+      "size": 2238,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/84aae79193752dcc7828ee65c84903726d009af8"
+    },
+    {
+      "path": "telegraph-scholarguard/api/src/server.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "701b60d1df09277040fd668111f7ccfb3eb6f5df",
+      "size": 1171,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/701b60d1df09277040fd668111f7ccfb3eb6f5df"
+    },
+    {
+      "path": "telegraph-scholarguard/api/src/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "990f211b845a2d726e3d161b4f754938e7730650",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/990f211b845a2d726e3d161b4f754938e7730650"
+    },
+    {
+      "path": "telegraph-scholarguard/api/src/services/documentParserService.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8857815eab06eea1207459a3229b19594f87ba81",
+      "size": 3838,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/8857815eab06eea1207459a3229b19594f87ba81"
+    },
+    {
+      "path": "telegraph-scholarguard/api/src/services/verificationService.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9e9051939fc6730eca77c700ed13e4d782bed0f",
+      "size": 4799,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/c9e9051939fc6730eca77c700ed13e4d782bed0f"
+    },
+    {
+      "path": "telegraph-scholarguard/api/src/types.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98befc04fb402dca1d8c5fa88358f874c24945e8",
+      "size": 940,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/98befc04fb402dca1d8c5fa88358f874c24945e8"
+    },
+    {
+      "path": "telegraph-scholarguard/api/src/x402Fetch.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b7c2f1124e8d7718836764f65039bfcc6ae6542",
+      "size": 2851,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6b7c2f1124e8d7718836764f65039bfcc6ae6542"
+    },
+    {
+      "path": "telegraph-scholarguard/api/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60f2ef2a0a5939b031741b36fb8a6fd319e9fc0d",
+      "size": 307,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/60f2ef2a0a5939b031741b36fb8a6fd319e9fc0d"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7565fc3b663f9832724db277d967939411f1eb3c",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/7565fc3b663f9832724db277d967939411f1eb3c"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/.env.example",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99cbcd54e2d20157437145e261673ea427ae6364",
+      "size": 40,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/99cbcd54e2d20157437145e261673ea427ae6364"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a28657286a3811b3c7cbd4427b8af5669bb56a26",
+      "size": 157,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/a28657286a3811b3c7cbd4427b8af5669bb56a26"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0135c77cd66e31b567941374c84b86267476a206",
+      "size": 5073,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/0135c77cd66e31b567941374c84b86267476a206"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/eslint.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea36dd3dc45ddadb9d25dd5e1c74a706dd61a6a9",
+      "size": 568,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ea36dd3dc45ddadb9d25dd5e1c74a706dd61a6a9"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9145f0103e70847f566f624bf5a8ba0489e22da",
+      "size": 516,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/e9145f0103e70847f566f624bf5a8ba0489e22da"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb9f89cedae70800a3df6825b4a1404e8afa6e2d",
+      "size": 86824,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/bb9f89cedae70800a3df6825b4a1404e8afa6e2d"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bd75bd5caf6c49a041b1580b0dc5ed4857f6345",
+      "size": 683,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6bd75bd5caf6c49a041b1580b0dc5ed4857f6345"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/public",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b3834a262b9e590ffb215f5f6f4d64e58df16596",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/b3834a262b9e590ffb215f5f6f4d64e58df16596"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/public/favicon.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0009b833b61b4bf7f13a81541d51cacef6086880",
+      "size": 663,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/0009b833b61b4bf7f13a81541d51cacef6086880"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "943b20084036884b9c0cad45029382ce63af8364",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/943b20084036884b9c0cad45029382ce63af8364"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/src/App.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75581623bd849b4a753063b866c30a8643c1010c",
+      "size": 436,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/75581623bd849b4a753063b866c30a8643c1010c"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/src/components",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "80f0732f5c945951d7ede6e44354ae2618792af5",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/80f0732f5c945951d7ede6e44354ae2618792af5"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/src/components/TerminalFeed.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96117fac21f574e339f0bbb2b3f47a8adc3d30fb",
+      "size": 9258,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/96117fac21f574e339f0bbb2b3f47a8adc3d30fb"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/src/index.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b9e6d538227d75df33a1c062e15d460f93691e3",
+      "size": 17455,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/5b9e6d538227d75df33a1c062e15d460f93691e3"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/src/main.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9a1a6deac8775b5598874b2bc3c7971d82cf211",
+      "size": 229,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b9a1a6deac8775b5598874b2bc3c7971d82cf211"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/src/pages",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3bf6a78809e5f6873ad3ad373d3c8544039bf49b",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/3bf6a78809e5f6873ad3ad373d3c8544039bf49b"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/src/pages/DashboardPage.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a7e021e06136114a9b80440c0ac43629067a83d",
+      "size": 20962,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/0a7e021e06136114a9b80440c0ac43629067a83d"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/src/pages/LandingPage.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c33d6f8cef1648dd256efedb76ca63881a92788",
+      "size": 4637,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/0c33d6f8cef1648dd256efedb76ca63881a92788"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/src/useMousePosition.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "baa7a59e0cffcce7c14249fed43bd80071807d47",
+      "size": 592,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/baa7a59e0cffcce7c14249fed43bd80071807d47"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/src/useScrollObserver.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6017576d89ae6d45d2f90d0de29f4d0681a8f4c5",
+      "size": 735,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6017576d89ae6d45d2f90d0de29f4d0681a8f4c5"
+    },
+    {
+      "path": "telegraph-scholarguard/frontend/vite.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4df06088a2c0557e1564ce21d6c0a94e09ae37a4",
+      "size": 363,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/4df06088a2c0557e1564ce21d6c0a94e09ae37a4"
+    },
+    {
+      "path": "telegraph-supersignal",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0727bc8ae96a28480278d701b29e4d71c63fee2f",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/0727bc8ae96a28480278d701b29e4d71c63fee2f"
+    },
+    {
+      "path": "telegraph-supersignal/.cursor",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5333bea100baacb6fac0f7a82d5eff1f0c7cc0df",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/5333bea100baacb6fac0f7a82d5eff1f0c7cc0df"
+    },
+    {
+      "path": "telegraph-supersignal/.cursor/debug-3c2572.log",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b20d1f2c478997362a7a95c200ca029f6959c8b",
+      "size": 8979,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/2b20d1f2c478997362a7a95c200ca029f6959c8b"
+    },
+    {
+      "path": "telegraph-supersignal/CLAUDE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "417efeb27e11ed96f1405246a6425988e1101cbc",
+      "size": 772,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/417efeb27e11ed96f1405246a6425988e1101cbc"
+    },
+    {
+      "path": "telegraph-supersignal/_deprecated-frontend",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c6851ae9e97b8b1fa841489ed0e506a90b19078d",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/c6851ae9e97b8b1fa841489ed0e506a90b19078d"
+    },
+    {
+      "path": "telegraph-supersignal/_deprecated-frontend/BackgroundAnimation.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13e0e28792b0eb19ca7886854ca020123c366316",
+      "size": 4100,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/13e0e28792b0eb19ca7886854ca020123c366316"
+    },
+    {
+      "path": "telegraph-supersignal/_deprecated-frontend/TerminalFeed.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66f05c2dbcac58af54b5a6e2d307cf17298e389d",
+      "size": 10830,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/66f05c2dbcac58af54b5a6e2d307cf17298e389d"
+    },
+    {
+      "path": "telegraph-supersignal/_deprecated-frontend/subscription.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e5c152bfef9daa618dec903a1dc78d074c1cc0cb",
+      "size": 1457,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/e5c152bfef9daa618dec903a1dc78d074c1cc0cb"
+    },
+    {
+      "path": "telegraph-supersignal/_deprecated-frontend/useAuth.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e019aeb749829769ec1293d51676a41ada1af913",
+      "size": 3460,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/e019aeb749829769ec1293d51676a41ada1af913"
+    },
+    {
+      "path": "telegraph-supersignal/api",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "c467a6d6995311dbe315e1e8822ca55be173842b",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/c467a6d6995311dbe315e1e8822ca55be173842b"
+    },
+    {
+      "path": "telegraph-supersignal/api/.dockerignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f003016b9c3f4a5cd7a973562115dfd12a5604f",
+      "size": 72,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6f003016b9c3f4a5cd7a973562115dfd12a5604f"
+    },
+    {
+      "path": "telegraph-supersignal/api/.env.example",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abb83ba2a5234aa55abaee648a8216854a37ad00",
+      "size": 1449,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/abb83ba2a5234aa55abaee648a8216854a37ad00"
+    },
+    {
+      "path": "telegraph-supersignal/api/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa12baf2024a69c3d5e34e92ffee3c5474973df6",
+      "size": 106,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/fa12baf2024a69c3d5e34e92ffee3c5474973df6"
+    },
+    {
+      "path": "telegraph-supersignal/api/Dockerfile",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "928b179e1cb92279726856ad299d7b5fb171f462",
+      "size": 571,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/928b179e1cb92279726856ad299d7b5fb171f462"
+    },
+    {
+      "path": "telegraph-supersignal/api/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "524ef85fee8a3a7546b19d14e669089e5942e009",
+      "size": 15533,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/524ef85fee8a3a7546b19d14e669089e5942e009"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d3c22d38c92fda73976e2ce55815aab9614bb8dc",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/d3c22d38c92fda73976e2ce55815aab9614bb8dc"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/auth.controller.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e468eff11463f57ba59c379e364a04012d96228",
+      "size": 1538,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/7e468eff11463f57ba59c379e364a04012d96228"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/auth.middleware.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80e491c4db4bcb24b6c7a796f3ba38785545c00b",
+      "size": 753,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/80e491c4db4bcb24b6c7a796f3ba38785545c00b"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/auth.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9bf908253047da6615d4f928bebde45b196ae250",
+      "size": 1160,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/9bf908253047da6615d4f928bebde45b196ae250"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/encryption.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ecea89f4299c55b742fec12569ecb3e00ce66528",
+      "size": 1115,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ecea89f4299c55b742fec12569ecb3e00ce66528"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/eth.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88a0a2a27d87f4d370cace915b866b4aa770dd75",
+      "size": 733,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/88a0a2a27d87f4d370cace915b866b4aa770dd75"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/market-decision.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f18477edbd4afea36b6a9584b8638a9e764dc633",
+      "size": 6104,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/f18477edbd4afea36b6a9584b8638a9e764dc633"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/scraper.cron.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d8a7d16884f1e91958865faf0205d4bf5f8f7b8",
+      "size": 1731,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/1d8a7d16884f1e91958865faf0205d4bf5f8f7b8"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/subscription.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "801270341044e456e4e429e45754fdb869df9ae1",
+      "size": 1663,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/801270341044e456e4e429e45754fdb869df9ae1"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/subscription.controller.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bba2f455ccde2801acfe31cd539b65f84f53fb3d",
+      "size": 1533,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/bba2f455ccde2801acfe31cd539b65f84f53fb3d"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/subscription.middleware.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba05eb413340f4f68e0000a196fae7c69fdd62a2",
+      "size": 726,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ba05eb413340f4f68e0000a196fae7c69fdd62a2"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/subscription.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44ee2a4e9e2fe31318253e3821820df2c2937330",
+      "size": 7020,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/44ee2a4e9e2fe31318253e3821820df2c2937330"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/telegraph-llm.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b092f0045e895bb99327fdb9f3b9e27df65627de",
+      "size": 6066,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b092f0045e895bb99327fdb9f3b9e27df65627de"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/telegraph-news.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5124427e5876060c9548a3b9cc13b8172a5574ec",
+      "size": 6530,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/5124427e5876060c9548a3b9cc13b8172a5574ec"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/user.controller.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0a8155cb3754994cbf7a3b3f5509aa011736491",
+      "size": 1586,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/f0a8155cb3754994cbf7a3b3f5509aa011736491"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/wallet.controller.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2348ae558b7bfee700c9fb5215d919c2b4c1fe9f",
+      "size": 524,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/2348ae558b7bfee700c9fb5215d919c2b4c1fe9f"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/wallet.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "55236f1d96a7acef2edcb7799bfdb7bccccca97b",
+      "size": 1180,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/55236f1d96a7acef2edcb7799bfdb7bccccca97b"
+    },
+    {
+      "path": "telegraph-supersignal/api/_deprecated/x402Fetch.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b4662e1f86ed70c5e589d6df3ced36b480e09de",
+      "size": 2257,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/0b4662e1f86ed70c5e589d6df3ced36b480e09de"
+    },
+    {
+      "path": "telegraph-supersignal/api/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "991e6bd14b3e38a0aefabb2b4a3094e535f9a357",
+      "size": 597,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/991e6bd14b3e38a0aefabb2b4a3094e535f9a357"
+    },
+    {
+      "path": "telegraph-supersignal/api/prisma",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "71c4d4dae5f40e3c5089ab7eeb795af0ee66b8f8",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/71c4d4dae5f40e3c5089ab7eeb795af0ee66b8f8"
+    },
+    {
+      "path": "telegraph-supersignal/api/prisma/schema.prisma",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6293a347364340f7f1f46bd397b2cf98725d3051",
+      "size": 1707,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6293a347364340f7f1f46bd397b2cf98725d3051"
+    },
+    {
+      "path": "telegraph-supersignal/api/scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fa7eb98e726701ff5f8f52c08dfa37ad32a098de",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/fa7eb98e726701ff5f8f52c08dfa37ad32a098de"
+    },
+    {
+      "path": "telegraph-supersignal/api/scripts/check-balance.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc84956a214ec00c12c042c6d19a529e2dbe07e3",
+      "size": 2441,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/fc84956a214ec00c12c042c6d19a529e2dbe07e3"
+    },
+    {
+      "path": "telegraph-supersignal/api/scripts/fund-escrow.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc03dea710bd9352401f1551274f5aa2ec714d23",
+      "size": 3317,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/cc03dea710bd9352401f1551274f5aa2ec714d23"
+    },
+    {
+      "path": "telegraph-supersignal/api/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fc60d6d695b3d2c4a47d9b6cadd53b7daadaef25",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/fc60d6d695b3d2c4a47d9b6cadd53b7daadaef25"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/config",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "70a126e01049862aa1ef11e40102b8c2d737dde6",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/70a126e01049862aa1ef11e40102b8c2d737dde6"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/config/llm.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e84cc354476184be6568efd3f7147456ff78081c",
+      "size": 176,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/e84cc354476184be6568efd3f7147456ff78081c"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/config/market-monitor.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d893e4da289bac80ca690a5865a3d604b33ee398",
+      "size": 1698,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/d893e4da289bac80ca690a5865a3d604b33ee398"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/config/signal.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad98aa79ad02d7d579f1339d622dbded67f1b8a4",
+      "size": 1726,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ad98aa79ad02d7d579f1339d622dbded67f1b8a4"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/controllers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "96bcd6acb814d17761bf258241ffdced56f15f20",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/96bcd6acb814d17761bf258241ffdced56f15f20"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/controllers/signals.controller.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ef455d691f4b8f6453b8a5f9d76d7ad43ab1059",
+      "size": 5644,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/4ef455d691f4b8f6453b8a5f9d76d7ad43ab1059"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/index.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca96c22329e7ff0c6736a58f9a7975befbc9b3f9",
+      "size": 600,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ca96c22329e7ff0c6736a58f9a7975befbc9b3f9"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/routes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6477590fe89c995ff96d01053736990b1c06cd5f",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/6477590fe89c995ff96d01053736990b1c06cd5f"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/routes/api.routes.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a87e7c47497ea562f8141d776d0929c601877b5c",
+      "size": 568,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/a87e7c47497ea562f8141d776d0929c601877b5c"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6cfbe21982876d28cb27f6a900b2f12cf94a08d1",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/6cfbe21982876d28cb27f6a900b2f12cf94a08d1"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/services/market-matcher.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "908c02c40e8c4de623a889f62078b518a4b0055f",
+      "size": 2865,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/908c02c40e8c4de623a889f62078b518a4b0055f"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/services/polymarket.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4beb5841e5ff05e9ef326037f10c30cef1841ad5",
+      "size": 11196,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/4beb5841e5ff05e9ef326037f10c30cef1841ad5"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/services/signal-pipeline.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88514dbcc8b3c94086dc1d82a8947d9f761b9705",
+      "size": 3521,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/88514dbcc8b3c94086dc1d82a8947d9f761b9705"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/services/simulated-trade.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7bb295ee3d5c3c8aa0c05f0e2a8507314bf06cb5",
+      "size": 8259,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/7bb295ee3d5c3c8aa0c05f0e2a8507314bf06cb5"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/services/telegraph-signal.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bfbf4d0843d96dd707d9350992607bb731a76c22",
+      "size": 9464,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/bfbf4d0843d96dd707d9350992607bb731a76c22"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/services/trade-decision.service.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a832a9fbced26f661f6e9b4328d02970e854452f",
+      "size": 4201,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/a832a9fbced26f661f6e9b4328d02970e854452f"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/types",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "18837fc7159f01dd32bb2b353e390cf781d862e9",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/18837fc7159f01dd32bb2b353e390cf781d862e9"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/types/x402-modules.d.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0e9c98daa4134c9b9b39c65a7a9503334335eb7",
+      "size": 902,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/a0e9c98daa4134c9b9b39c65a7a9503334335eb7"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/utils",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3bd74b826a8b8804f3193eb2d0d03e3876b33129",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/3bd74b826a8b8804f3193eb2d0d03e3876b33129"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/utils/llm-client.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7fceec53df47245932113e57437f7c15b8b1e6c6",
+      "size": 1516,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/7fceec53df47245932113e57437f7c15b8b1e6c6"
+    },
+    {
+      "path": "telegraph-supersignal/api/src/utils/prisma.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e54f7a77ec7721dca748d064050ad939150ff88",
+      "size": 107,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/4e54f7a77ec7721dca748d064050ad939150ff88"
+    },
+    {
+      "path": "telegraph-supersignal/api/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3dfff18a89c34bd4f5c9bc2a50c3e1dcf3306715",
+      "size": 391,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/3dfff18a89c34bd4f5c9bc2a50c3e1dcf3306715"
+    },
+    {
+      "path": "telegraph-supersignal/docker-compose.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c47fd021eb45fe8c54787c156abfe86c3bf9a0db",
+      "size": 1523,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/c47fd021eb45fe8c54787c156abfe86c3bf9a0db"
+    },
+    {
+      "path": "telegraph-supersignal/frontend",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "353fceb529b56d06e368406cae38fb327e6a8044",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/353fceb529b56d06e368406cae38fb327e6a8044"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3151b1ecd7243ca169e203681a67534b268e70ba",
+      "size": 331,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/3151b1ecd7243ca169e203681a67534b268e70ba"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f80aa8d2b4ae7097dc378289b3950e4ccf78456",
+      "size": 4974,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6f80aa8d2b4ae7097dc378289b3950e4ccf78456"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/eslint.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e6b472f583e34a1cca751440d4f241495475723",
+      "size": 616,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/5e6b472f583e34a1cca751440d4f241495475723"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef99509687ad6708d1270e5d8ea30fadb4f3c011",
+      "size": 808,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ef99509687ad6708d1270e5d8ea30fadb4f3c011"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ddf267a3015230b3c0236f25f48ed19a389d3f56",
+      "size": 114893,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ddf267a3015230b3c0236f25f48ed19a389d3f56"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e5f6135b1526269cc7e64e833d949a695a4881d",
+      "size": 763,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/3e5f6135b1526269cc7e64e833d949a695a4881d"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/public",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fbc70949e8985b003bcb4978ceb822e65e49dbe3",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/fbc70949e8985b003bcb4978ceb822e65e49dbe3"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/public/favicon.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6893eb13237060adc0c968a690149a49faa2d7d3",
+      "size": 9522,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6893eb13237060adc0c968a690149a49faa2d7d3"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/public/icons.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9522193d9f796a9748e9ad8c952a5df73c87db9",
+      "size": 5031,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/e9522193d9f796a9748e9ad8c952a5df73c87db9"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/public/logos",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4d8ae5f3b0c79860b6b730842d31570357b18c46",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/4d8ae5f3b0c79860b6b730842d31570357b18c46"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/public/logos/polygon-matic-logo.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d719c065a47a6a58732a5beaa6c17191c22a0eeb",
+      "size": 64571,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/d719c065a47a6a58732a5beaa6c17191c22a0eeb"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/public/logos/usd-coin-usdc-logo.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb2bc4802d50cfbf3101256f64bebf2e35f3cab3",
+      "size": 120909,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/fb2bc4802d50cfbf3101256f64bebf2e35f3cab3"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/public/supersignal-favicon.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f17046dbedff9a930754d0e19af9aade22ad42a4",
+      "size": 416,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/f17046dbedff9a930754d0e19af9aade22ad42a4"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/scratch",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6cca15d51314b3ccee9fbf69655c70fe5da362b5",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/6cca15d51314b3ccee9fbf69655c70fe5da362b5"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/scratch/check_tags.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cc20b331958e8f168d540eea31e57be84ebc227",
+      "size": 1990,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/9cc20b331958e8f168d540eea31e57be84ebc227"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "70e4a1fb1b37daa4127c6a2c93d6dabae89ad2a1",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/70e4a1fb1b37daa4127c6a2c93d6dabae89ad2a1"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/src/App.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fab7f311a27db6b6ba8d93f403adf684fe208c85",
+      "size": 9489,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/fab7f311a27db6b6ba8d93f403adf684fe208c85"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/src/App.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6afc6a692649534633771b5eb773260dfdd515e5",
+      "size": 16986,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6afc6a692649534633771b5eb773260dfdd515e5"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/src/assets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "259905ce2a853d5633fdee221478584b13753f7b",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/259905ce2a853d5633fdee221478584b13753f7b"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/src/assets/hero.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc51a3d20ad4bc961b596a6adfd686685cd84bb0",
+      "size": 44919,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/cc51a3d20ad4bc961b596a6adfd686685cd84bb0"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/src/assets/react.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c87de9bb3358469122cc991d5cf578927246184",
+      "size": 4126,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6c87de9bb3358469122cc991d5cf578927246184"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/src/assets/vite.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5101b674df391399da71c767aa5c976426c9dc7a",
+      "size": 8709,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/5101b674df391399da71c767aa5c976426c9dc7a"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/src/index.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb5121316470f9c33cfb0077729d1e9bd8ab024a",
+      "size": 3252,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/bb5121316470f9c33cfb0077729d1e9bd8ab024a"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/src/main.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bef5202a32cbd0632c43de40f6e908532903fd42",
+      "size": 230,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/bef5202a32cbd0632c43de40f6e908532903fd42"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/src/utils",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "f72d5d50dd3798311e1761c3898fc86b577b4a19",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/f72d5d50dd3798311e1761c3898fc86b577b4a19"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/src/utils/api.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6095d351ce88c515068fad73a8d801b80e59af96",
+      "size": 99,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6095d351ce88c515068fad73a8d801b80e59af96"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/tsconfig.app.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d29c885f28d69fb17925e962f0f309dd7a5352c",
+      "size": 633,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/1d29c885f28d69fb17925e962f0f309dd7a5352c"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ffef600d959ec9e396d5a260bd3f5b927b2cef8",
+      "size": 119,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/1ffef600d959ec9e396d5a260bd3f5b927b2cef8"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/tsconfig.node.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3c52ea64c6cd6bad118474410f5322f48e257a6",
+      "size": 591,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/d3c52ea64c6cd6bad118474410f5322f48e257a6"
+    },
+    {
+      "path": "telegraph-supersignal/frontend/vite.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba5efa4830bdeba75b9236eebd8b3461c7d85382",
+      "size": 410,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ba5efa4830bdeba75b9236eebd8b3461c7d85382"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "8fc24716840b9ce10f22b506aa7bbcdc0fbcd80f",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/8fc24716840b9ce10f22b506aa7bbcdc0fbcd80f"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "342cb10055ef195af3a201a899f55da568290726",
+      "size": 37,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/342cb10055ef195af3a201a899f55da568290726"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "356d362c81019b5dc08e884c51822c2659bc8848",
+      "size": 3407,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/356d362c81019b5dc08e884c51822c2659bc8848"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/components.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ffe928f5b6dfe484f57a5fd47d0487f21e164fa3",
+      "size": 430,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ffe928f5b6dfe484f57a5fd47d0487f21e164fa3"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/eslint.config.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c85fb67c463f20d1ee449b0ffee725a61dfb9259",
+      "size": 393,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/c85fb67c463f20d1ee449b0ffee725a61dfb9259"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/next-env.d.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b3be0840f3f6a2bc663b53f4b17d05d2d924df6",
+      "size": 211,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/1b3be0840f3f6a2bc663b53f4b17d05d2d924df6"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/next.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00c940ebfa835e6b126078c8b03a2c9a0dd136f7",
+      "size": 165,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/00c940ebfa835e6b126078c8b03a2c9a0dd136f7"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1897bb6335bc3980758863a8c795ec41efc8674",
+      "size": 1196,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/c1897bb6335bc3980758863a8c795ec41efc8674"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/postcss.config.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7bcb4b1ee14cd5e25078c2c934529afdd2a7df9",
+      "size": 81,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/c7bcb4b1ee14cd5e25078c2c934529afdd2a7df9"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b458a36c0bb1b42e17be5c68b11bcc484068dda9",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/b458a36c0bb1b42e17be5c68b11bcc484068dda9"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "130af0e04c3bfa8249bfb48f73dda653101e599a",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/130af0e04c3bfa8249bfb48f73dda653101e599a"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/Earth.jpg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4ba93831998373eb8ee71e4835a002a7f0707ff",
+      "size": 34106,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b4ba93831998373eb8ee71e4835a002a7f0707ff"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/Kalshi_Logo.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f6081b63e1bd82464994bda0b2554b379cf3ca6",
+      "size": 147285,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/3f6081b63e1bd82464994bda0b2554b379cf3ca6"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/Logo.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56c46327fd244008aaccb8bf4b4f56270fdc412f",
+      "size": 456553,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/56c46327fd244008aaccb8bf4b4f56270fdc412f"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/LogoTransparent.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd4f1ccf6dcd34867a8f5fc5b7342d4b53d0dfdf",
+      "size": 140455,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/dd4f1ccf6dcd34867a8f5fc5b7342d4b53d0dfdf"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/Polymarket.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62da8248611166c57250e374b1dd528c8fc5a718",
+      "size": 221866,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/62da8248611166c57250e374b1dd528c8fc5a718"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/SolSplitter.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39f8f71921f53e47dd7214c83b1be6a81e36c1fd",
+      "size": 1192935,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/39f8f71921f53e47dd7214c83b1be6a81e36c1fd"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/add-expense-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19c82d3aab655be10e9d366d7379edf1c8e7d9f6",
+      "size": 839130,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/19c82d3aab655be10e9d366d7379edf1c8e7d9f6"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/add-expense.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd9f23658c5108f0ae2971acb80e353cbe4936a9",
+      "size": 14812,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/dd9f23658c5108f0ae2971acb80e353cbe4936a9"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/choose-icon-01.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57abb3c02e17f9621c226162d0b1477995a86df6",
+      "size": 7643,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/57abb3c02e17f9621c226162d0b1477995a86df6"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/choose-icon-02.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f9294ef007f9848517104d762521d3c9772c96db",
+      "size": 5327,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/f9294ef007f9848517104d762521d3c9772c96db"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/choose-icon-03.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e35b9adfdb76ada0552692ba70d9632d391a9483",
+      "size": 4694,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/e35b9adfdb76ada0552692ba70d9632d391a9483"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/core-feature.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e66379e6a49330cf1af5ce8b993cb6f9a9f7b6a6",
+      "size": 373,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/e66379e6a49330cf1af5ce8b993cb6f9a9f7b6a6"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/details-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1ac57360fdcd1aa1f9c890c99132248fe34f93fe",
+      "size": 916284,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/1ac57360fdcd1aa1f9c890c99132248fe34f93fe"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/details.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "067867fdbcb5ef87702afb234b92759a61374dd1",
+      "size": 20566,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/067867fdbcb5ef87702afb234b92759a61374dd1"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/facets.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e5114df564a1b08845e3cbbdecd43859302d290",
+      "size": 190826,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/8e5114df564a1b08845e3cbbdecd43859302d290"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/feature-02.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b088b1036c2f1b5a4504f8662d478a815042e23d",
+      "size": 151406,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b088b1036c2f1b5a4504f8662d478a815042e23d"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/feature-icon-01.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56c022a6452cb6ab9aea379c5510adcb5e7481fd",
+      "size": 5963,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/56c022a6452cb6ab9aea379c5510adcb5e7481fd"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/feature-icon-02.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e93270b15a7e34fd30b6aea358ee611f68cad030",
+      "size": 3750,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/e93270b15a7e34fd30b6aea358ee611f68cad030"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/feature-icon-03.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d18c146d70548fb794b74afc210eca6c48c3cedc",
+      "size": 6308,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/d18c146d70548fb794b74afc210eca6c48c3cedc"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/feature-icon-04.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86fe85a36c75ca6dcf5442e35dac33731298ccdd",
+      "size": 4522,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/86fe85a36c75ca6dcf5442e35dac33731298ccdd"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/feature-icon-05.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db2c1bac9b66ece58f2e4a26dff1ef21f3eb4f0a",
+      "size": 3004,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/db2c1bac9b66ece58f2e4a26dff1ef21f3eb4f0a"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/feature-icon-06.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a83778da1e7a9247b245c3a3eb83082fca4a349a",
+      "size": 3962,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/a83778da1e7a9247b245c3a3eb83082fca4a349a"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/friends-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8dfc7e861ae89519baa2fda2ea83a5345615b75",
+      "size": 664944,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b8dfc7e861ae89519baa2fda2ea83a5345615b75"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/friends.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80b0f8951bf740b046652941643192be91a2e81f",
+      "size": 21834,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/80b0f8951bf740b046652941643192be91a2e81f"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/group-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2808549e7b09bde490c1dfe81621711b436e5c0",
+      "size": 620567,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b2808549e7b09bde490c1dfe81621711b436e5c0"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/group-detail.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05fdb144f31e3d842acd5c640f34d3c72949af8f",
+      "size": 55940,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/05fdb144f31e3d842acd5c640f34d3c72949af8f"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/group.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a2a96c42c24f5856dfee9fe6be18ad4bb7ce51b",
+      "size": 15946,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6a2a96c42c24f5856dfee9fe6be18ad4bb7ce51b"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/hero.webp",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50d7c08d6baaa0d2a1322f0fb9fa5e7f882e86c1",
+      "size": 115838,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/50d7c08d6baaa0d2a1322f0fb9fa5e7f882e86c1"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/kamino.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac4e24b0a163d4fa8d3463b3c03973d353e7adc8",
+      "size": 45080,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ac4e24b0a163d4fa8d3463b3c03973d353e7adc8"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/logo-2.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24401cc1d9ce81bf819b55255f5bb83c863e40c2",
+      "size": 228912,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/24401cc1d9ce81bf819b55255f5bb83c863e40c2"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/marginfi.jpeg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54347efb26821c96e041d0c7feb74cdea0fb8334",
+      "size": 3352,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/54347efb26821c96e041d0c7feb74cdea0fb8334"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/mockuper.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3acd01871965a03c4595b6a5a48439f0ac85ab11",
+      "size": 163178,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/3acd01871965a03c4595b6a5a48439f0ac85ab11"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/privy.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "243a20ab873f9d22677b634049f7b1c5913f9bc3",
+      "size": 1015,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/243a20ab873f9d22677b634049f7b1c5913f9bc3"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/pro-feature.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07ba31d0f9de47ffef88d3b01e0d24c2c9a9ddd9",
+      "size": 330,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/07ba31d0f9de47ffef88d3b01e0d24c2c9a9ddd9"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/raydium.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a61be8be75ffd71c4e2e95db38a1514651c1d253",
+      "size": 15347,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/a61be8be75ffd71c4e2e95db38a1514651c1d253"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/settle-up-1.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "01ab7931d6f616e3e9b77bda93e8a72ea7d69026",
+      "size": 685017,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/01ab7931d6f616e3e9b77bda93e8a72ea7d69026"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/public/images/settle-up.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75df875c36d0f5e7360c6148b60ebfa192e018ce",
+      "size": 12911,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/75df875c36d0f5e7360c6148b60ebfa192e018ce"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "abe4f24e3c6ababd5489354f519aae721e3a91a3",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/abe4f24e3c6ababd5489354f519aae721e3a91a3"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/app",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ab7ef850d670cdf87de4d34998c3d064166ef891",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/ab7ef850d670cdf87de4d34998c3d064166ef891"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/app/favicon.ico",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56c46327fd244008aaccb8bf4b4f56270fdc412f",
+      "size": 456553,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/56c46327fd244008aaccb8bf4b4f56270fdc412f"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/app/globals.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba19cd35793e233265292dfa0c4df41d7b6e535d",
+      "size": 9724,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ba19cd35793e233265292dfa0c4df41d7b6e535d"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/app/layout.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f44410966599e8471fe069d107d67d89b69f152",
+      "size": 1430,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/5f44410966599e8471fe069d107d67d89b69f152"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/app/page.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "632908ef5b8e0ce7e2fbd22465f959601f4e7c9f",
+      "size": 976,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/632908ef5b8e0ce7e2fbd22465f959601f4e7c9f"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5c3b255f6c500a25c62f86a5acbb81f0dc336aa3",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/5c3b255f6c500a25c62f86a5acbb81f0dc336aa3"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/footer.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69911be15c663296bed6b3bde1881751b414f69",
+      "size": 1186,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/e69911be15c663296bed6b3bde1881751b414f69"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/header.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca44e40fadb43ef954aaf76420f3d61a6a845597",
+      "size": 4875,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ca44e40fadb43ef954aaf76420f3d61a6a845597"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/hero-section-new.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2656a93482c6f84b50921c796b30954a9284c5a7",
+      "size": 3073,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/2656a93482c6f84b50921c796b30954a9284c5a7"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/hero-section.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f092347383eac4a40a16a1b74a12b0e15b37257",
+      "size": 5924,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/2f092347383eac4a40a16a1b74a12b0e15b37257"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/sections",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4e2baf9bd7c238ae3c8395a4ded0186872e016b2",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/4e2baf9bd7c238ae3c8395a4ded0186872e016b2"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/sections/call-to-action-section.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1f48983f26a7b33f4e0ca6322679a0bb150509eb",
+      "size": 1748,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/1f48983f26a7b33f4e0ca6322679a0bb150509eb"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/sections/decision-engine-section.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2673f3270822a7b7ed5e5e3d192623204d17082e",
+      "size": 4576,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/2673f3270822a7b7ed5e5e3d192623204d17082e"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/sections/defi-section.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8975ea8d05aecb7cf6876c24a60de205c108ba44",
+      "size": 3870,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/8975ea8d05aecb7cf6876c24a60de205c108ba44"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/sections/how-it-works-section.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6b720931aca2a0fbcb43bdb144f8e218ce921d2",
+      "size": 4020,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/f6b720931aca2a0fbcb43bdb144f8e218ce921d2"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/sections/integrations-partnerships-section.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ace48e344f93e53ad10527a544403179be4c2ca",
+      "size": 4295,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/0ace48e344f93e53ad10527a544403179be4c2ca"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/sections/wallets-section.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "830184170e7cfdd3b282f39de3f77432525032fd",
+      "size": 3961,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/830184170e7cfdd3b282f39de3f77432525032fd"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/shared",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "27aa6ef7bb52251303ee574becca4d4c87a6624f",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/27aa6ef7bb52251303ee574becca4d4c87a6624f"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/shared/counter.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5a7755440e08f9058ee50327169dc45e139814e",
+      "size": 559,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/a5a7755440e08f9058ee50327169dc45e139814e"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/ui",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "e09d71610f4e023ad3a68014c61e143f17959524",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/e09d71610f4e023ad3a68014c61e143f17959524"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/ui/button.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2df8dce675fed0712d021fa45245289ecd26c88",
+      "size": 2123,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/a2df8dce675fed0712d021fa45245289ecd26c88"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/ui/navigation-menu.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1199945c49485cc3fb9f86c0372ac550fe01cce5",
+      "size": 6664,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/1199945c49485cc3fb9f86c0372ac550fe01cce5"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/components/ui/sheet.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84649ad0ffd80bdd74dac8bcced074cf63e43233",
+      "size": 4090,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/84649ad0ffd80bdd74dac8bcced074cf63e43233"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/data",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "fde078f22e3e2501546639e23737de00419f257a",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/fde078f22e3e2501546639e23737de00419f257a"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/data/features.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be2193d456d95cdf780bf9671839f1fcfa88a3f7",
+      "size": 1582,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/be2193d456d95cdf780bf9671839f1fcfa88a3f7"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/data/why-choose-us.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fad9af1fac312900bcca0382e56153ed29670419",
+      "size": 779,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/fad9af1fac312900bcca0382e56153ed29670419"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/hooks",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4a6dc969ddeffcf74fa6b2477121d08a939469c2",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/4a6dc969ddeffcf74fa6b2477121d08a939469c2"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/hooks/use-count-up.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf2bc845d8a823b00b52bf0cdc6e3417bb93684d",
+      "size": 718,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/cf2bc845d8a823b00b52bf0cdc6e3417bb93684d"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/lib",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ce26b604897ee3f2f592397756305b373ef794d2",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/ce26b604897ee3f2f592397756305b373ef794d2"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/lib/utils.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a5ef193506d07d0459fec4f187af08283094d7c8",
+      "size": 169,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/a5ef193506d07d0459fec4f187af08283094d7c8"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/providers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "febffaa42bdbb5ee41567e4bec9169468d6da891",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/febffaa42bdbb5ee41567e4bec9169468d6da891"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/src/providers/index.tsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44763460ccaff5af3a3ab97c4af1561630e5aa22",
+      "size": 632,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/44763460ccaff5af3a3ab97c4af1561630e5aa22"
+    },
+    {
+      "path": "telegraph-supersignal/landing-page/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1334095f876a408c10f2357faaced969ec090ab",
+      "size": 602,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/c1334095f876a408c10f2357faaced969ec090ab"
+    },
+    {
+      "path": "telegraph-supersignal/netlify.toml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd944516862cbe2520b19b4cb80a025068ee12cc",
+      "size": 78,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/dd944516862cbe2520b19b4cb80a025068ee12cc"
+    },
+    {
+      "path": "telegraph-supersignal/postman_collection.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc9fa4db8e09dbf8682f777fd4c57ce636fbca8f",
+      "size": 3951,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/bc9fa4db8e09dbf8682f777fd4c57ce636fbca8f"
+    },
+    {
+      "path": "telegraph-supersignal/readme.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63a915a4ffd6f70ae45bec9f478a43c3ab9a44f2",
+      "size": 4307,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/63a915a4ffd6f70ae45bec9f478a43c3ab9a44f2"
+    },
+    {
+      "path": "telegraph-trustfilter",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a2fa68215d0b50af88a56b18d6e2c6498e8df99d",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/a2fa68215d0b50af88a56b18d6e2c6498e8df99d"
+    },
+    {
+      "path": "telegraph-trustfilter/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "285eeb180ba27136c6e5043fb28936b7128d5723",
+      "size": 3127,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/285eeb180ba27136c6e5043fb28936b7128d5723"
+    },
+    {
+      "path": "telegraph-trustfilter/api",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "952e496440c9cb7447d10688f805df198ebdde32",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/952e496440c9cb7447d10688f805df198ebdde32"
+    },
+    {
+      "path": "telegraph-trustfilter/api/.env.example",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5006808d7e8b19f4f129f7d657dd8da6e043cae3",
+      "size": 134,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/5006808d7e8b19f4f129f7d657dd8da6e043cae3"
+    },
+    {
+      "path": "telegraph-trustfilter/api/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa0926aa82be4ea860ccaba7f849bfdeba82ce41",
+      "size": 31,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/aa0926aa82be4ea860ccaba7f849bfdeba82ce41"
+    },
+    {
+      "path": "telegraph-trustfilter/api/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dc5a823df216b7b477154af5571b356c7a696307",
+      "size": 9861,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/dc5a823df216b7b477154af5571b356c7a696307"
+    },
+    {
+      "path": "telegraph-trustfilter/api/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c7c5a641c532214f346f8bfb766d4257d62598a",
+      "size": 139183,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/0c7c5a641c532214f346f8bfb766d4257d62598a"
+    },
+    {
+      "path": "telegraph-trustfilter/api/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2c06a17a63336807847a474558f44feb1a0400e",
+      "size": 683,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b2c06a17a63336807847a474558f44feb1a0400e"
+    },
+    {
+      "path": "telegraph-trustfilter/api/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "af4c8806e91277fb1adb2d39cb0eb91b45e31c85",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/af4c8806e91277fb1adb2d39cb0eb91b45e31c85"
+    },
+    {
+      "path": "telegraph-trustfilter/api/src/app.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0df6df689fb9a173639f9b92a8f25cf6755947c3",
+      "size": 1712,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/0df6df689fb9a173639f9b92a8f25cf6755947c3"
+    },
+    {
+      "path": "telegraph-trustfilter/api/src/config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b218ec0c7658a53ae7b20a4d8ebd8515f234ae85",
+      "size": 1238,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b218ec0c7658a53ae7b20a4d8ebd8515f234ae85"
+    },
+    {
+      "path": "telegraph-trustfilter/api/src/loadLocalEnv.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ff28e9c4343b4bfb3d9b4d25286bb5d86fe63bb",
+      "size": 1169,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/2ff28e9c4343b4bfb3d9b4d25286bb5d86fe63bb"
+    },
+    {
+      "path": "telegraph-trustfilter/api/src/routes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "588c9bfbc82d534a32b7919d195f8482c4d33ad4",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/588c9bfbc82d534a32b7919d195f8482c4d33ad4"
+    },
+    {
+      "path": "telegraph-trustfilter/api/src/routes/analyzeRoute.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b83eb19dea27ce6cd13b28369f493f5568f76d3f",
+      "size": 1260,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b83eb19dea27ce6cd13b28369f493f5568f76d3f"
+    },
+    {
+      "path": "telegraph-trustfilter/api/src/server.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77d8bb54826c0d118178a1e2442e1eb79dfacc42",
+      "size": 1274,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/77d8bb54826c0d118178a1e2442e1eb79dfacc42"
+    },
+    {
+      "path": "telegraph-trustfilter/api/src/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0e79fe05ca07b4cac4f8ea0d89c5f1e5cda5f587",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/0e79fe05ca07b4cac4f8ea0d89c5f1e5cda5f587"
+    },
+    {
+      "path": "telegraph-trustfilter/api/src/services/scamAnalysisService.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd432d3ff2b01aef6accd84762b0765416d4e5cd",
+      "size": 5378,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/fd432d3ff2b01aef6accd84762b0765416d4e5cd"
+    },
+    {
+      "path": "telegraph-trustfilter/api/src/types.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "581e51750de9cd37a73bd8083d5c5038a78d3940",
+      "size": 378,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/581e51750de9cd37a73bd8083d5c5038a78d3940"
+    },
+    {
+      "path": "telegraph-trustfilter/api/src/x402Fetch.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b7c2f1124e8d7718836764f65039bfcc6ae6542",
+      "size": 2851,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6b7c2f1124e8d7718836764f65039bfcc6ae6542"
+    },
+    {
+      "path": "telegraph-trustfilter/api/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60f2ef2a0a5939b031741b36fb8a6fd319e9fc0d",
+      "size": 307,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/60f2ef2a0a5939b031741b36fb8a6fd319e9fc0d"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d1635b2be2a80fd05d6a2998699ff648814c625b",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/d1635b2be2a80fd05d6a2998699ff648814c625b"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/.env.example",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d1bf5ff59589cae68929510a857291dceb55318",
+      "size": 18,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/2d1bf5ff59589cae68929510a857291dceb55318"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b08070c102cf4a9d06bb24c2689dd1273a96513",
+      "size": 33,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/5b08070c102cf4a9d06bb24c2689dd1273a96513"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c2e4f349052e35e8a9f43402e8d38631fbcbf01",
+      "size": 5399,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/7c2e4f349052e35e8a9f43402e8d38631fbcbf01"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/ecosystem.trustfilter-fe.config.cjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bf90a7bdb4e53f8ea003c9e01b0c656f65999c2e",
+      "size": 234,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/bf90a7bdb4e53f8ea003c9e01b0c656f65999c2e"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/eslint.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea36dd3dc45ddadb9d25dd5e1c74a706dd61a6a9",
+      "size": 568,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ea36dd3dc45ddadb9d25dd5e1c74a706dd61a6a9"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "198345a2097e596e2ca14fe2d40713cb262c3fd6",
+      "size": 502,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/198345a2097e596e2ca14fe2d40713cb262c3fd6"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1f76d20444fc99413cd9f42f20e2ac00678ff2f",
+      "size": 86823,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b1f76d20444fc99413cd9f42f20e2ac00678ff2f"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e62958fac4773467b6966560d6219a75da835ed",
+      "size": 682,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/9e62958fac4773467b6966560d6219a75da835ed"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a30ea1861be03fd603aec5ab2c91300f7faaabcf",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/a30ea1861be03fd603aec5ab2c91300f7faaabcf"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/src/App.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e8df9d6f3e292df4a9d0552a96bee167ece2fdc",
+      "size": 409,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/8e8df9d6f3e292df4a9d0552a96bee167ece2fdc"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/src/components",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bcb5f4535b7071ae15ae1ba365bc68657c834b60",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/bcb5f4535b7071ae15ae1ba365bc68657c834b60"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/src/components/TerminalFeed.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fdffacd2a5327a4de07f586ff6f1e4e4b7e17166",
+      "size": 6476,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/fdffacd2a5327a4de07f586ff6f1e4e4b7e17166"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/src/index.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f61c9491d823cda4619231ebe0eba61bf5c71a2",
+      "size": 11815,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/0f61c9491d823cda4619231ebe0eba61bf5c71a2"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/src/main.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9a1a6deac8775b5598874b2bc3c7971d82cf211",
+      "size": 229,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b9a1a6deac8775b5598874b2bc3c7971d82cf211"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/src/pages",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "6370863fad1e764c562fdc0da89c46497daea909",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/6370863fad1e764c562fdc0da89c46497daea909"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/src/pages/DashboardPage.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c8b8f49f838d321601000c37d690d692e0d4bb2",
+      "size": 9988,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/4c8b8f49f838d321601000c37d690d692e0d4bb2"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/src/pages/LandingPage.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f31ae2656e243e39085b11772afdbbe25c39f88",
+      "size": 1630,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/0f31ae2656e243e39085b11772afdbbe25c39f88"
+    },
+    {
+      "path": "telegraph-trustfilter/frontend/vite.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38b7f0eb0233299614ba5ae18f9e49b81536356e",
+      "size": 362,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/38b7f0eb0233299614ba5ae18f9e49b81536356e"
+    },
+    {
+      "path": "telegraph-truthwire",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9e04a8230e995b3c24e1532cd1e452065b40afee",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/9e04a8230e995b3c24e1532cd1e452065b40afee"
+    },
+    {
+      "path": "telegraph-truthwire/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76a9d3fe25d89bb328109582a01d6324785b03b4",
+      "size": 3172,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/76a9d3fe25d89bb328109582a01d6324785b03b4"
+    },
+    {
+      "path": "telegraph-truthwire/api",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "10ec84a1fc8fe3f9e8725a55efb4e9a56b69d0fe",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/10ec84a1fc8fe3f9e8725a55efb4e9a56b69d0fe"
+    },
+    {
+      "path": "telegraph-truthwire/api/.env.example",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "938806f02f42e344aed6fa3bbcea5aae5345ebee",
+      "size": 1504,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/938806f02f42e344aed6fa3bbcea5aae5345ebee"
+    },
+    {
+      "path": "telegraph-truthwire/api/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66ec7116ff17bbfac19daac83d3e8419e0794d2f",
+      "size": 608,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/66ec7116ff17bbfac19daac83d3e8419e0794d2f"
+    },
+    {
+      "path": "telegraph-truthwire/api/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cdfaf9f945d8edceee9f9350470df9a5539bea79",
+      "size": 14920,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/cdfaf9f945d8edceee9f9350470df9a5539bea79"
+    },
+    {
+      "path": "telegraph-truthwire/api/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7456890bdee876babbf675154a7d3ff343d02f4b",
+      "size": 774,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/7456890bdee876babbf675154a7d3ff343d02f4b"
+    },
+    {
+      "path": "telegraph-truthwire/api/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4e92453d1f70afe79f10b7fd90a560199f9e902b",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/4e92453d1f70afe79f10b7fd90a560199f9e902b"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/app.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5983074d391113f39667438021437926ff791052",
+      "size": 2495,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/5983074d391113f39667438021437926ff791052"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/clients",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "db923def2fe025120ee8ed41f23d70ba04005c90",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/db923def2fe025120ee8ed41f23d70ba04005c90"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/clients/bitmindClient.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42ac5a2ac3f1265b2f0336d035271e74882f1dcf",
+      "size": 3262,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/42ac5a2ac3f1265b2f0336d035271e74882f1dcf"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/clients/itsAiClient.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1433a78562ad10487fc1ac1f10f9fe99209d92b8",
+      "size": 3432,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/1433a78562ad10487fc1ac1f10f9fe99209d92b8"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "284c4aff6afd69a0d54c6781465b4a5be78af0b3",
+      "size": 1559,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/284c4aff6afd69a0d54c6781465b4a5be78af0b3"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/errors.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e365ef4f099c3322fe4120ba8eb339a830ce477b",
+      "size": 1688,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/e365ef4f099c3322fe4120ba8eb339a830ce477b"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/loadLocalEnv.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ff28e9c4343b4bfb3d9b4d25286bb5d86fe63bb",
+      "size": 1169,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/2ff28e9c4343b4bfb3d9b4d25286bb5d86fe63bb"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/providers",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ad74e0da7817df2e56e56aee121fec81af73461c",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/ad74e0da7817df2e56e56aee121fec81af73461c"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/providers/vxTwitterPostProvider.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32d9b2d3f39b083b84230bed1952bf60f039c20d",
+      "size": 3528,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/32d9b2d3f39b083b84230bed1952bf60f039c20d"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/providers/xPostProvider.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "048c633c17e346aa78c8d2d7baf80b9d053e2f2c",
+      "size": 133,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/048c633c17e346aa78c8d2d7baf80b9d053e2f2c"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/routes",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5db967dcbd9db23ec8cb156bb26546f8e2b97018",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/5db967dcbd9db23ec8cb156bb26546f8e2b97018"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/routes/postDetailsRoute.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1a6b2229d633be6cbd9bc1e2c05f5c3571923bd",
+      "size": 1053,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/f1a6b2229d633be6cbd9bc1e2c05f5c3571923bd"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/routes/verifyRoute.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c87217d1e08fa13ba0e91e6aac6307c3bd04dc56",
+      "size": 1083,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/c87217d1e08fa13ba0e91e6aac6307c3bd04dc56"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/server.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9fc988a6e11e55e99f38d2d9fd9a81aa75f3e57f",
+      "size": 1274,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/9fc988a6e11e55e99f38d2d9fd9a81aa75f3e57f"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/services",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b9e36947e1f3d02c7b5017cb2f2c763ce3174ffc",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/b9e36947e1f3d02c7b5017cb2f2c763ce3174ffc"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/services/verificationService.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef3f170ce9f36fcb24adbeedd31ee79ba30c3e31",
+      "size": 7163,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ef3f170ce9f36fcb24adbeedd31ee79ba30c3e31"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/services/xPostService.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4aea2c617add60b9e516924076de84aa338c42b",
+      "size": 616,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/f4aea2c617add60b9e516924076de84aa338c42b"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/types.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae0c366bbef9d2b43d49ad8a60d9c750a645c371",
+      "size": 346,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ae0c366bbef9d2b43d49ad8a60d9c750a645c371"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/validation",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7c30b9c0758138d9d8c83c8aa03152d1ca04f134",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/7c30b9c0758138d9d8c83c8aa03152d1ca04f134"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/validation/xPostUrl.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77e3e9682e406c19a8a8df8c41635ec6eb7c00f0",
+      "size": 660,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/77e3e9682e406c19a8a8df8c41635ec6eb7c00f0"
+    },
+    {
+      "path": "telegraph-truthwire/api/src/x402Fetch.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b7c2f1124e8d7718836764f65039bfcc6ae6542",
+      "size": 2851,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6b7c2f1124e8d7718836764f65039bfcc6ae6542"
+    },
+    {
+      "path": "telegraph-truthwire/api/tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ccbbf3a655e42da67304142523170d2abc9edd9e",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/ccbbf3a655e42da67304142523170d2abc9edd9e"
+    },
+    {
+      "path": "telegraph-truthwire/api/tests/post-details.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb0ce460de777467319ee609dea7def77d6491d8",
+      "size": 1448,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/fb0ce460de777467319ee609dea7def77d6491d8"
+    },
+    {
+      "path": "telegraph-truthwire/api/tests/verify.validation.test.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cf68f3128d3cf1334548f95913a5cdd516b8433",
+      "size": 1415,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/8cf68f3128d3cf1334548f95913a5cdd516b8433"
+    },
+    {
+      "path": "telegraph-truthwire/api/tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60f2ef2a0a5939b031741b36fb8a6fd319e9fc0d",
+      "size": 307,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/60f2ef2a0a5939b031741b36fb8a6fd319e9fc0d"
+    },
+    {
+      "path": "telegraph-truthwire/api/vitest.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "651c9797991c80b14e4b71ee06cc358148c908f1",
+      "size": 156,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/651c9797991c80b14e4b71ee06cc358148c908f1"
+    },
+    {
+      "path": "telegraph-truthwire/frontend",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "42f6fd4bf59390a27f7bcd48211d9b1b158259f2",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/42f6fd4bf59390a27f7bcd48211d9b1b158259f2"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/.env.example",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5b134b4005b322aa6b6745afbb96db242e18721a",
+      "size": 648,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/5b134b4005b322aa6b6745afbb96db242e18721a"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/.gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64177a1b9cab0009c279fcb9b0dd6437446abe19",
+      "size": 276,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/64177a1b9cab0009c279fcb9b0dd6437446abe19"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52174b3e93b8cab4973304c8c99ced8b12f3dc59",
+      "size": 8192,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/52174b3e93b8cab4973304c8c99ced8b12f3dc59"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/eslint.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea36dd3dc45ddadb9d25dd5e1c74a706dd61a6a9",
+      "size": 568,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ea36dd3dc45ddadb9d25dd5e1c74a706dd61a6a9"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/index.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "479fa39070b205d872d081717340269dc56fb7c5",
+      "size": 513,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/479fa39070b205d872d081717340269dc56fb7c5"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7bb3b3b091eeb9102442347681aa8c21601fed9",
+      "size": 983,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b7bb3b3b091eeb9102442347681aa8c21601fed9"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/public",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "a8ccc2e38d51ccbead5966b72b249f53f40c6df5",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/a8ccc2e38d51ccbead5966b72b249f53f40c6df5"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/public/favicon.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7aca0c0b7b0b3b9687fa92f3d644b93623af8a49",
+      "size": 390,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/7aca0c0b7b0b3b9687fa92f3d644b93623af8a49"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/public/icons.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9522193d9f796a9748e9ad8c952a5df73c87db9",
+      "size": 5031,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/e9522193d9f796a9748e9ad8c952a5df73c87db9"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "15d23775da6aac7f117f39859f891c0309336e9b",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/15d23775da6aac7f117f39859f891c0309336e9b"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/App.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5ce3c4c40517fb83f518f1a10ed3b19840a9f4e",
+      "size": 413,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/b5ce3c4c40517fb83f518f1a10ed3b19840a9f4e"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/assets",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cff299901617c708226dccca2b0bf0ab0378c5fa",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/cff299901617c708226dccca2b0bf0ab0378c5fa"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/assets/hero.png",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "02251f4b956c55af2d76fd0788124d7eee2b45eb",
+      "size": 13057,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/02251f4b956c55af2d76fd0788124d7eee2b45eb"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/assets/react.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c87de9bb3358469122cc991d5cf578927246184",
+      "size": 4126,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/6c87de9bb3358469122cc991d5cf578927246184"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/assets/vite.svg",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5101b674df391399da71c767aa5c976426c9dc7a",
+      "size": 8709,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/5101b674df391399da71c767aa5c976426c9dc7a"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/components",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "4bc343716896b11bbaca5154be2ac4cd407469a0",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/4bc343716896b11bbaca5154be2ac4cd407469a0"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/components/TerminalFeed.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "006c8931f70f6d390bfb3b62239dabda913a9e21",
+      "size": 11750,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/006c8931f70f6d390bfb3b62239dabda913a9e21"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/index.css",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c99da361dcc6e8e3e1f490fe408ccfea747c5b87",
+      "size": 27468,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/c99da361dcc6e8e3e1f490fe408ccfea747c5b87"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/main.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d7a8e24c4d8d78f8c93b9828b9c54df98ca96c1",
+      "size": 281,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/4d7a8e24c4d8d78f8c93b9828b9c54df98ca96c1"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/pages",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "cbe89298ac37547cd31223b0ada895ac5863cd29",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/cbe89298ac37547cd31223b0ada895ac5863cd29"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/pages/DashboardPage.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0ff3a1e0909e0359db8847ad65e4f8fbfac1990",
+      "size": 20618,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/a0ff3a1e0909e0359db8847ad65e4f8fbfac1990"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/pages/DashboardShell.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c30aa43605b43c2a1413a3e55dcb6f1d4cbd27b",
+      "size": 237,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/2c30aa43605b43c2a1413a3e55dcb6f1d4cbd27b"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/pages/LandingPage.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f7ff265d66af6088451f3973ed3f99ec6ce3dce",
+      "size": 2023,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/4f7ff265d66af6088451f3973ed3f99ec6ce3dce"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/solana",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "ec138df59e27f8774c4f51e8a37481aa9275a63e",
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/trees/ec138df59e27f8774c4f51e8a37481aa9275a63e"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/solana/SolanaProviders.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "90660490e5fe206104e07dd39c5f376f5767c214",
+      "size": 921,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/90660490e5fe206104e07dd39c5f376f5767c214"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/solana/WalletBalances.jsx",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa315e784eddfde9c968b0f402d90fa21747d1ea",
+      "size": 2454,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/aa315e784eddfde9c968b0f402d90fa21747d1ea"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/solana/devnet.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "728b3631f4819946f5786e376a5ad646c02d3c07",
+      "size": 445,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/728b3631f4819946f5786e376a5ad646c02d3c07"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/useMousePosition.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "baa7a59e0cffcce7c14249fed43bd80071807d47",
+      "size": 592,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/baa7a59e0cffcce7c14249fed43bd80071807d47"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/src/useScrollObserver.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec53ad11f41ce91c09c7b04e14c226427b70ce44",
+      "size": 1041,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/ec53ad11f41ce91c09c7b04e14c226427b70ce44"
+    },
+    {
+      "path": "telegraph-truthwire/frontend/vite.config.js",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ca74c781f013c8fdef838e73381819cc048b6ef",
+      "size": 360,
+      "url": "https://api.github.com/repos/telegraphprotocol/telegraph-usecases/git/blobs/0ca74c781f013c8fdef838e73381819cc048b6ef"
+    }
+  ],
+  "truncated": false
+}

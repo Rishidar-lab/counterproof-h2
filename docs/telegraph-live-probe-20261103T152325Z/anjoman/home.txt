@@ -1,0 +1,168 @@
+Telegraph Hackathon Season II
+Telegraph
+Hackathon
+Season II
+Rules
+S1 Winners
+Docs ↗
+Register
+01
+Overview
+02
+Why
+03
+How it works
+04
+Tracks
+05
+Missions
+06
+Intents
+07
+Rules
+08
+Timeline
+09
+Build
+Season I winners
+Docs ↗
+Season I archive
+Register
+Season II · 1 Nov to 1 Dec 2026 · 30 days
+Build the market the machines will buy from.
+Prize pool
+$10,000
+USD
+Fifteen commercial missions define the demand. Build the intelligence they need, improve how it is measured, or build the apps and agents that consume it through Telegraph.
+30 days. 3 tracks. 15 commercial missions. One shared intelligence layer.
+The same Intents, Providers and Evaluators can power applications across multiple missions.
+Register for Season II
+See the 3 tracks
+Tracks
+3
+Missions
+15
+Network
+Testnet
+Why the missions exist
+Start with the application. Work backwards.
+Season II starts with 15 commercial missions and asks what intelligence must exist for those applications to actually work.
+If an app needs fraud detection, market intelligence, weather, search, risk analysis or another capability, the relevant Intents need useful Providers and effective Evaluators underneath them.
+Working demand is the test
+Not enough
+A Miner exists
+Not enough
+An Evaluator exists
+Not enough
+A ranking exists
+If the intelligence cannot power a working application, it needs to improve.
+The flywheel
+1
+Real use cases
+create demand
+2
+Demand
+reveals what intelligence is needed
+3
+Providers
+compete on measured performance
+4
+Evaluators
+compete to improve how performance is measured
+5
+Validators
+verify execution and finalize ranking state
+6
+Rankings
+guide paid demand according to measured performance
+7
+Economic opportunity
+attracts stronger supply and evaluation
+8
+The cycle
+repeats
+How Season II works
+3 tracks. 15 commercial missions.
+Track
+01
+Miners
+Build or integrate the intelligence Season II applications need. Serve one or more shared Intents and compete globally on measured performance. You compete by Intent, not by industry.
+Pick Intents to serve
+Track
+02
+Evaluators
+Build or improve how that intelligence is measured. Evaluators compete per Intent so stronger measurement can replace weaker measurement and improve the measurement underlying the rankings Apps and Agents depend on.
+Pick Intents to evaluate
+Track
+03
+Apps & Agents
+Build a working app or agent for one or more of the 15 commercial missions using intelligence bought through Telegraph. Your application proves if ranked intelligence can solve a real demand-side problem.
+Pick a commercial mission
+Overview
+Telegraph is the network that turns intelligence into a graded commodity.
+Season II starts with 15 commercial missions and works backwards into the Providers, Evaluators, Intents and rankings required to power them. Providers compete on measured performance, Evaluators compete over how that performance is measured, and paid applications create the demand that gives useful intelligence economic value.
+Read the whitepaper ↗
+On testnet today
+1,500
+miners supplying intelligence
+45
+use cases live
+2,000
+developers registered for Season I
+130,000+
+transactions on testnet
+$13B
+institution running a node, 8 others secured, 56 of 64 remaining
+1,000+
+models being implemented for machines to query by mainnet
+Explore Season II
+Start anywhere.
+02
+Why
+Why Season II exists, and what you walk away with.
+→
+03
+How it works
+Anatomy of a build: how an agent buys and uses ranked intelligence through Telegraph.
+→
+04
+Tracks
+The three tracks: Miners, Evaluators, and Apps & Agents.
+→
+05
+Missions
+Fifteen commercial missions for Apps & Agents, with example builds.
+→
+06
+Intents
+The shared Intent catalogue. Where Miners and Evaluators start.
+→
+07
+Rules
+The three rules every Apps & Agents build meets, and the testnet standard.
+→
+08
+Timeline
+Thirty days, with a first integration milestone on 14 November.
+→
+09
+Build
+How to get going on day one, whichever track you pick.
+→
+Ready?
+Register for Season II
+One registration covers all three tracks: Miners, Evaluators, and Apps & Agents.
+→
+Telegraph
+[email protected]
+Protocol ↗
+Alexandria ↗
+Docs ↗
+Whitepaper ↗
+Discord ↗
+GitHub ↗
+X ↗
+Season I winners
+Season I archive
+Companies named in the commercial missions are examples of the buyers each use case is designed for. Telegraph is not affiliated with, sponsored by or endorsed by any of them, and naming them does not imply they have reviewed or requested these builds.
+© 2026 Telegraph Protocol

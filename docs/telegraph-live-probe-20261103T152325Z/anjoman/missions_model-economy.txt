@@ -1,0 +1,203 @@
+Mission 10: Model Economy | Telegraph Hackathon Season II
+Telegraph
+Hackathon
+Season II
+Rules
+S1 Winners
+Docs ↗
+Register
+01
+Overview
+02
+Why
+03
+How it works
+04
+Tracks
+05
+Missions
+06
+Intents
+07
+Rules
+08
+Timeline
+09
+Build
+Season I winners
+Docs ↗
+Season I archive
+Register
+All missions
+/
+Mission
+10
+, Apps & Agents track
+10
+Model Economy
+Hugging Face, GitHub, OpenRouter
+The problem
+Benchmarks are saturated and distrusted, models are priced per token rather than per correct answer, and coding agents guess at anything released after their training cutoff.
+What we want built
+A model economy denominated in verified correctness: models and maintainers earn from machine customers, and agents buy answers instead of guessing.
+Example builds
+What the end result could look like.
+This mission has 3 buyers, each with its own three examples, so teams in the same mission do not build the same thing.
+Example target buyers
+Hugging Face
+Open model hub
+GitHub
+Code hosting platform
+OpenRouter
+Model routing marketplace
+01
+[
+Full
+]
+Cost per verified correct answer
+End result
+A live leaderboard by price per correct answer
+Hosted models join as miners on the same Intents, the Telegraph evaluation scores their answers, and the app publishes that ranking as a live leaderboard by price per correct answer rather than by benchmark score. Benchmarks are saturated and widely distrusted. A leaderboard denominated in money is new, defensible, and the correctness scoring is entirely real today.
+Intents it buys
+LLM_OUTPUT_EVALUATION
+QUESTION_ANSWERING
+CODE_GENERATION
+Hide the flow
+Agent goal
+Cost per verified correct answer
+LLM_OUTPUT_EVALUATION
+m-511
+m-501
+m-4f1
+receipt
+0x4373…8f1e
+QUESTION_ANSWERING
+m-466
+m-476
+m-486
+receipt
+0x0556…0862
+CODE_GENERATION
+m-d13
+m-d03
+m-cf3
+receipt
+0x5ba5…0f35
+Outcome
+A live leaderboard by price per correct answer
+3
+paid requests
+3
+receipts
+verified
+0x11135fbe
+…
+Illustration. Miner IDs, ranks and hashes are placeholders; a real build shows them in the spend panel.
+02
+[
+Full
+]
+Procurement, not selection
+End result
+Mid-task provider switching, on screen
+Given a budget and a task, an agent simply requests the work. Telegraph routes each request to the model-miner ranked best for it, and as rankings move, the routing moves with them mid-task. Models competing for machine customers in real time, with every change of provider visible in the receipts.
+Intents it buys
+LLM_OUTPUT_EVALUATION
+TASK_EXECUTION_QUALITY
+See how it flows
+03
+[
+Mechanism
+]
+Revenue for the long tail
+End result
+An earnings dashboard for a niche model
+A niche fine-tuned model is listed as a miner and given an earnings dashboard. A model with customers that are machines is a different proposition from a model with downloads. The customers are real now; the revenue is mainnet.
+Intents it buys
+LLM_OUTPUT_EVALUATION
+TEXT_CLASSIFICATION
+See how it flows
+Intelligence
+Available from Telegraph.
+The Intents this mission's examples buy. They are shared, network-wide Intents: the same Miners serve them and the same Evaluators score them for every mission. Each one is ranked separately, so your app can combine several into one outcome.
+LLM_OUTPUT_EVALUATION
+Evaluates generative model responses against factual ground truth, citation fidelity, hallucination markers, and safety guardrails.
+Judgment
+, target < 3s
+, used by
+5
+examples
+here
+, shared by 3 missions
+QUESTION_ANSWERING
+Answers open-domain and context-bounded queries with cited factual assertions and logical deductions.
+Hybrid
+, target < 2s
+, used by
+5
+examples
+here
+, shared by 6 missions
+CODE_GENERATION
+Generates executable, type-safe code snippets and algorithms meeting specified functional specifications.
+Hybrid
+, target < 4s
+, used by
+4
+examples
+here
+, shared by 3 missions
+TASK_EXECUTION_QUALITY
+Benchmarks automated job or agent execution outputs against gold-standard rubrics and expected schema constraints.
+Judgment
+, target < 2s
+, used by
+1
+example
+here
+, shared by 5 missions
+TEXT_CLASSIFICATION
+Assigns predefined category tags and topic hierarchies to incoming text documents.
+Judgment
+, target < 400ms
+, used by
+1
+example
+here
+, shared by 3 missions
+SECURITY_REVIEW
+Scans codebase dependencies, API endpoints, and configuration files for common CVEs, secrets leakage, and misconfigurations.
+Hybrid
+, target < 8s
+, used by
+1
+example
+here
+, shared by 2 missions
+Show all 15 intents
+Build an app for
+Model Economy
+.
+Register once and you are eligible for all three tracks. App builders pick their commercial mission in week one.
+Register for Season II
+Read the Apps & Agents rules
+Previous mission
+09
+Personal Agent
+Next mission
+11
+Autonomous Systems
+→
+Telegraph
+[email protected]
+Protocol ↗
+Alexandria ↗
+Docs ↗
+Whitepaper ↗
+Discord ↗
+GitHub ↗
+X ↗
+Season I winners
+Season I archive
+Companies named in the commercial missions are examples of the buyers each use case is designed for. Telegraph is not affiliated with, sponsored by or endorsed by any of them, and naming them does not imply they have reviewed or requested these builds.
+© 2026 Telegraph Protocol

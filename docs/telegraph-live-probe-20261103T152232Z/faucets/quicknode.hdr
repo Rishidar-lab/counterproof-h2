@@ -1,0 +1,10 @@
+HTTP/2 403 
+date: Tue, 03 Nov 2026 15:22:35 GMT
+content-type: application/json; charset=utf-8
+content-length: 92
+x-robots-tag: noindex
+access-control-allow-origin: *
+access-control-expose-headers: *
+etag: W/"5c-aDY+M9HPUK/VyEKXBtV/iYtYafA"
+strict-transport-security: max-age=31536000; includeSubDomains
+

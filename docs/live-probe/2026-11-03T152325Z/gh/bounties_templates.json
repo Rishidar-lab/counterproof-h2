@@ -1,0 +1,146 @@
+[
+  {
+    "name": "app-gap.yml",
+    "path": ".github/ISSUE_TEMPLATE/app-gap.yml",
+    "sha": "603ed9b973af5eb3e656518c44cfee305ddc62c8",
+    "size": 1526,
+    "url": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/app-gap.yml?ref=main",
+    "html_url": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/app-gap.yml",
+    "git_url": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/603ed9b973af5eb3e656518c44cfee305ddc62c8",
+    "download_url": "https://raw.githubusercontent.com/telegraphprotocol/bounties/main/.github/ISSUE_TEMPLATE/app-gap.yml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/app-gap.yml?ref=main",
+      "git": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/603ed9b973af5eb3e656518c44cfee305ddc62c8",
+      "html": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/app-gap.yml"
+    }
+  },
+  {
+    "name": "capability-demand.yml",
+    "path": ".github/ISSUE_TEMPLATE/capability-demand.yml",
+    "sha": "058c4932af30e2a2e43de71c7325203f235eacbd",
+    "size": 2161,
+    "url": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/capability-demand.yml?ref=main",
+    "html_url": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/capability-demand.yml",
+    "git_url": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/058c4932af30e2a2e43de71c7325203f235eacbd",
+    "download_url": "https://raw.githubusercontent.com/telegraphprotocol/bounties/main/.github/ISSUE_TEMPLATE/capability-demand.yml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/capability-demand.yml?ref=main",
+      "git": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/058c4932af30e2a2e43de71c7325203f235eacbd",
+      "html": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/capability-demand.yml"
+    }
+  },
+  {
+    "name": "config.yml",
+    "path": ".github/ISSUE_TEMPLATE/config.yml",
+    "sha": "bfc4ca492525ceeb724e84a60613974901588250",
+    "size": 389,
+    "url": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/config.yml?ref=main",
+    "html_url": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/config.yml",
+    "git_url": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/bfc4ca492525ceeb724e84a60613974901588250",
+    "download_url": "https://raw.githubusercontent.com/telegraphprotocol/bounties/main/.github/ISSUE_TEMPLATE/config.yml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/config.yml?ref=main",
+      "git": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/bfc4ca492525ceeb724e84a60613974901588250",
+      "html": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/config.yml"
+    }
+  },
+  {
+    "name": "evaluation-material-gap.yml",
+    "path": ".github/ISSUE_TEMPLATE/evaluation-material-gap.yml",
+    "sha": "de11601d0c1050be0ca315bad4e9dabb5e922d93",
+    "size": 1669,
+    "url": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/evaluation-material-gap.yml?ref=main",
+    "html_url": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/evaluation-material-gap.yml",
+    "git_url": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/de11601d0c1050be0ca315bad4e9dabb5e922d93",
+    "download_url": "https://raw.githubusercontent.com/telegraphprotocol/bounties/main/.github/ISSUE_TEMPLATE/evaluation-material-gap.yml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/evaluation-material-gap.yml?ref=main",
+      "git": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/de11601d0c1050be0ca315bad4e9dabb5e922d93",
+      "html": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/evaluation-material-gap.yml"
+    }
+  },
+  {
+    "name": "evaluator-gap.yml",
+    "path": ".github/ISSUE_TEMPLATE/evaluator-gap.yml",
+    "sha": "2dfd3313f68621a1663761fb994baf2b69d0ec4f",
+    "size": 1278,
+    "url": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/evaluator-gap.yml?ref=main",
+    "html_url": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/evaluator-gap.yml",
+    "git_url": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/2dfd3313f68621a1663761fb994baf2b69d0ec4f",
+    "download_url": "https://raw.githubusercontent.com/telegraphprotocol/bounties/main/.github/ISSUE_TEMPLATE/evaluator-gap.yml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/evaluator-gap.yml?ref=main",
+      "git": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/2dfd3313f68621a1663761fb994baf2b69d0ec4f",
+      "html": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/evaluator-gap.yml"
+    }
+  },
+  {
+    "name": "miner-gap.yml",
+    "path": ".github/ISSUE_TEMPLATE/miner-gap.yml",
+    "sha": "25527a0e1e84b3421395da65e239eb111cd10d68",
+    "size": 1689,
+    "url": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/miner-gap.yml?ref=main",
+    "html_url": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/miner-gap.yml",
+    "git_url": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/25527a0e1e84b3421395da65e239eb111cd10d68",
+    "download_url": "https://raw.githubusercontent.com/telegraphprotocol/bounties/main/.github/ISSUE_TEMPLATE/miner-gap.yml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/miner-gap.yml?ref=main",
+      "git": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/25527a0e1e84b3421395da65e239eb111cd10d68",
+      "html": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/miner-gap.yml"
+    }
+  },
+  {
+    "name": "protocol-tooling.yml",
+    "path": ".github/ISSUE_TEMPLATE/protocol-tooling.yml",
+    "sha": "56978ddab5f85b6731a52ec383589ca8ecdc8c57",
+    "size": 1152,
+    "url": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/protocol-tooling.yml?ref=main",
+    "html_url": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/protocol-tooling.yml",
+    "git_url": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/56978ddab5f85b6731a52ec383589ca8ecdc8c57",
+    "download_url": "https://raw.githubusercontent.com/telegraphprotocol/bounties/main/.github/ISSUE_TEMPLATE/protocol-tooling.yml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/protocol-tooling.yml?ref=main",
+      "git": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/56978ddab5f85b6731a52ec383589ca8ecdc8c57",
+      "html": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/protocol-tooling.yml"
+    }
+  },
+  {
+    "name": "provider-opportunity.yml",
+    "path": ".github/ISSUE_TEMPLATE/provider-opportunity.yml",
+    "sha": "c38271a41bbc12a03bb2beadf97d5f665bc97498",
+    "size": 2149,
+    "url": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/provider-opportunity.yml?ref=main",
+    "html_url": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/provider-opportunity.yml",
+    "git_url": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/c38271a41bbc12a03bb2beadf97d5f665bc97498",
+    "download_url": "https://raw.githubusercontent.com/telegraphprotocol/bounties/main/.github/ISSUE_TEMPLATE/provider-opportunity.yml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/provider-opportunity.yml?ref=main",
+      "git": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/c38271a41bbc12a03bb2beadf97d5f665bc97498",
+      "html": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/provider-opportunity.yml"
+    }
+  },
+  {
+    "name": "release-coverage.yml",
+    "path": ".github/ISSUE_TEMPLATE/release-coverage.yml",
+    "sha": "7366f6e5347136bcfd352c1b587c47360623d241",
+    "size": 2801,
+    "url": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/release-coverage.yml?ref=main",
+    "html_url": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/release-coverage.yml",
+    "git_url": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/7366f6e5347136bcfd352c1b587c47360623d241",
+    "download_url": "https://raw.githubusercontent.com/telegraphprotocol/bounties/main/.github/ISSUE_TEMPLATE/release-coverage.yml",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/telegraphprotocol/bounties/contents/.github/ISSUE_TEMPLATE/release-coverage.yml?ref=main",
+      "git": "https://api.github.com/repos/telegraphprotocol/bounties/git/blobs/7366f6e5347136bcfd352c1b587c47360623d241",
+      "html": "https://github.com/telegraphprotocol/bounties/blob/main/.github/ISSUE_TEMPLATE/release-coverage.yml"
+    }
+  }
+]

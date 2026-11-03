@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const log = (...a) => console.log(new Date().toISOString(), ...a);
+const browser = await chromium.launch({ headless: true, executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const ctx = await browser.newContext({ userAgent: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36' });
+const page = await ctx.newPage();
+page.on('console', m => log('CONSOLE', m.type(), m.text().slice(0, 200)));
+page.on('requestfailed', r => log('REQFAIL', r.url().slice(0,120), r.failure()?.errorText));
+page.on('response', r => { if (r.url().includes('captcha') || r.url().includes('crypto')) log('RESP', r.status(), r.url().slice(0,160)); });
+await page.goto('https://sepolia-faucet.pk910.de/', { waitUntil: 'networkidle', timeout: 60000 });
+log('title', await page.title());
+log('inputs', await page.$$eval('input', els => els.map(e => ({ id: e.id, name: e.name, type: e.type, ph: e.placeholder, cls: e.className }))));
+log('buttons', await page.$$eval('button,a.btn,div.btn', els => els.map(e => ({ tag: e.tagName, id: e.id, txt: (e.textContent||'').trim().slice(0,60), cls: e.className }))).catch(e=>e.message));
+log('selects', await page.$$eval('select', els => els.map(e => ({ id: e.id, opts: [...e.options].map(o=>o.value) }))));
+await page.screenshot({ path: '/home/parzival/counterproof/.counterproof-tmp/pk910.png', fullPage: false });
+await browser.close();
