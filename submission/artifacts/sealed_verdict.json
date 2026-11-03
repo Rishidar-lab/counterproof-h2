@@ -1,0 +1,12 @@
+{
+  "coordination_id": "coord-cf847643ea71044b",
+  "coordination_result": "PARTIAL_AUTONOMY",
+  "job_id": "job-437fbb632bfb2ff5",
+  "patch_effect": "NO_EFFECT",
+  "purpose": "QUALIFYING",
+  "reason": "CONFIRMED_UNDER_POLICY",
+  "schema": "cp-coordination-verdict-v1",
+  "verdict": "INCONCLUSIVE",
+  "verdict_is_about": "the PURCHASED INTELLIGENCE, not the patch",
+  "wrote_at": "2026-11-01T00:07:54Z"
+}

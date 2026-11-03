@@ -1,0 +1,47 @@
+{
+  "_provenance": {
+    "branch": "main",
+    "bundle": "evidence/coordination/coord-cf847643ea71044b",
+    "commit": "9f8e539cac030a32e87c0b8778df4d0a00ea0d98",
+    "note": "Values are read from the sealed bundle and the repository, not hand-entered. Regenerate with scripts/make_submission.sh."
+  },
+  "gate_outcomes_demonstrated": {
+    "G0_HOLD": "the evidence itself is broken (tampered copy)",
+    "G1_REJECT": "reproduced contradiction (BASE passes, HEAD fails)",
+    "G2_ACCEPT": "purchased claim did not reproduce, so it was discarded",
+    "G3_HOLD": "nothing runnable in the paid answer \u2014 the real purchase"
+  },
+  "honesty": "The headline live result is a HOLD, not a win: the payment CONFIRMED but the purchased intelligence was INCONCLUSIVE because the paid answer carried no runnable block, so the gate refused to merge. That is the thesis demonstrating itself rather than being asserted.",
+  "not_claimed": [
+    "Does not prove code correct.",
+    "Does not eliminate hallucinations.",
+    "Does not guarantee security.",
+    "Does not offer 'trustless' verification.",
+    "One provider, one chain, one asset, a small sample \u2014 called small."
+  ],
+  "sealed_settlement": {
+    "network": "eip155:11155111 (Ethereum Sepolia, TESTNET)",
+    "note": "Testnet only. No mainnet, no real money. The signer also supports eip155:84532 (Base Sepolia) and config/telegraph/base-sepolia-historical.yaml pins it, but the sealed live settlement is on Ethereum Sepolia."
+  },
+  "sealed_verdict_excerpt": {
+    "coordination_id": "coord-cf847643ea71044b",
+    "coordination_result": "PARTIAL_AUTONOMY",
+    "job_id": "job-437fbb632bfb2ff5",
+    "patch_effect": "NO_EFFECT",
+    "purpose": "QUALIFYING",
+    "reason": "CONFIRMED_UNDER_POLICY",
+    "schema": "cp-coordination-verdict-v1",
+    "verdict": "INCONCLUSIVE",
+    "verdict_is_about": "the PURCHASED INTELLIGENCE, not the patch",
+    "wrote_at": "2026-11-01T00:07:54Z"
+  },
+  "thesis": "Paid machine intelligence must not automatically become trusted machine action. Counterproof purchases a falsifiable counterexample, then independently reproduces it locally \u2014 it must pass on BASE and fail on HEAD for a property the repository itself declared \u2014 before it may influence a decision. Anything that does not reproduce is discarded and cannot reject a patch. The deterministic local verifier stays authoritative.",
+  "what_an_ordinary_x402_agent_does_not_do": [
+    "Commits a durable attempt marker via compare-and-swap BEFORE the socket write, so a crash or lost response can never become a second payment.",
+    "Treats a transport failure as 'settlement unknown, go reconcile' rather than 'unpaid, retry' \u2014 at-most-once, not at-least-once.",
+    "Triple-pins asset and recipient across profile, intent AND quote, so a malicious quote cannot redirect the payment.",
+    "Re-derives the verdict from the evidence instead of reading the stored one, so a tampered bundle fails closed rather than being believed.",
+    "Re-checks its own strongest external claim against the public chain, applying its 'reproduce, don't trust' rule to itself.",
+    "Reports HOLD when purchased intelligence is inconclusive, instead of letting a paid answer carry a merge."
+  ]
+}

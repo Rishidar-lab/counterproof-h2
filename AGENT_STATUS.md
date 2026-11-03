@@ -41,7 +41,7 @@ publication** that only the operator may perform. Nothing local is red.
 | 5 | `make review` writes a tracked path and embeds a wall-clock timestamp, so the documented command dirties the tree | P2 — undocumented nondeterminism | **documented** (`REPRODUCIBILITY.md` §7.1) |
 | 6 | `./scripts/demo.sh` with no argument writes new timestamped bundles into the tracked `evidence/demo/` | P2 | **documented**; `docs/DEMO.md` now shows the directory argument first |
 | 7 | No `REPRODUCIBILITY.md`; environment, offline/online split and nondeterminism were not stated anywhere | P1 — closure requirement | **fixed** |
-| 8 | The installed systemd timer is **still armed** and re-fires every 2 h with `COUNTERPROOF_ENABLE_REAL_PURCHASE=true`. Documents calling it "one-shot" describe `Type=oneshot`, not the firing pattern | P1 — standing authorisation the operator should decide about | **surfaced, not changed** — see "Exact next human action" |
+| 8 | The installed systemd timer is **still armed** and re-fires every 2 h with `COUNTERPROOF_ENABLE_REAL_PURCHASE=true`. Documents calling it "one-shot" describe `Type=oneshot`, not the firing pattern | P1 — standing authorisation the operator should decide about | **surfaced, not changed** on 2026-11-02 → **RESOLVED 2026-11-03: the operator disabled it.** Measured: `is-enabled`=`disabled`, `is-active`=`inactive`, no row in `list-timers --all`. Unit files still present, so re-arming needs an explicit `enable --now`. No standing spend authorisation remains |
 
 ### Claims that were checked and held
 
@@ -178,14 +178,16 @@ that it reports the gap rather than dressing it as a win.
 
 ## Exact next human action
 
-1. **Decide about the armed timer**, before anything else — it is the only thing on
-   this machine that could still spend, and it re-fires every two hours:
-   ```bash
-   systemctl --user disable --now counterproof-h2-qualifying.timer   # stop it
-   systemctl --user list-timers --all | grep counterproof            # expect no row
+1. ~~**Decide about the armed timer**~~ — **DONE. The operator disabled it.**
+   Re-measured 2026-11-03 (Jennifer, verification pass):
    ```
-   Leaving it armed is defensible (it has spent nothing in 18 firings and each one
-   adds evidence), but it should be a decision, not an oversight.
+   systemctl --user is-enabled counterproof-h2-qualifying.timer  -> disabled
+   systemctl --user is-active  counterproof-h2-qualifying.timer  -> inactive
+   systemctl --user list-timers --all | grep counterproof        -> (no row)
+   ```
+   The unit files are still in `~/.config/systemd/user/`, so the capability has
+   not been deleted — but it is dormant and re-arming requires an explicit
+   `systemctl --user enable --now`. **Nothing on this machine can now spend.**
 2. **Review and merge the branch** if you accept it:
    ```bash
    git -C ~/counterproof log --oneline main..agent/claude-counterproof-closeout-20261102

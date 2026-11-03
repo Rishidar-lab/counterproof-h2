@@ -1,0 +1,30 @@
+# make verify-onchain — captured 2026-11-03T15:14:42Z
+# read-only re-check of the sealed settlement against public RPCs
+
+.venv/bin/python -m counterproof.evidence.onchain evidence/coordination/coord-cf847643ea71044b
+bundle            : evidence/coordination/coord-cf847643ea71044b
+network           : eip155:11155111 (chain id 11155111)
+tx                : 0xbb19208357f7da5b906dab1a2c3a366a5a834ddb480a51da98f7e20885cb6dfd
+
+endpoint attempts (verbatim):
+  https://ethereum-sepolia-rpc.publicnode.com #1: RECEIPT_NOT_SERVED_BY_THIS_ENDPOINT — no receipt yet (pending or unknown)
+  https://ethereum-sepolia-rpc.publicnode.com #2: RECEIPT_NOT_SERVED_BY_THIS_ENDPOINT — no receipt yet (pending or unknown)
+  https://ethereum-sepolia-rpc.publicnode.com #3: SETTLEMENT_ESTABLISHED — receipt with matching AuthorizationUsed and Transfer logs (finality: finalized_head)
+
+deciding endpoint : https://ethereum-sepolia-rpc.publicnode.com
+claimed by the bundle -> reproduced from the chain
+  block           : 12037311 -> 12037311
+  block hash      : 0xd7471b858ccd62cd94f840cb00069fc15617213668e54cdf727fe64b24bc0ec1 -> 0xd7471b858ccd62cd94f840cb00069fc15617213668e54cdf727fe64b24bc0ec1
+  log indexes     : 25/26 -> 25/26
+  amount (atomic) : 10000 -> 10000
+  authorizer      : 0xea426bdbfa2f10f95e56199c0360ebf254285254 -> 0xea426bdbfa2f10f95e56199c0360ebf254285254
+  payee           : 0x3624eb012b5e998bb57b6be6c9cfc9c4bc5eb99b -> 0x3624eb012b5e998bb57b6be6c9cfc9c4bc5eb99b
+  token           : 0xcc194e1a843b658526d0d5c431f670028582ae17 -> 0xcc194e1a843b658526d0d5c431f670028582ae17
+
+finality at capture  : depth_2_confirmations
+finality at re-check : finalized_head (confirmations 18713)
+chain status         : SETTLED — receipt with matching AuthorizationUsed and Transfer logs (finality: finalized_head)
+rpc calls issued     : 7 (read-only)
+findings          : none
+
+result            : INDEPENDENTLY_CONFIRMED

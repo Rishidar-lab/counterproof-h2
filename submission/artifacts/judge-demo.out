@@ -1,0 +1,86 @@
+# make judge-demo — captured 2026-11-03T15:14:42Z
+# offline, no payment, no signing, no network, canonical evidence untouched
+
+./scripts/judge_demo.sh
+[1mCOUNTERPROOF — judge path[0m
+repository : /home/parzival/counterproof
+work dir   : /home/parzival/counterproof/.counterproof-tmp/judge-demo
+live bundle: /home/parzival/counterproof/evidence/coordination/coord-cf847643ea71044b
+python     : Python 3.12.3
+thesis     : purchased intelligence is a claim; reproduce it before an
+             irreversible action is allowed. FAIL-CLOSED: unknown -> HOLD.
+
+[1m== 1. FROZEN EVIDENCE — re-hash every artifact and re-derive the verdict[0m
+   job                : coord-cf847643ea71044b
+   artifacts checked  : 28
+   stored verdict     : INCONCLUSIVE
+   recomputed verdict : INCONCLUSIVE
+   findings           : none (every hash and the verdict recompute)
+   [32mOK[0m  sealed bundle re-verifies: 28 artifacts, findings none, verdict recomputed
+
+[1m== 2. PROVENANCE — the intent layers, and whether the seal drifted[0m
+   provider        : Telegraph Verity Intelligence
+   routing id      : 5530
+   registration id : 4831
+   requested       : SECURITY_REVIEW_GENERAL
+   execution       : SECURITY_REVIEW
+   routing         : FACT_CHECK
+   receipt         : FACT_CHECK
+   warnings        : TELEGRAPH_INTENT_METADATA_DIVERGENCE
+   payment         : CONFIRMED (unchanged)
+   verdict         : INCONCLUSIVE (unchanged)
+   sealed drift    : none
+   [32mOK[0m  provenance overlay clean (sealed drift none)
+
+[1m== 3. SPEND BOUNDARY — why no further payment is needed[0m
+   ledger     : evidence/ledger/payments.sqlite3
+   epoch      : h2-qualifying-1  reserved=10000  consumed=10000
+   events ok  : True
+   PURCHASE                   STATE                  AMOUNT   PROVIDER
+   sha256:7f2c7a0c324904db8   AUTHORIZATION_CREATED  10000    5530
+   sha256:8b24f11e1826620d5   AUTHORIZATION_CREATED  10000    5530
+   sha256:d754754d9b4c43dfc   SETTLED                10000    5530
+   qualifying slot : h2-qualifying-1 -> CONSUMED (coord-cf847643ea71044b)
+   settlement      : CONFIRMED (observed)
+   result          : PARTIAL_AUTONOMY / verdict INCONCLUSIVE
+   so a second qualifying run in this epoch spends nothing.
+   [32mOK[0m  epoch slot consumed; one purchase already exists
+
+[1m== 4. DETERMINISTIC REPLAY — the mechanism on both outcomes (offline)[0m
+   replay positive  -> purchased intelligence CONFIRMED    patch REJECT
+   replay negative  -> purchased intelligence REJECTED     patch NO_EFFECT
+   [32mOK[0m  both replay bundles re-verify offline with a recomputed verdict
+   [32mOK[0m  reproduced contradiction (positive replay) -> gate REJECT (rule G1), page at /home/parzival/counterproof/.counterproof-tmp/judge-demo/site-20261103T151443Z-job-d9ab6991bdbb267c-REJECT/index.html
+   [32mOK[0m  unreproduced claim (negative replay) -> gate ACCEPT (rule G2), page at /home/parzival/counterproof/.counterproof-tmp/judge-demo/site-20261103T151449Z-job-6d7f010e020ec068-ACCEPT/index.html
+
+[1m== 5. THE LIVE BUNDLE — what the gate says about the real purchase[0m
+   [32mOK[0m  live qualifying purchase -> gate HOLD (rule G3), page at /home/parzival/counterproof/.counterproof-tmp/judge-demo/site-coord-cf847643ea71044b-HOLD/index.html
+
+[1m== 6. BREAK IT — damage a COPY and watch the gate fail closed[0m
+   job                : coord-cf847643ea71044b
+   artifacts checked  : 28
+   stored verdict     : CONFIRMED
+   recomputed verdict : INCONCLUSIVE
+   findings           :
+     [TAMPER] hash mismatch verdict.json: 12a4a63549053ae2054a88e31e1eee683a769b15576e495cf1d9d5f4ac5bd9fa != e753ae043403720f0f1e2d8458315ffe43988dc2e894253e76b7a3f1a7034edb
+     [TAMPER] verdict mismatch: stored 'CONFIRMED' != recomputed 'INCONCLUSIVE' from evidence
+   [32mOK[0m  tampered copy detected (verify-job exits non-zero)
+   [32mOK[0m  tampered copy (hash mismatch) -> gate HOLD (rule G0), page at /home/parzival/counterproof/.counterproof-tmp/judge-demo/site-tampered-live-HOLD/index.html
+   canonical bundle untouched: /home/parzival/counterproof/.counterproof-tmp/judge-demo/tampered-live
+
+[1m== EVIDENCE PATHS[0m
+   sealed qualifying bundle : /home/parzival/counterproof/evidence/coordination/coord-cf847643ea71044b
+   provenance overlay       : /home/parzival/counterproof/evidence/coordination/coord-cf847643ea71044b-provenance
+   evidence manifest        : /home/parzival/counterproof/docs/hackathon/EVIDENCE_MANIFEST.sha256
+   judge page (live)        : /home/parzival/counterproof/.counterproof-tmp/judge-demo/site-coord-cf847643ea71044b-HOLD/index.html
+   judge page (tampered)    : /home/parzival/counterproof/.counterproof-tmp/judge-demo/site-tampered-live-HOLD/index.html
+   replay pages             : /home/parzival/counterproof/.counterproof-tmp/judge-demo/site-20261103T151443Z-job-d9ab6991bdbb267c-REJECT/index.html
+                              /home/parzival/counterproof/.counterproof-tmp/judge-demo/site-20261103T151449Z-job-6d7f010e020ec068-ACCEPT/index.html
+   ledger                   : /home/parzival/counterproof/evidence/ledger/payments.sqlite3
+   rebuild the official page: make review   (writes docs/hackathon/site/)
+
+================ JUDGE DEMO: PASS ================
+REJECT (G1) reproduced contradiction · ACCEPT (G2) unreproduced claim ·
+HOLD (G3) nothing runnable · HOLD (G0) the evidence itself is broken.
+No payment, no signing, no secret, no network, canonical evidence untouched.
+work dir kept at: /home/parzival/counterproof/.counterproof-tmp/judge-demo

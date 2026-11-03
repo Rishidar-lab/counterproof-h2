@@ -53,7 +53,7 @@ Expected: no failures, `findings: none`, 90 × `OK`, `qualifying slot: CONSUMED`
 | 4 | Optional: one more live purchase | the epoch is consumed, so it needs a new epoch or a fresh wallet | not needed for the demo |
 | 5 | Optional: second provider for diversity | needs a new paid run | not needed; honesty requires calling the sample small either way |
 | 6 | Publish the judge page | could be opened from `file://` or hosted | hosting is optional; the page is offline-safe |
-| 7 | **Leave or disable the armed timer** | `counterproof-h2-qualifying.timer` is still live and re-fires every 2 h with `COUNTERPROOF_ENABLE_REAL_PURCHASE=true`. It has spent nothing in 18 firings because the epoch sentinel blocks it, but it is a standing authorisation and only a human should decide | left armed, exactly as found. `systemctl --user disable --now counterproof-h2-qualifying.timer` stops it |
+| 7 | ~~**Leave or disable the armed timer**~~ → **RESOLVED, the operator disabled it.** Measured 2026-11-03: `systemctl --user is-enabled` → `disabled`, `is-active` → `inactive`, and no `counterproof` row in `list-timers --all`. The unit files remain in `~/.config/systemd/user/`, so re-arming is possible but now requires an explicit `systemctl --user enable --now`. **There is no standing spend authorisation on this machine.** | nothing left to decide; the text below describing it as "still live" was true on 2026-11-02 and is **no longer true** |
 
 ## D. Do NOT do in the submission pass
 
