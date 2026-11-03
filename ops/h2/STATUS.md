@@ -18,12 +18,13 @@ REVIEWER ACCESS:         git bundle out/counterproof-main-1d252b7.bundle (6.9M, 
 DEMO:                    scripts ready (docs/hackathon/DEMO_3MIN_SCRIPT.md, submission/demo.md);
                          2–5 min VIDEO human-gated (needs a recorder); offline judge page = candidate "equivalent"
 FINAL SUBMISSION PAYLOAD: READY — ops/h2/submission-payload.json (passes ops/h2/validate_payload.py)
-FINAL FORM STATUS:       NOT OPEN — anjoman.ai submit paths are a 404 SPA shell (checked 2026-11-03T16:35Z);
+FINAL FORM STATUS:       NOT OPEN — anjoman.ai submit paths 404/CLOSED (live re-check 2026-11-03T16:43Z, 4/4 URLs);
                          rules say "opens later"; deadline 2026-12-01 23:59 UTC. Checker: ops/h2/check_form.sh
 AUTO-SUBMISSION STATUS:  READY (state=READY, external blocker FORM_NOT_OPEN). Actual submit needs
                          form-open + operator auth + explicit confirm (irreversible) → HUMAN_ACTION_REQUIRED
-EVALUATOR INTENT:        candidate SECURITY_REVIEW_GENERAL (feasible on paper); NOT built
-EVALUATION DATA STATUS:  NOT STARTED — needs a live read of anjoman.ai/docs/scoring/contribute-evaluation-data
+EVALUATOR INTENT:        candidate SECURITY_REVIEW_GENERAL / CODE_REVIEW_GENERAL (FEASIBLE; schema verified live)
+EVALUATION DATA STATUS:  schema + EIP-191 signing protocol KNOWN (ops/h2/evaluator-feasibility.md); NOT built —
+                         gated on the participant wallet + a small verified batch (quality over volume)
 SIGNED UPLOAD STATUS:    BLOCKED — authorized participant wallet UNCONFIRMED (~/.secrets has the x402 buyer +
                          a sponsor key, no Anjoman participant key); EIP-191 signature is human-gated
 ACCEPTED/CURATED ROWS:   n/a (nothing uploaded)
