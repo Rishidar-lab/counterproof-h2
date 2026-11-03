@@ -1,0 +1,14 @@
+[Unit]
+Description=Counterproof H2 form-watch timer (polls every 45 min; read-only)
+Documentation=file:///home/parzival/counterproof/ops/h2/README.md
+
+[Timer]
+# first run shortly after boot/login, then every 45 minutes (modest; 30-60 min band)
+OnBootSec=5min
+OnUnitActiveSec=45min
+# catch up a missed run after the machine was off
+Persistent=true
+Unit=counterproof-h2-formwatch.service
+
+[Install]
+WantedBy=timers.target

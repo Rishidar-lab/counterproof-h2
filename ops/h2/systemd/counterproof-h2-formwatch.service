@@ -1,0 +1,17 @@
+[Unit]
+Description=Counterproof H2 — watch for the Anjoman final-submission form opening (READ-ONLY; no funds, no model, no submit)
+Documentation=file:///home/parzival/counterproof/ops/h2/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Runs ops/h2/check_form.sh: a read-only HTTPS GET of candidate submit URLs.
+# It NEVER spends, NEVER calls a model, NEVER submits. It only flips
+# submission-state.json form.open and appends form-checks.log.
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/bin/bash /home/parzival/counterproof/ops/h2/check_form.sh
+# exit 10 = "a candidate URL looks OPEN" — a signal for a human, not a failure
+SuccessExitStatus=0 10
+# hard safety: this unit must never be able to spend
+Environment=COUNTERPROOF_ENABLE_REAL_PURCHASE=false
