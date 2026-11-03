@@ -518,6 +518,22 @@ def _classify_faucet(status: int, body: str) -> str:
     return T.OTHER_BOUNDARY
 
 
+ADDRESS_PLACEHOLDER = "{address}"
+
+
+def render_body_template(template: str, address: str) -> str:
+    """Substitute the faucet address placeholder.
+
+    ``str.format`` is the obvious choice and was the original one, but the
+    templates are literal JSON whose own braces (``{"address": ...}``) are then
+    read as format fields, so ``.format(address=...)`` raised
+    ``KeyError: '"address"'`` for **every** candidate and the faucet route could
+    never have worked. A plain replace is brace-safe and is what the documented
+    bodies actually mean. Pure function, so it is directly testable.
+    """
+    return template.replace(ADDRESS_PLACEHOLDER, address)
+
+
 def probe_faucets(
     address: str, *, timeout: float = 15.0, enabled: bool = True
 ) -> list[dict[str, Any]]:
@@ -537,7 +553,7 @@ def probe_faucets(
             data = None
             headers = {"User-Agent": "counterproof-funding-agent/1.0", "Accept": "application/json"}
             if cand.body_template:
-                data = cand.body_template.format(address=address).encode()
+                data = render_body_template(cand.body_template, address).encode()
                 headers["Content-Type"] = "application/json"
             req = urllib.request.Request(cand.url, data=data, method=cand.method, headers=headers)
             with urllib.request.urlopen(req, timeout=timeout) as resp:
