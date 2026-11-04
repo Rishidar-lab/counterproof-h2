@@ -11,13 +11,26 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 PAYLOAD = os.path.join(REPO, "ops", "h2", "submission-payload.json")
 
 REQUIRED_TOP = [
-    "project", "reviewer_access", "demo", "x402_proof", "signal_and_receipt",
-    "counterproof_verdict", "test_report", "commercial_questions",
-    "public_summary", "known_limitations", "showcase_permission", "idempotency_key",
+    "project",
+    "reviewer_access",
+    "demo",
+    "x402_proof",
+    "signal_and_receipt",
+    "counterproof_verdict",
+    "test_report",
+    "commercial_questions",
+    "public_summary",
+    "known_limitations",
+    "showcase_permission",
+    "idempotency_key",
 ]
 REQUIRED_PROJECT = ["name", "track", "intent", "one_line"]
 REQUIRED_COMMERCIAL = [
-    "who_is_it_for", "what_it_improves", "what_it_does_today", "why_adopt", "how_to_try",
+    "who_is_it_for",
+    "what_it_improves",
+    "what_it_does_today",
+    "why_adopt",
+    "how_to_try",
 ]
 # Referenced local files that must exist (payload keys -> repo-relative path value(s)).
 FILE_REFS = [
@@ -69,11 +82,15 @@ def main():
 
     # Human-input placeholders are warnings, not failures (they are legitimately operator-gated).
     if "PENDING_OPERATOR" in json.dumps(proj):
-        warns.append("project.team_contact is PENDING_OPERATOR (operator must confirm before filing)")
+        warns.append(
+            "project.team_contact is PENDING_OPERATOR (operator must confirm before filing)"
+        )
     if p.get("showcase_permission", {}).get("status") == "PENDING_OPERATOR":
         warns.append("showcase_permission is PENDING_OPERATOR (operator must choose before filing)")
     if "NONE" in p.get("reviewer_access", {}).get("hosted_url", ""):
-        warns.append("no hosted reviewer URL; git bundle is the fallback (confirm the form accepts a downloadable-bundle access model)")
+        warns.append(
+            "no hosted reviewer URL; git bundle is the fallback (confirm the form accepts a downloadable-bundle access model)"
+        )
 
     for w in warns:
         print(f"WARN: {w}")
@@ -82,8 +99,10 @@ def main():
             print(f"FAIL: {e}")
         print(f"\nRESULT: FAIL ({len(errs)} error(s), {len(warns)} warning(s))")
         return 1
-    print(f"\nRESULT: PASS (0 errors, {len(warns)} warning(s)) — payload is structurally ready; "
-          f"warnings are operator-gated items, not blockers.")
+    print(
+        f"\nRESULT: PASS (0 errors, {len(warns)} warning(s)) — payload is structurally ready; "
+        f"warnings are operator-gated items, not blockers."
+    )
     return 0
 
 

@@ -16,9 +16,10 @@
 
   "reviewer_access": {
     "model": "downloadable git bundle (full history, offline) + one-command reproduction; CLI tool, not a web app",
-    "git_bundle": "out/counterproof-main-1d252b7.bundle",
-    "git_bundle_verified": "git bundle verify → complete history, ref main @ 1d252b7",
-    "reproduce": "git clone out/counterproof-main-1d252b7.bundle counterproof && cd counterproof && make bootstrap && ./scripts/judge_demo.sh",
+    "git_bundle": "out/counterproof-h2-submission.bundle",
+    "git_bundle_verified": "git bundle verify → complete history; refs submission/h2-final @ 6e9e830 + tag h2-submission (= frozen code 1d252b7 + submission paperwork; src tree identical 3b540665). sha256 468a733700adab33b982463d0bd4014d2e5732baaf0e65f7cab9f97ced7189a4 recorded in ops/h2/reviewer-bundle.sha256",
+    "reproduce": "git clone out/counterproof-h2-submission.bundle counterproof && cd counterproof && git checkout h2-submission && make bootstrap && ./scripts/judge_demo.sh",
+    "reproduce_note": "the bundle carries no default HEAD, so the explicit 'git checkout h2-submission' is required after clone (verified 2026-11-04); clean-clone alternative out/counterproof-main-1d252b7.bundle checks out main @ 1d252b7 directly — identical frozen code, without the two paperwork-doc commits",
     "offline_judge_page": "docs/hackathon/site/index.html",
     "offline_judge_page_note": "multi-run evidence table; relative links resolve inside a checkout/clone",
     "hosted_url": "NONE yet — no git remote and the operator GitHub account is suspended; a static deploy of the judge page + its evidence dirs is prepared but not published (operator nod required)",
@@ -37,6 +38,7 @@
     "provider": "5530 Telegraph Verity Intelligence (routing id 5530 / registration id 4831)",
     "settlement_tx": "0xbb19208357f7da5b906dab1a2c3a366a5a834ddb480a51da98f7e20885cb6dfd",
     "block_number": 12037311,
+    "block_timestamp_utc": "2026-11-01T00:07:24Z — chain consensus time of block 12037311 (independent of the local machine clock), re-fetched 2026-11-04 via 1rpc.io/sepolia; anchors the qualifying settlement inside the Nov 1 00:00 UTC event window on chain, not only by local clock",
     "amount_atomic": "10000",
     "amount_usd": "0.01",
     "asset": "0xcc194e1a843b658526d0d5c431f670028582ae17",
@@ -52,6 +54,12 @@
     "provenance_note": "receipt labels miner 4831 / intent FACT_CHECK vs bound 5530 / SECURITY_REVIEW_GENERAL — same provider (reg vs routing id); recorded + classified TELEGRAPH_INTENT_METADATA_DIVERGENCE (non-fatal)"
   },
 
+  "provenance_linkage": {
+    "qualifying_run_commit": "a43f54bb (2026-11-01, the in-window qualifying run; recorded in the sealed run_context.json + manifest.json of coord-cf847643ea71044b)",
+    "submission_commit": "1d252b7 (frozen, 2026-11-03), a descendant of a43f54bb (verified git merge-base --is-ancestor), tagged h2-submission (6e9e830)",
+    "why_the_bundle_names_a_different_commit": "a judge opening the sealed bundle sees git_commit a43f54bb while the submission freezes 1d252b7. The sealed purchase artifacts are immutable and were generated at a43f54bb; the 19-file src delta a43f54bb..1d252b7 is post-purchase hardening that cannot retroactively alter them, and the frozen code still independently re-confirms the settlement (make verify-onchain -> INDEPENDENTLY_CONFIRMED, re-run 2026-11-04).",
+    "verified_by": "Jen 2026-11-04"
+  },
   "counterproof_verdict": {
     "purchased_intelligence": "INCONCLUSIVE (the paid answer carried no runnable counterexample; kind=NO_TEST)",
     "independent_reproduction": "did not run — no executable intelligence to reproduce",
@@ -62,15 +70,17 @@
   },
 
   "test_report": {
-    "command": "make check",
-    "result": "852 passed / 0 failed / 0 skipped; ruff + ruff format + mypy --strict clean; exit 0",
-    "measured_at": "2026-11-03T15:58Z"
+    "command": "make check (ruff + ruff format --check + mypy --strict + pytest -ra; offline, no network, no money)",
+    "frozen_submission_1d252b7": "840 passed / 0 failed / 0 skipped (840 collected; 801 passed / 17 skipped where only the bubblewrap sandbox backend is available). Documented in RELEASE_FREEZE.md + SUBMISSION_CHECKLIST.md; NOT independently re-run in the 2026-11-04 reconciliation.",
+    "working_branch_head_2a03afb": "852 passed / 0 failed / 0 skipped; ruff + ruff format + mypy --strict (115 files) clean; make check exit 0 — FRESH, re-run 2026-11-04 this session (254.34 s). HEAD = agent/jen-faucet-live-recon-20261103 = frozen 1d252b7 + faucet fix 1074ba8; the +12 vs 840 are faucet tests NOT in the frozen submission.",
+    "sealed_log_caveat": "evidence/target/pytest_summary.log is the 2026-11-01 purchase-era run (806 passed); no sealed pytest log matches 840 (frozen) or 852 (head). Operator: seal a make-check run of the exact frozen revision 1d252b7 before filing.",
+    "correction_note": "the prior payload reported '852 passed ... measured_at 2026-11-03' under application_commit 1d252b7 — that was the HEAD/faucet-branch count misattributed to the frozen revision. Frozen 1d252b7 = 840. Corrected 2026-11-04 by Jen."
   },
 
   "commercial_questions": {
     "who_is_it_for": "Builders of agent/automation pipelines that let an AI act on purchased intelligence — auto-merge bots, agentic CI, on-chain settlement/resolution agents.",
     "what_it_improves": "Stops software from acting on an unverified paid claim: it converts 'a provider said so' into 'we reproduced it, deterministically' before any irreversible step.",
-    "what_it_does_today": "Autonomously buys a counterexample over Telegraph x402 on testnet, independently reproduces it (pass-on-BASE / fail-on-HEAD, 3/3), and gates ACCEPT/HOLD/REJECT with sealed evidence.",
+    "what_it_does_today": "Two distinct, separately-labelled things: (1) LIVE on testnet — autonomously buys one counterexample over Telegraph x402 (settled on Sepolia, independently on-chain-confirmed) and runs it through the gate; the one paid answer carried no runnable counterexample (kind=NO_TEST), so the verdict is the honest INCONCLUSIVE -> HOLD, NOT a reproduced result. (2) DEMO on a synthetic fixture — the pass-on-BASE / fail-on-HEAD 3/3 reproduction runs on a curated planted-regression fixture (./scripts/judge_demo.sh), NOT on the paid answer. No live/paid input has yet carried a runnable counterexample; the gate's correct response to that is HOLD.",
     "why_adopt": "Purchased intelligence is unaccountable by default; Counterproof adds a deterministic, evidence-sealed, reproducible gate and reports the gap honestly instead of over-trusting the paid answer.",
     "how_to_try": "Clone the git bundle and run ./scripts/judge_demo.sh (offline, no key, no payment); full source at commit 1d252b7.",
     "source_doc": "docs/hackathon/COMMERCIAL_SUMMARY.md"
