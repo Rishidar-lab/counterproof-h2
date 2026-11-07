@@ -195,7 +195,7 @@ re-freezing the submitted tag and its published digest.
 | B3 | No live re-run possible | operator | epoch slot `h2-qualifying-1` CONSUMED; buyer wallet has **2000 atomic** vs a **10000** price and **0 ETH**. Shortfall 8000 atomic ($0.00 real) — but faucets are captcha-gated |
 | B4 | ~~No video~~ | — | ✅ **RESOLVED** — cast recorded 2026-11-07: `ops/h2/demo/counterproof-h2-demo.cast`, 3 m 21 s. A rendered MP4/GIF would still need `agg` (not installed) |
 | B5 | Zero public updates | operator | 20 of 100 judging points need ≥3 updates on separate dates + evidence an independent developer acted on the work. Currently **0**. Cheapest points available |
-| B6 | Public page carries two wrong claims | **operator** | ⚠️ **STILL OPEN — publish attempted and refused.** The only HF token here is `role: read`, so `hf upload` returns `403 … must use a write token`. Corrected page is staged at `ops/h2/reviewer-site/index.html`. Needs a write token, or upload it via the Space's Files tab |
+| B6 | ~~Public page carries two wrong claims~~ | — | ✅ **RESOLVED 2026-11-07** — `index.html` + `README.md` published, Space revision `d42ddcce`, read-back hash-identical. The post's self-correction line now accurately reads "Now fixed." |
 | B7 | Host disk 100 % full (708 MB) | operator | blocks the Docker sandbox image and `make bootstrap` on this host |
 
 ---

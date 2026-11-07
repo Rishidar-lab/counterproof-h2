@@ -59,24 +59,33 @@ preserved in `COUNTERPROOF_CURRENT_STATUS.md` §2.2.
 
 | Decision | Outcome |
 |---|---|
-| Publish the corrected reviewer page | **Approved → publish FAILED.** Only a `role: read` HF token exists here (`403 … must use a write token`). Page **staged** at `ops/h2/reviewer-site/index.html`. **The live Space still serves both wrong claims.** |
+| Publish the corrected reviewer page | ✅ **DONE 2026-11-07** — `index.html` + `README.md` live at Space revision **`d42ddcce`**; read-back hash-identical; 25/25 and 10/10 content checks. Two further false README claims fixed in the same pass |
 | Registration | ✅ **Confirmed by the operator** (rests on your word — no artifact exists) |
 | One more bounded purchase | **Plan only, do not run** → `ops/h2/ADDITIONAL_PURCHASE_RUNBOOK.md`. No spend authorization created |
 | Demo | ✅ **Recorded** → `ops/h2/demo/counterproof-h2-demo.cast`, 3 m 21 s |
 
 ## Open — operator only
 
-1. **⚠️ TOP PRIORITY — publish the corrected page.** Two false claims are live on your entry's
-   public page right now. Either `export HF_TOKEN=<write-scoped token>` and tell me (one command),
-   or upload `ops/h2/reviewer-site/index.html` via the Space's **Files → Add file** tab. It is one
-   self-contained 9.4 KB file, no build step.
-2. **Post the Nov-14 milestone** (`H2_MILESTONE_20261114.md` §6) — update #1 of the ≥3 the 20 growth
-   points require. Currently 0 posted. Publish the corrected page **first**, since the post links it.
-3. **Decide** `showcase_permission` (and re-confirm `team_contact` for filing).
-4. **Before any extra purchase:** do step 1 of the runbook (`mapping.py` extraction, offline, free).
+1. **⚠️ TOP PRIORITY — sign in to Discord (and/or X) once in Chrome.** There is **no authenticated
+   session** on this machine (0 cookie hosts in the Chrome profile, no `~/.config/discord`, no
+   browser-use CLI, no CDP endpoint), so I cannot post as you. After one sign-in I publish update #1
+   from `ops/h2/milestone/POST_READY.md` and capture the URLs without further input. **20 of 100
+   judging points sit at zero purely because nothing has been posted.**
+2. **Decide** `showcase_permission` (and re-confirm `team_contact` for filing) — the only validator
+   warning left.
+3. Optional: choose a **licence**. `LICENSE.PENDING` blocks redistribution, not judging. Your call.
+4. Optional: **remove the stale `HF_TOKEN`** from your shell profile — it is the old read-only token
+   and overrides the good one on disk, so the next publish would 403 again.
+5. **Before any extra purchase:** do step 1 of the runbook (`mapping.py` extraction, offline, free).
    Spending without it most likely buys a third HOLD.
-5. **Free disk** — 708 MB on `/`, 100 % full. Blocks the Docker sandbox image, `make bootstrap`,
+6. **Free disk** — 608 MB on `/`, 100 % full. Blocks the Docker sandbox image, `make bootstrap`,
    and any `agg` install needed to render the cast to MP4.
+
+## Closeout docs (2026-11-07 autonomous publication pass)
+
+`ops/h2/FINAL_CLOSEOUT_20261107.md` (9-point status) · `ops/h2/PUBLICATION_RECEIPTS.md` (what was
+published, with read-back) · `ops/h2/SUBMISSION_RECEIPT.md` (canonical receipt state: **NOT
+SUBMITTED**) · `ops/h2/EVIDENCE_MANIFEST_CLOSEOUT.sha256`
 
 ## Next command
 

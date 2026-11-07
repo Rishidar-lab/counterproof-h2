@@ -53,7 +53,7 @@ The mission asked for Anjoman/forum publishing and official H2 entry submission 
 | B4 | Submit is **irreversible** | **operator** | No — by policy, Jennifer stops at PREFLIGHT |
 | B5 | `team_contact` = PENDING_OPERATOR | **operator** | No — your decision |
 | B6 | `showcase_permission` = PENDING_OPERATOR | **operator** | No — your decision |
-| B7 | The live public page carries two wrong claims | **operator** | ⚠️ **Attempted and refused** — only a `role: read` HF token exists here (`403 … must use a write token`). Page staged locally; needs a write token or a manual upload |
+| B7 | ~~The live public page carries two wrong claims~~ | — | ✅ **RESOLVED 2026-11-07** — published, Space revision `d42ddcce`, read-back verified. See `ops/h2/PUBLICATION_RECEIPTS.md` |
 
 **No technical blocker remains that is locally fixable.** The frozen package is gate-green,
 secret-clean, publicly reproducible and chain-confirmed. What is left is time and your authority.
@@ -124,8 +124,8 @@ duplicate_check_done  :                 # yes/no — MUST be yes before filing
 ```
 1. [DONE 2026-11-07] Registration confirmed by the operator   ← B2 resolved
 2. Decide team_contact + showcase_permission                   ← B5, B6
-3. Publish the corrected reviewer page                         ← B7, STILL OPEN
-   (ops/h2/reviewer-site/index.html → the HF Space; needs a WRITE token)
+3. [DONE 2026-11-07] Corrected reviewer page + README published ← B7 resolved
+   (Space revision d42ddcce; read-back hash-identical)
 4. [DONE 2026-11-07] Demo recorded: ops/h2/demo/counterproof-h2-demo.cast (3m21s)
 5. Re-query existing entries for idempotency_key               ← avoid a duplicate
 6. Authenticate on the H2 website

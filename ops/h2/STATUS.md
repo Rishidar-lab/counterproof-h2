@@ -3,6 +3,10 @@
 **Maintained by:** Jennifer (Claude Opus 4.8) · **Updated:** 2026-11-03T17:10Z
 **Branch:** `agent/jen-faucet-live-recon-20261103` · **Authoritative engineering record:** `../../H2_CONTROL_ROOM.md`
 
+> **SUPERSEDED, 2026-11-07 — see `ops/h2/FINAL_CLOSEOUT_20261107.md`.** The reviewer page and
+> README are now **published and corrected** (Space revision `d42ddcce`), so the REVIEWER ACCESS
+> blocker below is resolved. Historical note follows.
+>
 > **SUPERSEDED IN PART, 2026-11-07.** This file records the 2026-11-03 state and was never
 > committed. Three lines below are now out of date: (a) REVIEWER ACCESS — the "PUBLIC URL still
 > needs a non-GitHub git host" / Vercel blocker is **resolved**; the reviewer page and the signed

@@ -65,8 +65,8 @@ request, expected result, network, costs, limitations — the full Rules §8 ite
 ```bash
 curl -L -o cp.bundle https://huggingface.co/spaces/Rishidar/counterproof-h2-reviewer/resolve/main/counterproof-h2-submission.bundle
 sha256sum cp.bundle      # 468a733700adab33b982463d0bd4014d2e5732baaf0e65f7cab9f97ced7189a4
-git bundle verify cp.bundle
 git clone cp.bundle cp && cd cp && git checkout h2-submission
+git bundle verify ../cp.bundle   # from INSIDE the clone — fails in an empty dir
 make bootstrap           # needs Docker and/or bubblewrap — see below
 ./scripts/judge_demo.sh  # 9 s, offline, $0 → "JUDGE DEMO: PASS", exit 0
 make verify-onchain      # read-only → INDEPENDENTLY_CONFIRMED
@@ -306,7 +306,7 @@ Full: `CLAIMS.md`, `docs/LIMITATIONS.md`, `COUNTERPROOF_REPRODUCIBILITY.md` §6.
 | 2 | Registration confirmed | ✅ **CONFIRMED by the operator 2026-11-07** (rests on your confirmation — the site control is a JS `<button>` and the repo holds no artifact) |
 | 3 | `team_contact` confirmed | ❌ PENDING_OPERATOR |
 | 4 | `showcase_permission` confirmed | ❌ PENDING_OPERATOR |
-| 5 | Corrected reviewer page published | ❌ **publish attempted 2026-11-07 and REFUSED** — `403 … must use a write token`; the only HF token on the host is `role: read`. Page staged at `ops/h2/reviewer-site/index.html`. **Needs a write token or a manual upload via the Space's Files tab** |
+| 5 | Corrected reviewer page published | ✅ **PUBLISHED 2026-11-07** — Space revision `d42ddcce`; `index.html` + `README.md`; read-back hash-identical to local; 25/25 and 10/10 content checks |
 | 6 | Demo recorded | ✅ **`ops/h2/demo/counterproof-h2-demo.cast`**, 3 m 21 s (no MP4 render — `agg` absent) |
 | 7 | Re-query entries for `counterproof-h2-apps-1d252b7` before filing | ⬜ do this to avoid a duplicate |
 | 8 | Reviewer access verified | ✅ bundle public, three-way hash match, clone→tree identical |

@@ -17,15 +17,15 @@
     "git_bundle": "out/counterproof-h2-submission.bundle",
     "git_bundle_verified": "git bundle verify → complete history; refs submission/h2-final @ 6e9e830 + tag h2-submission (= frozen code 1d252b7 + submission paperwork; src tree identical 3b540665). sha256 468a733700adab33b982463d0bd4014d2e5732baaf0e65f7cab9f97ced7189a4 recorded in ops/h2/reviewer-bundle.sha256",
     "reproduce": "git clone out/counterproof-h2-submission.bundle counterproof && cd counterproof && git checkout h2-submission && make bootstrap && ./scripts/judge_demo.sh",
-    "reproduce_note": "the bundle carries no default HEAD, so the explicit 'git checkout h2-submission' is required after clone (verified 2026-11-04); clean-clone alternative out/counterproof-main-1d252b7.bundle checks out main @ 1d252b7 directly — identical frozen code, without the two paperwork-doc commits",
+    "reproduce_note": "the bundle carries no default HEAD, so the explicit 'git checkout h2-submission' is required after clone (verified 2026-11-04); clean-clone alternative out/counterproof-main-1d252b7.bundle checks out main @ 1d252b7 directly — identical frozen code, without the two paperwork-doc commits GOTCHA (found 2026-11-07): `git bundle verify` must be run from INSIDE a git repository — in an empty directory it fails with 'error: need a repository to verify a bundle', which is git's behaviour and not a corrupt bundle. Clone first, then verify from within the clone. The sha256sum check works anywhere and is the one that matters.",
     "offline_judge_page": "docs/hackathon/site/index.html",
     "offline_judge_page_note": "multi-run evidence table; relative links resolve inside a checkout/clone",
-    "hosted_url": "https://rishidar-counterproof-h2-reviewer.static.hf.space/ — LIVE, HTTP 200 (verified 2026-11-07)",
+    "hosted_url": "https://rishidar-counterproof-h2-reviewer.static.hf.space/ — LIVE and CORRECTED, Space revision d42ddcceff13e7d5ba2608b71d467ff5c9e03111 (verified 2026-11-07)",
     "quickstart_doc": "docs/hackathon/JUDGE_QUICKSTART.md",
     "public_bundle_url": "https://huggingface.co/spaces/Rishidar/counterproof-h2-reviewer/resolve/main/counterproof-h2-submission.bundle",
     "public_bundle_verified": "VERIFIED 2026-11-07 three ways: downloaded from the static Space host AND from resolve/main (both HTTP 200, 7179807 bytes), both sha256 468a733700adab33b982463d0bd4014d2e5732baaf0e65f7cab9f97ced7189a4, matching ops/h2/reviewer-bundle.sha256 and the published LFS oid. git bundle verify -> 'is okay', 'records a complete history'. Clone + git checkout h2-submission -> HEAD 6e9e830, tree d873022c7d13aed29405a0b9fd1815f6ebef40b8 == the local frozen tag's tree (identical). Secret scan of the clone (*.key, *.pem, .env): none present.",
-    "hosted_page_gap": "The LIVE page contains exactly ONE hyperlink (Etherscan) and NO link to the bundle, so a reviewer reading it is told a bundle exists but given no URL. Fixed in the corrected page now staged at ops/h2/reviewer-site/index.html (NOT YET PUBLISHED — see hosted_page_corrections_pending).",
-    "hosted_page_corrections_pending": "BLOCKED 2026-11-07, NOT RESOLVED. The operator approved publishing the correction; `hf upload` was attempted and REFUSED: '403 Forbidden: you must use a write token to upload to a repository'. The only HF token on the host is role=read (name 'Gensyn _ redo', an unrelated project), so the Space was not published with it. The corrected page is STAGED at ops/h2/reviewer-site/index.html (9.4KB, self-contained; the pre-correction version is backed up in the session scratchpad). THE LIVE SPACE STILL SERVES BOTH WRONG CLAIMS. To finish: create a write-scoped token at huggingface.co/settings/tokens and export HF_TOKEN, or upload the single HTML file via the Space's Files -> Add file tab."
+    "hosted_page_gap": "RESOLVED — the published page now carries a working download link for the source bundle. Previously its only hyperlink was Etherscan.",
+    "hosted_page_corrections_pending": "RESOLVED 2026-11-07 — PUBLISHED. Space revision d0e5ae67 -> 4b9ce50c (index.html) -> d42ddcce (README.md). Published bytes fetched back from the live Space and hash-identical to local (index.html e8fe781d…dd5a7, README.md 5e330b95…c479e). index.html verified 25/25 against the frozen evidence; README.md 10/10. Two further false README claims were fixed in the same pass: 'sandboxed replay is optional and skips cleanly when unavailable' (the opposite is true — without a sandbox backend 5 tests FAIL rather than skip) and '5 failed / 727 passed / 120 skipped' asserted as a property of the code. Receipts: ops/h2/PUBLICATION_RECEIPTS.md."
   },
   "demo": {
     "scripts": [
@@ -101,10 +101,9 @@
     "note": "rules §10 asks which text/images/recordings/experiences may be shared and whether buyer intros are agreed; these choices do not affect technical scores"
   },
   "human_gated_before_submit": [
-    "PUBLISH the corrected reviewer page — BLOCKED on a write-scoped HF token (the live page still carries two wrong claims)",
-    "the H2 website submission form must be open (currently 404 on BOTH hosts; see ops/h2/check_form.sh)",
-    "operator authentication to the H2 site",
-    "operator confirms team_contact + showcase_permission",
+    "SIGN IN to Discord and/or X once in Chrome — no authenticated session exists, so milestone update #1 cannot be posted (20 of 100 judging points sit at zero purely because nothing has been posted)",
+    "the H2 website submission form must be open (currently 404 on every submission/account/auth path of the official site AND anjoman.ai; there is no login surface at all yet)",
+    "operator confirms showcase_permission (and re-confirms team_contact for filing)",
     "re-query existing entries for idempotency_key counterproof-h2-apps-1d252b7 before filing (avoid a duplicate)",
     "operator presses the final (irreversible) submit; Jennifer stops at PREFLIGHT"
   ],
@@ -121,7 +120,12 @@
     "final_payload_md": "H2_FINAL_SUBMISSION_PAYLOAD.md",
     "receipt": "H2_SUBMISSION_RECEIPT.md",
     "purchase_runbook": "ops/h2/ADDITIONAL_PURCHASE_RUNBOOK.md",
-    "demo_cast": "ops/h2/demo/counterproof-h2-demo.cast (+ ops/h2/demo/README.md)"
+    "demo_cast": "ops/h2/demo/counterproof-h2-demo.cast (+ ops/h2/demo/README.md)",
+    "final_closeout": "ops/h2/FINAL_CLOSEOUT_20261107.md",
+    "publication_receipts": "ops/h2/PUBLICATION_RECEIPTS.md",
+    "submission_receipt_canonical": "ops/h2/SUBMISSION_RECEIPT.md",
+    "closeout_manifest": "ops/h2/EVIDENCE_MANIFEST_CLOSEOUT.sha256",
+    "post_ready": "ops/h2/milestone/POST_READY.md"
   },
   "rules_fit_assessment": {
     "rules_fetched": "hackathon.telegraphprotocol.com/rules + /timeline, HTTP 200, 2026-11-07",

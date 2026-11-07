@@ -23,10 +23,17 @@ curl -L -o counterproof-h2-submission.bundle \
 sha256sum counterproof-h2-submission.bundle
 # 468a733700adab33b982463d0bd4014d2e5732baaf0e65f7cab9f97ced7189a4
 
-git bundle verify counterproof-h2-submission.bundle
 git clone counterproof-h2-submission.bundle cp && cd cp
 git checkout h2-submission
+
+# integrity of the bundle itself — run this from INSIDE the clone (see note below)
+git bundle verify ../counterproof-h2-submission.bundle
 ```
+
+> **`git bundle verify` must be run from inside a git repository.** In an empty directory it
+> fails with `error: need a repository to verify a bundle` — that is git's behaviour, not a
+> corrupt bundle. So clone first, then verify from within the clone (as above). The `sha256sum`
+> check above is the one that works anywhere and is the one that actually matters for integrity.
 
 **Verified end-to-end 2026-11-07:**
 
@@ -35,7 +42,7 @@ git checkout h2-submission
 | Download from the static Space host | HTTP 200, 7 179 807 B |
 | Download from `resolve/main` | HTTP 200, 7 179 807 B |
 | sha256 of both downloads | `468a7337…89a4` — matches `ops/h2/reviewer-bundle.sha256` |
-| `git bundle verify` | *"is okay"*, *"records a complete history"*, 2 refs |
+| `git bundle verify` (run inside a repo) | *"records a complete history"*, 2 refs: `refs/tags/h2-submission`, `refs/heads/submission/h2-final` |
 | `git checkout h2-submission` → HEAD | `6e9e8307537fcbd3453e5a1de662922da4661562` |
 | Clone tree hash | `d873022c7d13aed29405a0b9fd1815f6ebef40b8` |
 | **Local frozen tag tree hash** | `d873022c7d13aed29405a0b9fd1815f6ebef40b8` — **identical** |
@@ -265,8 +272,8 @@ asserted false**; it is **unverified**. That refusal is the product working.
 # 1. source, verified
 curl -L -o cp.bundle https://huggingface.co/spaces/Rishidar/counterproof-h2-reviewer/resolve/main/counterproof-h2-submission.bundle
 sha256sum cp.bundle          # 468a733700adab33b982463d0bd4014d2e5732baaf0e65f7cab9f97ced7189a4
-git bundle verify cp.bundle
 git clone cp.bundle cp && cd cp && git checkout h2-submission
+git bundle verify ../cp.bundle          # from INSIDE the clone; fails in an empty dir
 
 # 2. environment (needs Docker and/or bubblewrap — see §2.1)
 make bootstrap

@@ -361,7 +361,7 @@ place** (the pre-correction version is backed up in the session scratchpad). It 
 6. Adds prerequisites (the sandbox dependency, §2.3), the payee ≠ fee_address caveat, the
    test-token-is-not-Circle-USDC caveat, and the `git_dirty: true` provenance caveat.
 
-**Operator approved publishing (2026-11-07). The publish FAILED — and this is a new blocker.**
+**RESOLVED 2026-11-07 — PUBLISHED.** (History kept, because the failure mode will recur.)
 
 ```
 $ hf auth whoami          -> user=Rishidar
@@ -384,7 +384,18 @@ go, but the live Space still serves the two wrong claims.
 2. Upload `ops/h2/reviewer-site/index.html` yourself via the Space's **Files → Add file** tab —
    it is a single self-contained 9.4 KB HTML file, no build step.
 
-**F7 (new): the live public page still carries the F1 and F2 claims.** Blocked on a write token.
+**F7 RESOLVED.** With the refreshed OAuth token (and `env -u HF_TOKEN`, since the stale read-only
+`HF_TOKEN` overrides the token file), the corrected `index.html` and `README.md` are **live**:
+Space revision `d0e5ae67` → `4b9ce50c` → **`d42ddcce`**. Published bytes fetched back and
+**hash-identical** to local; `index.html` verified **25/25** against frozen evidence, `README.md`
+**10/10**. Two further false README claims were found and fixed in the same pass — "sandboxed replay
+is optional and skips cleanly" (the opposite is true) and `5 failed / 727 passed / 120 skipped` as a
+property of the code. Receipts: `ops/h2/PUBLICATION_RECEIPTS.md`.
+
+**`hf upload` gotcha worth keeping:** it calls `create_repo` first, which for a Space needs an SDK
+declaration; without one the API returns a misleading `402 Payment Required` about PRO, for a Space
+that already exists and is `static`. There is no `--space-sdk` flag — use `HfApi.upload_file()`,
+which never calls `create_repo`.
 
 ---
 
@@ -409,7 +420,7 @@ go, but the live Space still serves the two wrong claims.
 |---|---|
 | Frozen local package | **READY** — gate green, bundle verified three ways |
 | On-chain qualifying purchase | **INDEPENDENTLY_CONFIRMED**, in-window |
-| Public reviewer access | **LIVE** — but the page carries two false/unsupported claims (F1, F2) |
+| Public reviewer access | ✅ **LIVE AND CORRECTED** — Space revision `d42ddcce`; read-back hash-identical; F1 and F2 withdrawn |
 | Nov 14 milestone | **PREPARED, NOT POSTED** (`H2_MILESTONE_20261114.md`) |
 | Demo | ✅ **RECORDED** — `ops/h2/demo/counterproof-h2-demo.cast`, 3 m 21 s, all 7 beats, real commands and outputs |
 | Additional purchase | **PLANNED, NOT AUTHORIZED** — runbook at `ops/h2/ADDITIONAL_PURCHASE_RUNBOOK.md` |
