@@ -3,6 +3,14 @@
 **Maintained by:** Jennifer (Claude Opus 4.8) · **Updated:** 2026-11-03T17:10Z
 **Branch:** `agent/jen-faucet-live-recon-20261103` · **Authoritative engineering record:** `../../H2_CONTROL_ROOM.md`
 
+> **SUPERSEDED IN PART, 2026-11-07.** This file records the 2026-11-03 state and was never
+> committed. Three lines below are now out of date: (a) REVIEWER ACCESS — the "PUBLIC URL still
+> needs a non-GitHub git host" / Vercel blocker is **resolved**; the reviewer page and the signed
+> bundle are live on a Hugging Face Space and the bundle was verified byte-identical from two public
+> URLs. (b) The `852/0/0` figure is **wrong for the submission** — the frozen tag collects 840 and
+> measures 820 passed / 0 failed / 20 skipped. (c) DEMO — a 3 m 21 s cast is now **recorded** at
+> `ops/h2/demo/`. Current state: **`COUNTERPROOF_CURRENT_STATUS.md`**.
+
 > Honesty rule for this file: a lane is only marked done when there is *delivered* evidence
 > (a URL, a message id, a signed receipt). Local readiness is marked READY/PREPARED, never SENT.
 
@@ -16,8 +24,12 @@ REVIEWER ACCESS:         git bundle out/counterproof-h2-submission.bundle — VE
                          (wallet_state public-only, holds_key:false; no keys/env/pem ever committed);
                          SHA-256 ops/h2/reviewer-bundle.sha256 = 468a7337…89a4. Reproduce: clone →
                          git checkout h2-submission → make bootstrap → ./scripts/judge_demo.sh.
-                         PUBLIC URL: NOT PUBLISHED — harness blocked the public upload (needs operator
-                         approval) and no connector ingests a 6.9M binary inline → operator-gated
+                         PUBLIC URL: static reviewer demo BUILT (ops/h2/reviewer-site/index.html, labelled
+                         "recorded demo", secret-free). Vercel MCP connector is READ-ONLY — create_deployment
+                         AND create_project both 403 "scope rishidar2000-6476s-projects" EVEN AFTER the operator
+                         approved team access (confirmed 2026-11-03T17:40Z). Deploy path = Vercel CLI
+                         (human `npx vercel login`, then `npx vercel deploy ops/h2/reviewer-site --prod`).
+                         Primary clone-URL still needs a non-GitHub git host; bundle public upload still harness-gated
 DEMO:                    scripts ready (docs/hackathon/DEMO_3MIN_SCRIPT.md, submission/demo.md);
                          2–5 min VIDEO human-gated (needs a recorder); offline judge page = candidate "equivalent"
 FINAL SUBMISSION PAYLOAD: READY — ops/h2/submission-payload.json (passes ops/h2/validate_payload.py)

@@ -10,7 +10,17 @@ LOG="form-checks.log"
 STATE="submission-state.json"
 UA="counterproof-h2-formcheck/1.0 (+hackathon entrant; read-only)"
 
+# Rules §1 (fetched 2026-11-07): "Register on the official H2 website ... Final entries go
+# through the H2 website." The official H2 website is hackathon.telegraphprotocol.com — the
+# rules page never names anjoman.ai as the submission host (anjoman.ai is a separate product;
+# the rules mention Anjoman only as a community session). The anjoman.ai paths are kept as
+# fallbacks because earlier recon treated them as candidates, but the H2 website is primary.
 URLS=(
+  "https://hackathon.telegraphprotocol.com/submit"
+  "https://hackathon.telegraphprotocol.com/register"
+  "https://hackathon.telegraphprotocol.com/entry"
+  "https://hackathon.telegraphprotocol.com/apply"
+  "https://hackathon.telegraphprotocol.com/build"
   "https://anjoman.ai/submit"
   "https://anjoman.ai/submit-app"
   "https://anjoman.ai/dashboard/submit"

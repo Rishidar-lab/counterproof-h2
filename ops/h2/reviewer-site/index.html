@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counterproof — Telegraph H2 reviewer demonstration</title>
+<meta name="description" content="Static evidence page for Counterproof's settled Telegraph x402 purchase and its independent-verification HOLD verdict.">
+<style>
+:root{--bg:#faf8f3;--fg:#1a1a1a;--mut:#555;--line:#e2ddd2;--accent:#7a1f1f}
+:root:not([data-theme="light"]){}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14110c;--fg:#ece7dd;--mut:#a79f90;--line:#332e24;--accent:#e0a0a0}}
+:root[data-theme="dark"]{--bg:#14110c;--fg:#ece7dd;--mut:#a79f90;--line:#332e24;--accent:#e0a0a0}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Georgia,"Times New Roman",serif;padding:0 16px}
+main{max-width:780px;margin:0 auto;padding:40px 0 64px}
+h1{font-size:1.9rem;margin:0 0 4px}
+.sub{color:var(--mut);font-style:italic;margin:0 0 20px}
+.banner{background:var(--accent);color:#fff;padding:12px 16px;border-radius:8px;font-family:system-ui,sans-serif;font-size:.9rem;margin:16px 0 28px}
+table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:.92rem;margin:14px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--mut);font-weight:600;white-space:nowrap;width:9.5rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.84em;word-break:break-all}
+.verdict{font-family:system-ui,sans-serif;font-weight:700;font-size:1.05rem}
+h2{font-size:1.15rem;margin:30px 0 6px;font-family:system-ui,sans-serif}
+a{color:var(--accent)}
+.note{font-family:system-ui,sans-serif;font-size:.88rem;background:rgba(122,31,31,.07);border-left:3px solid var(--accent);padding:10px 14px;margin:14px 0}
+.foot{color:var(--mut);font-size:.82rem;font-family:system-ui,sans-serif;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+</style></head><body><main>
+<h1>Counterproof</h1>
+<p class="sub">Purchased intelligence is a claim, not proof. Counterproof independently reproduces it before any irreversible action.</p>
+<div class="banner"><strong>Static evidence page — no video recording exists, and this is not a live end-to-end deployment.</strong> Counterproof is an offline / CLI verifier, not a web frontend. This page is a read-only view of one frozen, on-chain-settled result (app commit <code>1d252b7</code>, submission tag <code>h2-submission</code> = <code>6e9e830</code>). Everything here is reproducible from the signed source bundle below.</div>
+<p>Telegraph Hackathon Season II · track <strong>Apps &amp; Agents</strong>: one genuinely autonomous machine-to-machine purchase over x402, then an independent local reproduction gate that decides ACCEPT / HOLD / REJECT.</p>
+<h2>The settled live purchase (Ethereum Sepolia testnet)</h2>
+<table>
+<tr><th>Intent (as bound)</th><td><code>SECURITY_REVIEW_GENERAL</code> — a supported Intent of provider 5530. <strong>See the metadata divergence note below:</strong> the request payload transmitted <code>SECURITY_REVIEW</code> and Telegraph's own signal record classifies the call as <code>FACT_CHECK</code>.</td></tr>
+<tr><th>Provider</th><td>5530 "Telegraph Verity Intelligence" (slug <code>telegraph-verity-intelligence</code>, registered 2026-10-25, active). The paid receipt header instead names miner <code>4831</code>; <code>4831</code> does not appear in the live provider catalogue, so the two ids are <em>not</em> reconciled here.</td></tr>
+<tr><th>Rail</th><td>x402 <code>exact</code> / EIP-3009 — buyer gas 0, facilitator settles</td></tr>
+<tr><th>Cost</th><td>10000 atomic of the Telegraph test token <code>0xcc194e1a…82Ae17</code> (6 decimals, = 0.01). Not Circle USDC.</td></tr>
+<tr><th>Settlement tx</th><td><a href="https://sepolia.etherscan.io/tx/0xbb19208357f7da5b906dab1a2c3a366a5a834ddb480a51da98f7e20885cb6dfd" rel="noopener">0xbb1920…cb6dfd</a> · block 12037311 · receipt status 1 · chain ts <code>2026-11-01T00:07:24Z</code></td></tr>
+<tr><th>Payee</th><td><code>0x3624eb01…5eb99b</code> (the x402 payTo address). This is <em>not</em> provider 5530's registered fee address <code>0xa5600c2b…cb436</code>, so the chain proves payment to the facilitator route, not directly to the provider.</td></tr>
+<tr><th>Signal hash</th><td><code>0x98bf74226b838362b7aaf3f912422944c54e63230481bac4dc4206830488a92a</code></td></tr>
+<tr><th>Response sha256</th><td><code>ac60eac8af3b7df9ef237beb9b54b2b0ee41ecd0e6b19b4f7321187036e044e5</code></td></tr>
+</table>
+<div class="note"><strong>Telegraph intent/provider metadata divergence (disclosed, unresolved).</strong>
+Three layers disagree, and all three are recorded verbatim in the sealed evidence
+(<code>reconciliation.json</code> → <code>provider_claims</code>):
+Counterproof's bound intent is <code>SECURITY_REVIEW_GENERAL</code>;
+the transmitted request payload and the response envelope say <code>SECURITY_REVIEW</code>;
+Telegraph's signal record and the <code>x-telegraph-receipt</code> header say <code>FACT_CHECK</code> (receipt miner <code>4831</code>).
+A reviewer looking up the signal hash on Telegraph will see <code>FACT_CHECK</code> / subnet <code>5530</code>.
+Counterproof treats receipt headers as <code>claim_only</code> and does not let them override its own binding;
+the divergence is logged as a finding rather than smoothed over, and it does not affect the on-chain settlement,
+which was independently re-confirmed.</div>
+<h2>The verdict</h2>
+<p class="verdict">INCONCLUSIVE → gate HOLD (rule G3).</p>
+<p>Payment <strong>confirmed on chain</strong>, but the purchased answer carried no runnable counterexample — the provider returned <code>findings: []</code> at <code>confidence 0.55</code> with its own verdict <code>"uncertain"</code>. Counterproof's independent reproduction therefore <strong>never ran</strong> (<code>verification/result.json</code>: <code>ran: false</code>, <code>reason: "no executable intelligence"</code>) and the deterministic gate <strong>refused</strong> to promote the paid claim into an accepted decision. That refusal is the thesis working: it is a correct HOLD, not a failure. The paid answer is <em>not</em> asserted false — only unverified. Note the precise distinction: the answer did not <em>fail</em> reproduction; there was nothing to reproduce.</p>
+<h2>Reproduce it yourself (full source)</h2>
+<p>The complete frozen source and sealed evidence ship as a signed git bundle — <a href="counterproof-h2-submission.bundle" rel="noopener"><strong>download the bundle (6.8 MB)</strong></a>:</p>
+<table>
+<tr><th>Bundle SHA-256</th><td><code>468a733700adab33b982463d0bd4014d2e5732baaf0e65f7cab9f97ced7189a4</code></td></tr>
+<tr><th>Reproduce</th><td><code>git clone counterproof-h2-submission.bundle cp &amp;&amp; cd cp &amp;&amp; git checkout h2-submission &amp;&amp; make bootstrap &amp;&amp; ./scripts/judge_demo.sh</code></td></tr>
+<tr><th>Prerequisites</th><td>Python 3.12 + <code>uv</code>, network access to PyPI, and <strong>a sandbox backend</strong>: either Docker (<code>make bootstrap</code> builds image <code>counterproof-sandbox:py3.12-pytest8.3.4</code>) or <code>bubblewrap</code> plus the <code>.venv-sandbox</code> that <code>make bootstrap</code> creates. Without a sandbox backend the verifier fails closed by design and the sandbox-dependent tests cannot run.</td></tr>
+</table>
+<p>An independent on-chain re-check (<code>make verify-onchain</code>) reproduced every claimed field from a public Sepolia endpoint: block, block hash, log indexes, amount, authorizer, payee and token all matched, finality <code>finalized_head</code>. Re-confirmed 2026-11-07.</p>
+<h2>Measured gate on the frozen tag</h2>
+<p>Measured 2026-11-07 on tag <code>h2-submission</code> with the bubblewrap sandbox provisioned:</p>
+<table>
+<tr><th>ruff + format</th><td>clean (181 files)</td></tr>
+<tr><th>mypy --strict</th><td>clean (115 source files)</td></tr>
+<tr><th>pytest</th><td><strong>820 passed · 0 failed · 20 skipped</strong> of <strong>840 collected</strong>, exit 0</td></tr>
+<tr><th>judge_demo.sh</th><td>PASS — exercises all four gate outcomes: REJECT (G1), ACCEPT (G2), HOLD (G3), HOLD (G0, tampered evidence)</td></tr>
+</table>
+<p>The 20 skips are the Docker-sandbox lane; they run once <code>make bootstrap</code> has built the sandbox image. An earlier version of this page claimed "852 tests pass, 0 skipped" — that figure was the collection count of a <em>development branch</em> (840 frozen tests + 12 tests for a faucet fix that is deliberately <strong>not</strong> part of this submission), and it was never a measurement of the frozen tag. The corrected numbers above are what the submitted revision actually produces.</p>
+<p class="foot">Testnet only — no mainnet, no real funds. One provider, one chain, one asset, small N (provider diversity, not independence). Zero external users; no revenue; all evidence first-party. The qualifying purchase was executed from a working tree recorded as <code>git_dirty: true</code> at run commit <code>a43f54bb</code>, which is an ancestor of the frozen <code>1d252b7</code>; the exact bytes executed that night are therefore not recoverable from a commit hash alone. The settlement transaction above is independently verifiable on Etherscan regardless of this page.</p>
+</main></body></html>
