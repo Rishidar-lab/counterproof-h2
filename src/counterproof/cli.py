@@ -77,6 +77,12 @@ def _build_parser() -> argparse.ArgumentParser:
     )
     t.add_argument("--node", default="https://devnode.telegraphprotocol.com")
     t.add_argument(
+        "--profile",
+        default="config/telegraph/sepolia.yaml",
+        help="pin expected network/asset/payee from this profile instead of the "
+        "historical OBSERVED snapshot (same profile the purchase path uses)",
+    )
+    t.add_argument(
         "--mode",
         default="direct",
         choices=["direct", "engine"],
@@ -436,6 +442,7 @@ TELEGRAPH_EXIT = {
 
 
 def cmd_telegraph_probe(args: argparse.Namespace) -> int:
+    import dataclasses as _dataclasses
     import json as _json
     from pathlib import Path as _Path
 
@@ -456,16 +463,56 @@ def cmd_telegraph_probe(args: argparse.Namespace) -> int:
         )
         return 5
 
+    # The OBSERVED pins in adapter.py are a historical Base-Sepolia snapshot
+    # (eip155:84532). The devnode has since moved to Ethereum Sepolia, so a probe
+    # built from OBSERVED fails closed with "no accept for expected network". Pin
+    # the live values from the same profile the purchase path uses. OBSERVED is
+    # left intact: it is a dated observation record and three unit tests assert
+    # against it.
+    profile = None
+    if args.profile:
+        from counterproof.procurement.telegraph.config import ProfileError, load_profile
+
+        try:
+            profile = load_profile(args.profile)
+        except ProfileError as exc:
+            print(
+                f"counterproof: profile unusable ({exc}); falling back to OBSERVED pins",
+                file=sys.stderr,
+            )
+
     if args.mode == "engine":
         policy = default_engine_spend_policy(node_url=args.node, max_total_usdc=args.max_usdc)
+    else:
+        policy = default_spend_policy(
+            node_url=args.node, miner_id=args.miner, max_total_usdc=args.max_usdc
+        )
+    if profile is not None:
+        policy = _dataclasses.replace(
+            policy,
+            expected_network=profile.network,
+            expected_asset=profile.token_address,
+            expected_pay_to=profile.pay_to,
+        )
+        # The "/chat" suffix default_spend_policy appends is stale in the same way:
+        # this devnode serves each provider's native endpoint, which the profile
+        # records in route_mappings (provider 5530 -> /v1/intent).
+        if args.mode != "engine":
+            route = profile.mapper_for(args.miner)
+            if route is not None:
+                policy = _dataclasses.replace(
+                    policy,
+                    intended_resource_url=(
+                        f"{args.node.rstrip('/')}/miner-dispatcher/v1/{args.miner}{route.endpoint}"
+                    ),
+                )
+
+    if args.mode == "engine":
         adapter = TelegraphProcurement(
             node_url=args.node, miner_id="ENGINE", spend_policy=policy, prompt=args.prompt
         )
         gate = adapter.run_engine_until_gate(query=args.query, intent=args.intent)
     else:
-        policy = default_spend_policy(
-            node_url=args.node, miner_id=args.miner, max_total_usdc=args.max_usdc
-        )
         adapter = TelegraphProcurement(
             node_url=args.node, miner_id=args.miner, spend_policy=policy, prompt=args.prompt
         )
@@ -509,6 +556,8 @@ def cmd_telegraph_probe(args: argparse.Namespace) -> int:
                 request_bytes=gate.request_bytes or b"",
                 run_id=adapter.run_id,
                 git_commit=_git_commit(),
+                expected_chain_id=profile.chain_id if profile is not None else None,
+                expected_asset=profile.token_address if profile is not None else None,
             )
         except PayerError as exc:
             print(f"counterproof: payer refused -- {exc}", file=sys.stderr)
