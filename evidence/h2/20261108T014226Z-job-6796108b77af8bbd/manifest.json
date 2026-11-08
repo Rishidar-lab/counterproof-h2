@@ -1,0 +1,130 @@
+{
+  "artifact_count": 17,
+  "artifacts": [
+    {
+      "path": "H2_RUN.md",
+      "role": "h2-narrative",
+      "sha256": "9c75e2d942cd21703bda35777dae284ce9d9d116da184efcc884da0bc979d1d2",
+      "size": 2147,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "README.md",
+      "role": "readme",
+      "sha256": "e76e1442279b27e249ff08efacfd5d65997f536ddf991be05b01f3cf81679fb5",
+      "size": 1142,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "evidence/registry/invariants.yaml",
+      "role": "registry",
+      "sha256": "b33363d3bcf6b89371b2d833ae0f38aef333cfec92b7f949a7c583eadfce0d0a",
+      "size": 742,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "evidence/state_transitions.json",
+      "role": "state-machine",
+      "sha256": "6a3e9e1cd5d8d53040f33b41d578b5075d2e05e83959e66987e81ba4f6fc2918",
+      "size": 1905,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "job.json",
+      "role": "job",
+      "sha256": "6c72d718708fae8a7ac7bd2adfe60dbac1d410f830c5ca38af12b2fdaed9c9c1",
+      "size": 1740,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "patch/patch.diff",
+      "role": "patch",
+      "sha256": "30da083a4155cf5bbd35c022e3d95ddba33dcabdd6c4586e9742e8250f98aa90",
+      "size": 1241,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "profile/profile.redacted.json",
+      "role": "protocol-profile",
+      "sha256": "5dd1bac3ec70b97bd2c656ae088736e94ea08f03d270296601d24892c9bba434",
+      "size": 1481,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "run_context.json",
+      "role": "run-context",
+      "sha256": "ba31e3eba4d8ae0b23a1ff458f384909f6c7b2b824f129b21fdd841aab6f5322",
+      "size": 1347,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "telegraph/brief.txt",
+      "role": "provider-brief",
+      "sha256": "71214960a0706fdc354e8c430b6c60dc8aa357a2f96fbea2c47fb2e087944720",
+      "size": 4755,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "telegraph/ledger_export.json",
+      "role": "ledger",
+      "sha256": "25af4ab83c103eb7399e66a542645d606f248eb25dbad18e3ccde63c8543ff0d",
+      "size": 35498,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "telegraph/payment.safe.json",
+      "role": "authorization-secret-free",
+      "sha256": "d977cfa735aee1295c8936abc606cf2c5d6f374200b5994520bd57a70353aa29",
+      "size": 1091,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "telegraph/quote.json",
+      "role": "x402-challenge-decoded",
+      "sha256": "f8776577d92fc3c8251156cbe03e0591bfe49e582baa689cab3c0e154a144b68",
+      "size": 1354,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "telegraph/quote.raw.b64",
+      "role": "x402-challenge-raw",
+      "sha256": "fa4b10d2388fd703a2ff957f1bff651400ba1eb3184c4eb871dff320de9c6b90",
+      "size": 1428,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "telegraph/request.json",
+      "role": "request-envelope",
+      "sha256": "6c2752c11299e9967fa9858c3d2fd77ca9446b9fb5fa9299cc06e335876d2b38",
+      "size": 5119,
+      "trust": "UNTRUSTED"
+    },
+    {
+      "path": "telegraph/selection.json",
+      "role": "selection",
+      "sha256": "6a8bc09c90cea43b0cf1553f9b88e40fca43e0bc33fbc2abf40d32e1e6c145e3",
+      "size": 4957,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "verdict.json",
+      "role": "verdict",
+      "sha256": "bef09436bd7e5ee5635254c1a29ec49409b1263a714acfeee58b0e6114691743",
+      "size": 594,
+      "trust": "TRUSTED"
+    },
+    {
+      "path": "verification/result.json",
+      "role": "verification-result",
+      "sha256": "7dd088560cbf16d0ce3cc51b5f7859db932431b9cd3d7058af6c2b6844c2b7b5",
+      "size": 93,
+      "trust": "TRUSTED"
+    }
+  ],
+  "git_commit": "03c1b954c61f396bdf7a8a8bc98d3dae83248ad9",
+  "git_dirty": null,
+  "job_id": "job-6796108b77af8bbd",
+  "manifest_sha256": "cdf78f0001df0e40874a4f93d9cb1c21010657015275ef590b9b68c14b060efd",
+  "schema": "cp-job-evidence-manifest-v1",
+  "written_at": "2026-11-08T01:42:29Z"
+}

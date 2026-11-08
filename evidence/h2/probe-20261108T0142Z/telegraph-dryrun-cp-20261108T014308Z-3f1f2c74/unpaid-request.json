@@ -1,0 +1,1 @@
+{"messages": [{"role": "user", "content": "Return the single word: ping."}], "max_tokens": 256, "stream": false}
