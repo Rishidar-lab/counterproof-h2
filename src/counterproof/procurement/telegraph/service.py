@@ -238,6 +238,20 @@ def build_brief(
     return text
 
 
+def transmitted_intent(intent_argument: str | None, bound_intent: str) -> str:
+    """The intent string actually placed in a provider's native payload.
+
+    A route may pin an explicit ``intent_argument`` in the profile; that wins.
+    Otherwise the intent Counterproof *bound* is transmitted, so the bytes on the wire
+    say what the selection and the entry claim they say. The hardcoded
+    ``SECURITY_REVIEW`` default is what produced the recorded four-layer
+    intent/provider divergence.
+    """
+    if intent_argument:
+        return intent_argument
+    return bound_intent
+
+
 def build_native_request(
     mapper: str, prompt: str, *, intent_argument: str | None = None
 ) -> tuple[str, str, dict[str, Any]]:
@@ -457,7 +471,11 @@ def prepare_purchase(
         )
     mapping = profile.mapper_for(selection.provider.provider_id)
     assert mapping is not None
-    native = build_native_request(selection.mapper, prompt, intent_argument=mapping.intent_argument)
+    native = build_native_request(
+        selection.mapper,
+        prompt,
+        intent_argument=transmitted_intent(mapping.intent_argument, intent),
+    )
     url, body = engine_request(profile, selection.provider.provider_id, *native)
     headers = {"Content-Type": "application/json", "Accept": "application/json"}
     rf = L.request_fingerprint(

@@ -23,6 +23,10 @@ from counterproof.procurement.telegraph.routing import (
     engine_request,
     record_engine_result_metadata,
 )
+from counterproof.procurement.telegraph.service import (
+    build_native_request,
+    transmitted_intent,
+)
 
 NODE = "https://devnode.telegraphprotocol.com"
 USDC = "0x036CbD53842c5426634e7929541eC2318f3dCF7e"
@@ -165,3 +169,26 @@ def test_direct_body_is_unchanged_chat_shape_without_a_route():
     body = json.loads(_direct("CODE_PATCH_VERIFY_GENERAL", mapper=None).request_body())
     assert "messages" in body  # the historical miner-901 shape is preserved
     assert "intent" not in body
+
+
+# ------------------------------- the wire intent must equal the bound intent
+
+
+def test_transmitted_intent_falls_back_to_the_bound_intent():
+    # No profile pin -> transmit exactly what we bound (no silent divergence).
+    assert transmitted_intent(None, "CODE_PATCH_VERIFY_GENERAL") == "CODE_PATCH_VERIFY_GENERAL"
+    assert transmitted_intent("", "SECURITY_REVIEW_GENERAL") == "SECURITY_REVIEW_GENERAL"
+
+
+def test_transmitted_intent_honours_an_explicit_profile_pin():
+    assert transmitted_intent("SECURITY_REVIEW", "CODE_PATCH_VERIFY_GENERAL") == "SECURITY_REVIEW"
+
+
+def test_native_payload_carries_the_transmitted_intent():
+    _, _, payload = build_native_request(
+        "verity_intent_v1",
+        "fn f() {}",
+        intent_argument=transmitted_intent(None, "CODE_PATCH_VERIFY_GENERAL"),
+    )
+    assert payload["intent"] == "CODE_PATCH_VERIFY_GENERAL"
+    assert payload["input"]["code"] == "fn f() {}"

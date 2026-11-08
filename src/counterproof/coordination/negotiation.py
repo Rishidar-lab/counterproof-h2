@@ -34,6 +34,7 @@ from counterproof.procurement.telegraph.service import (
     engine_request,
     remaining_seconds,
     select_provider,
+    transmitted_intent,
     validate_quote,
 )
 
@@ -152,7 +153,10 @@ def obtain_quote(
     native_method, endpoint, payload = build_native_request(
         selection.mapper,
         brief,
-        intent_argument=profile.mapper_for(selection.provider.provider_id).intent_argument,  # type: ignore[union-attr]
+        intent_argument=transmitted_intent(
+            profile.mapper_for(selection.provider.provider_id).intent_argument,  # type: ignore[union-attr]
+            selection.intent,
+        ),
     )
     url, body = engine_request(
         profile, selection.provider.provider_id, native_method, endpoint, payload
