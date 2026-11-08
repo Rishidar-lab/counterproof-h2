@@ -1,0 +1,48 @@
+{
+  "allowed_origins": [
+    "https://devnode.telegraphprotocol.com"
+  ],
+  "catalogue_max_age_seconds": 300,
+  "chain_id": 11155111,
+  "challenge_ttl_seconds": 60,
+  "domain_name": "USD Coin",
+  "domain_version": "2",
+  "explorer_tx_prefix": "https://sepolia.etherscan.io/tx",
+  "finality": "rpc_finalized_tag",
+  "intent_preference": [
+    "SECURITY_REVIEW_GENERAL",
+    "CODE_REVIEW_GENERAL",
+    "CODE_PATCH_VERIFY_GENERAL"
+  ],
+  "label": "Ethereum Sepolia testnet \u2014 test USDC; no production revenue demonstrated",
+  "max_signing_lifetime_seconds": 120,
+  "min_remaining_seconds": 10,
+  "name": "sepolia",
+  "network": "eip155:11155111",
+  "node_url": "https://devnode.telegraphprotocol.com",
+  "observed_at": "2026-10-31T12:45:00Z",
+  "paid_request_timeout_seconds": 90.0,
+  "pay_to": "0x3624eb012b5e998bb57b6be6c9cfc9c4bc5eb99b",
+  "per_call_cap_usdc": "0.01",
+  "provider_priority": [
+    "5530"
+  ],
+  "request_timeout_seconds": 30.0,
+  "route_mappings": [
+    {
+      "endpoint": "/v1/intent",
+      "intent_argument": "SECURITY_REVIEW",
+      "mapper": "verity_intent_v1",
+      "provider_id": "5530"
+    }
+  ],
+  "rpc_url": "https://ethereum-sepolia-rpc.publicnode.com",
+  "rpc_url_has_credentials": false,
+  "schema": "cp-telegraph-profile-v1",
+  "signer_env": "COUNTERPROOF_PAYER_KEY",
+  "signer_file_set": true,
+  "token_address": "0xcc194e1a843b658526d0d5c431f670028582ae17",
+  "token_decimals": 6,
+  "token_symbol": "USDC",
+  "wallet_epoch_cap_usdc": "0.10"
+}

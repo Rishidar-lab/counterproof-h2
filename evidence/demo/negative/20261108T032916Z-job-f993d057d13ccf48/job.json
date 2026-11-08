@@ -1,0 +1,41 @@
+{
+  "acquisition_epoch": "demo-negative",
+  "claim": "The refactor of _can_write silently allows anonymous and unknown principals to write documents (AUTH_NO_ANONYMOUS_WRITE).",
+  "constraints": {
+    "intent_preference": [
+      "SECURITY_REVIEW_GENERAL"
+    ],
+    "live": true,
+    "max_purchases": 1,
+    "per_call_cap_atomic": 10000,
+    "profile_hash": "sha256:bf12e514ed3099e39ad624419c6b9e7a200560804e36ae9082ed06522d331470",
+    "profile_name": "sepolia",
+    "provider_pin": null,
+    "sandbox": "auto",
+    "wallet_epoch_cap_atomic": 100000
+  },
+  "created_at": "2026-11-08T03:29:16Z",
+  "evidence": {},
+  "input_type": "PATCH",
+  "job_id": "job-f993d057d13ccf48",
+  "normalized_claim": {
+    "char_count": 121,
+    "question": "Does this change introduce the behaviour a provider will propose as a counterexample, reproduced locally?",
+    "sha256": "sha256:90a3761eba9b6bcc72413de57deb4910b4e95f6276a94252ee1151233b2e214b",
+    "text": "The refactor of _can_write silently allows anonymous and unknown principals to write documents (AUTH_NO_ANONYMOUS_WRITE)."
+  },
+  "schema": "cp-job-v1",
+  "target": {
+    "artifact_hashes": {
+      "patch": "sha256:30da083a4155cf5bbd35c022e3d95ddba33dcabdd6c4586e9742e8250f98aa90"
+    },
+    "base_sha": "0de56795dd380240aef737b3c6c6108d2244551c",
+    "head_sha": "3397dbdd7ad355e22afc2742dbc5aac69fa3b9cb",
+    "patch_hash": "sha256:30da083a4155cf5bbd35c022e3d95ddba33dcabdd6c4586e9742e8250f98aa90",
+    "registry_ref": "AUTH_NO_ANONYMOUS_WRITE, DOC_READ_AFTER_WRITE",
+    "registry_sha256": "sha256:b33363d3bcf6b89371b2d833ae0f38aef333cfec92b7f949a7c583eadfce0d0a",
+    "repo": "/home/parzival/counterproof/evidence/target/authz_demo"
+  },
+  "telegraph": {},
+  "verification": {}
+}

@@ -1,0 +1,16 @@
+{
+  "authorization_log_index": null,
+  "block_hash": null,
+  "block_number": null,
+  "confirmations": null,
+  "explorer": "https://sepolia.etherscan.io/tx/0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+  "fields": {},
+  "finality": "unestablished",
+  "head": null,
+  "network": "eip155:11155111",
+  "reason": "no receipt yet (pending or unknown)",
+  "solvent": "settlement is chain evidence; delivered content is bound separately",
+  "status": "UNKNOWN",
+  "transfer_log_index": null,
+  "tx_hash": "0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd"
+}
