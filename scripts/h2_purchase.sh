@@ -229,7 +229,14 @@ echo "------------------------------------------------"
 
 if [ "$MODE" = "preflight" ]; then
   echo
-  log "PREFLIGHT ONLY — nothing was signed, nothing was sent."
+  log "offline simulation of the payment itself (signs in memory, broadcasts nothing)"
+  set +e
+  "$PY" scripts/h2_simulate_payment.py "$KEY_FILE"
+  SIMRC=$?
+  set -e
+  [ "$SIMRC" -eq 0 ] || log "WARNING: payment simulation exited $SIMRC"
+  echo
+  log "PREFLIGHT ONLY — nothing was signed for broadcast, nothing was sent."
   echo "    to release the payment, re-run:  ./scripts/h2_purchase.sh --live --epoch $EPOCH"
   exit 0
 fi

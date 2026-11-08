@@ -9,7 +9,7 @@
   "form": {
     "open": false,
     "deadline_utc": "2026-12-01T23:59:00Z",
-    "last_checked_utc": "2026-11-08T16:12:13Z",
+    "last_checked_utc": "2026-11-08T16:57:17Z",
     "last_result": "; https://hackathon.telegraphprotocol.com/submit=404/CLOSED; https://hackathon.telegraphprotocol.com/register=404/CLOSED; https://hackathon.telegraphprotocol.com/entry=404/CLOSED; https://hackathon.telegraphprotocol.com/apply=404/CLOSED; https://hackathon.telegraphprotocol.com/build=200/CLOSED; https://anjoman.ai/submit=404/CLOSED; https://anjoman.ai/submit-app=404/CLOSED; https://anjoman.ai/dashboard/submit=404/CLOSED; https://anjoman.ai/hackathon/submit=404/CLOSED",
     "candidate_urls": [
       "https://anjoman.ai/submit",
