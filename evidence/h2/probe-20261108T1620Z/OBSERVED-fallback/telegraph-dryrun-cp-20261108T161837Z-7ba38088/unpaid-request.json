@@ -1,0 +1,1 @@
+{"messages": [{"role": "user", "content": "fn add(a: u64, b: u64) -> u64 { a + b }"}], "max_tokens": 256, "stream": false}

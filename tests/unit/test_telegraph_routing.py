@@ -12,6 +12,7 @@ from counterproof.procurement.telegraph.adapter import (
     STATUS_PAYMENT_AUTH_REQUIRED,
     TelegraphProcurement,
     default_engine_spend_policy,
+    default_spend_policy,
 )
 from counterproof.procurement.telegraph.challenge import parse_payment_required
 from counterproof.procurement.telegraph.http import HttpResponse
@@ -131,3 +132,36 @@ def test_engine_gate_authorizes_with_ceiling_but_no_signer():
     )
     gate = ad.run_engine_until_gate(query="q", intent="CODE_PATCH_VERIFY")
     assert gate.status == STATUS_AUTHORIZED_NO_SIGNER
+
+
+# ------------------------------------------- direct body: native, not chat-shaped
+
+
+def _direct(body_intent=None, mapper="verity_intent_v1"):
+    pol = default_spend_policy(node_url=NODE, miner_id="5530", max_total_usdc=Decimal("0"))
+    return TelegraphProcurement(
+        node_url=NODE,
+        miner_id="5530",
+        spend_policy=pol,
+        prompt="fn add(a,b){return a+b;}",
+        http=_FakeHttp(ENGINE_CHALLENGE),
+        native_mapper=mapper,
+        intent_argument=body_intent,
+    )
+
+
+def test_direct_body_uses_the_provider_contract_and_honours_the_intent():
+    body = json.loads(_direct("CODE_PATCH_VERIFY_GENERAL").request_body())
+    assert body["intent"] == "CODE_PATCH_VERIFY_GENERAL"
+    assert body["input"]["code"] == "fn add(a,b){return a+b;}"
+
+
+def test_direct_body_intent_defaults_to_the_mapper_argument():
+    # No --intent and no profile intent_argument -> the mapper's own default.
+    assert json.loads(_direct(None).request_body())["intent"] == "SECURITY_REVIEW"
+
+
+def test_direct_body_is_unchanged_chat_shape_without_a_route():
+    body = json.loads(_direct("CODE_PATCH_VERIFY_GENERAL", mapper=None).request_body())
+    assert "messages" in body  # the historical miner-901 shape is preserved
+    assert "intent" not in body

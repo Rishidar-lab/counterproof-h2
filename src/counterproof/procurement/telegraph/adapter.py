@@ -35,6 +35,7 @@ from counterproof.procurement.telegraph.discovery import (
 )
 from counterproof.procurement.telegraph.http import HttpClient, HttpResponse, UrllibHttpClient
 from counterproof.procurement.telegraph.mapping import build_chat_request
+from counterproof.procurement.telegraph.service import build_native_request
 from counterproof.procurement.telegraph.spend_policy import (
     AUTHORIZED,
     PAYMENT_AUTHORIZATION_REQUIRED,
@@ -146,15 +147,37 @@ class TelegraphProcurement:
         prompt: str,
         http: HttpClient | None = None,
         max_tokens: int = 256,
+        native_mapper: str | None = None,
+        intent_argument: str | None = None,
     ) -> None:
         self.node_url = node_url.rstrip("/")
         self.miner_id = str(miner_id)
         self.spend_policy = spend_policy
         self.prompt = prompt
         self.max_tokens = max_tokens
+        self.native_mapper = native_mapper
+        self.intent_argument = intent_argument
         self.http: HttpClient = http or UrllibHttpClient()
         self.run_id = new_run_id()
         self._paid = False
+
+    def request_body(self) -> bytes:
+        """The unpaid request body sent to the provider.
+
+        With a known route mapping the provider's *native* contract is used, so an
+        unpaid dry run exercises the same bytes the paid path will send -- including
+        the intent argument, which for a direct route lives in the payload rather
+        than in a flag. Without a mapping the historical miner-901 chat shape is
+        kept, so existing callers behave exactly as before.
+        """
+        if self.native_mapper:
+            _, _, payload = build_native_request(
+                self.native_mapper, self.prompt, intent_argument=self.intent_argument
+            )
+            return json.dumps(payload).encode("utf-8")
+        return json.dumps(build_chat_request(self.prompt, max_tokens=self.max_tokens)).encode(
+            "utf-8"
+        )
 
     def run_until_gate(self, *, timeout: float = 30.0) -> GateResult:
         # ---- discovery
@@ -177,9 +200,7 @@ class TelegraphProcurement:
             )
 
         resource_url = _resource_url(self.node_url, self.miner_id, miner)
-        request_bytes = json.dumps(
-            build_chat_request(self.prompt, max_tokens=self.max_tokens)
-        ).encode("utf-8")
+        request_bytes = self.request_body()
 
         # ---- unpaid request (NO payment header)
         resp = self.http.request(

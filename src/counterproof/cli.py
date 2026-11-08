@@ -89,7 +89,13 @@ def _build_parser() -> argparse.ArgumentParser:
         help="DIRECT: explicit miner + exact route. ENGINE: Telegraph LLM-routed /engine/v1/ask.",
     )
     t.add_argument("--miner", default="901", help="direct mode only")
-    t.add_argument("--intent", default="CODE_PATCH_VERIFY", help="engine mode falsification intent")
+    t.add_argument(
+        "--intent",
+        default=None,
+        help="ENGINE: the falsification intent (default CODE_PATCH_VERIFY). "
+        "DIRECT: overrides the provider intent argument from the profile route "
+        "(default: the route's own argument, else SECURITY_REVIEW)",
+    )
     t.add_argument(
         "--query", default="Find a counterexample for this patch.", help="engine mode query"
     )
@@ -470,6 +476,7 @@ def cmd_telegraph_probe(args: argparse.Namespace) -> int:
     # left intact: it is a dated observation record and three unit tests assert
     # against it.
     profile = None
+    route = None
     if args.profile:
         from counterproof.procurement.telegraph.config import ProfileError, load_profile
 
@@ -511,10 +518,21 @@ def cmd_telegraph_probe(args: argparse.Namespace) -> int:
         adapter = TelegraphProcurement(
             node_url=args.node, miner_id="ENGINE", spend_policy=policy, prompt=args.prompt
         )
-        gate = adapter.run_engine_until_gate(query=args.query, intent=args.intent)
+        gate = adapter.run_engine_until_gate(
+            query=args.query, intent=args.intent or "CODE_PATCH_VERIFY"
+        )
     else:
         adapter = TelegraphProcurement(
-            node_url=args.node, miner_id=args.miner, spend_policy=policy, prompt=args.prompt
+            node_url=args.node,
+            miner_id=args.miner,
+            spend_policy=policy,
+            prompt=args.prompt,
+            # Send the provider's own contract, not the miner-901 chat shape, when
+            # the profile documents a route for this miner. The intent argument is
+            # part of the native payload for a direct route, so --intent must land
+            # there rather than being silently ignored.
+            native_mapper=(route.mapper if route is not None else None),
+            intent_argument=(args.intent or (route.intent_argument if route is not None else None)),
         )
         gate = adapter.run_until_gate()
 

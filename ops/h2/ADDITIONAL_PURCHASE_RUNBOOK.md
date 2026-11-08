@@ -141,11 +141,21 @@ counterproof doctor          # re-reads balances
 
 ### Phase 2 — dry run (signs, does NOT broadcast)
 
+> **2026-11-08 correction (LIENA pass).** Three things changed since this runbook was written.
+> (a) The flag is `--miner`, not `--provider` — corrected below. (b) `--intent` used to be
+> *silently ignored* in direct mode; it now lands in the provider's native payload
+> (`ops/h2/INTEGRATION_REPAIR_20261108.md`). (c) A second, evidence-backed target now exists and
+> needs **no provider switch and no `mapping.py` work**: provider `5530` already supports
+> `CODE_PATCH_VERIFY_GENERAL` (live catalogue read 2026-11-08: that intent has 24 providers, 5530
+> among them, at the same 10000 floor), and a patch-verify answer is the shape the existing
+> fenced-pytest extractor already turns into a runnable test. Raw catalogue reads:
+> `~/.cache/tg-recon-20261108/REPORT.md`.
+
 ```bash
-counterproof telegraph-probe --max-usdc 0 --provider 190047 --intent SECURITY_REVIEW_GENERAL
+counterproof telegraph-probe --max-usdc 0 --miner 190047 --intent SECURITY_REVIEW_GENERAL
 #   expect: PAYMENT_AUTHORIZATION_REQUIRED  (exit 0) — proves the zero ceiling alone stops it
 
-counterproof telegraph-probe --max-usdc 0.01 --provider 190047 --intent SECURITY_REVIEW_GENERAL \
+counterproof telegraph-probe --max-usdc 0.01 --miner 190047 --intent SECURITY_REVIEW_GENERAL \
   --signer-env COUNTERPROOF_H2_KEY
 #   expect: SIGNED_PAYMENT_READY_BUT_BROADCAST_DISABLED, payment_made=false
 ```
