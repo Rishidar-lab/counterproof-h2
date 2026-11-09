@@ -44,17 +44,31 @@ for u in "${URLS[@]}"; do
 done
 
 # Update state JSON with stdlib python (no deps). Never hard-fail the checker on a JSON hiccup.
-python3 -I - "$STATE" "$TS" "$open_hit" "${summary# ; }" <<'PY' 2>/dev/null || echo "WARN: state update skipped"
-import json,sys
+# ATOMIC: write a temp file in the same dir and os.replace() it in, so an ENOSPC / partial
+# write can never truncate the real file. The pre-2026-11-09 in-place writer did `open(path,"w")`
+# then json.dump, which under a full disk (observed: / at 100%, 260 MB free) left the file at
+# 0 bytes. On ANY failure here, the original submission-state.json is left untouched.
+python3 -I - "$STATE" "$TS" "$open_hit" "${summary# ; }" <<'PY' 2>/dev/null || echo "WARN: state update skipped (original preserved)"
+import json,sys,os,tempfile
 path,ts,open_hit,summary=sys.argv[1],sys.argv[2],sys.argv[3]=="1",sys.argv[4]
-d=json.load(open(path))
+with open(path) as f:
+    d=json.load(f)
 d.setdefault("form",{})
 d["form"]["open"]=bool(open_hit)
 d["form"]["last_checked_utc"]=ts
 d["form"]["last_result"]=summary
 if open_hit:
     d["blocker"]="HUMAN_ACTION_REQUIRED:FORM_OPEN_AUTH_AND_SUBMIT"
-json.dump(d,open(path,"w"),indent=2); open(path,"a").write("\n")
+d_dir=os.path.dirname(os.path.abspath(path)) or "."
+fd,tmp=tempfile.mkstemp(dir=d_dir,prefix=".state-",suffix=".tmp")
+try:
+    with os.fdopen(fd,"w") as f:
+        json.dump(d,f,indent=2); f.write("\n"); f.flush(); os.fsync(f.fileno())
+    os.replace(tmp,path)
+except BaseException:
+    try: os.unlink(tmp)
+    except OSError: pass
+    raise
 PY
 
 if [ "$open_hit" = "1" ]; then
