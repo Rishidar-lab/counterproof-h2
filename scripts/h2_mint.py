@@ -31,15 +31,18 @@ CHAIN_ID = 11155111
 TOKEN = "0xcc194e1a843B658526D0D5C431f670028582Ae17"
 DECIMALS = 6
 SYMBOL = "USDC"
-DEFAULT_KEY = Path(os.environ.get("COUNTERPROOF_KEY_FILE",
-                                  Path.home() / ".secrets/counterproof-h2.sepolia.key"))
+DEFAULT_KEY = Path(
+    os.environ.get("COUNTERPROOF_KEY_FILE", Path.home() / ".secrets/counterproof-h2.sepolia.key")
+)
 UA = {"content-type": "application/json", "User-Agent": "counterproof-h2_mint/1"}
 MINT_SELECTOR = "40c10f19"  # mint(address,uint256) — verified present in the deployed runtime
 
 
 def rpc(method: str, params: list) -> dict:
     req = urllib.request.Request(
-        RPC, json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode(), UA
+        RPC,
+        json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode(),
+        UA,
     )
     try:
         return json.load(urllib.request.urlopen(req, timeout=30))
@@ -56,14 +59,20 @@ def must(method: str, params: list):
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--amount", type=int, default=30_000_000,
-                    help="atomic units to mint (default 30000000 = 30 token units)")
+    ap.add_argument(
+        "--amount",
+        type=int,
+        default=20_000,
+        help="atomic units to mint (default 20000 = 0.02, the authorized cap)",
+    )
     ap.add_argument("--to", default=None, help="recipient (default: the signer itself)")
     ap.add_argument("--key-file", default=str(DEFAULT_KEY))
-    ap.add_argument("--send", action="store_true",
-                    help="sign and broadcast. Without it: simulation only.")
-    ap.add_argument("--max-fee-gwei", type=float, default=50.0,
-                    help="hard cap on maxFeePerGas; abort above it")
+    ap.add_argument(
+        "--send", action="store_true", help="sign and broadcast. Without it: simulation only."
+    )
+    ap.add_argument(
+        "--max-fee-gwei", type=float, default=50.0, help="hard cap on maxFeePerGas; abort above it"
+    )
     a = ap.parse_args()
 
     from eth_account import Account
@@ -82,7 +91,9 @@ def main() -> int:
     cid = int(must("eth_chainId", []), 16)
     assert cid == CHAIN_ID, f"wrong chain: {cid}"
     sym_hex = must("eth_call", [{"to": TOKEN, "data": "0x95d89b41"}, "latest"])
-    sym = bytes.fromhex(sym_hex[2:])[64:64 + int.from_bytes(bytes.fromhex(sym_hex[2:])[32:64], "big")].decode()
+    sym = bytes.fromhex(sym_hex[2:])[
+        64 : 64 + int.from_bytes(bytes.fromhex(sym_hex[2:])[32:64], "big")
+    ].decode()
     dec = int(must("eth_call", [{"to": TOKEN, "data": "0x313ce567"}, "latest"]), 16)
     assert sym == SYMBOL and dec == DECIMALS, f"token identity mismatch: {sym}/{dec}"
     assert len(must("eth_getCode", [TOKEN, "latest"])) > 2, "token has no code"
@@ -99,8 +110,13 @@ def main() -> int:
     out["simulation"] = {"eth_call": sim.get("result"), "estimate_gas": gas}
 
     # ---- balances and fee ----------------------------------------------------------
-    bal = int(must("eth_call", [{"to": TOKEN,
-                                 "data": "0x70a08231000000000000000000000000" + who[2:]}, "latest"]), 16)
+    bal = int(
+        must(
+            "eth_call",
+            [{"to": TOKEN, "data": "0x70a08231000000000000000000000000" + who[2:]}, "latest"],
+        ),
+        16,
+    )
     eth = int(must("eth_getBalance", [who, "latest"]), 16)
     nonce = int(must("eth_getTransactionCount", [who, "pending"]), 16)
     base = int(must("eth_getBlockByNumber", ["latest", False])["baseFeePerGas"], 16)
@@ -108,13 +124,22 @@ def main() -> int:
     max_fee = base * 2 + prio
     fee_cap = int(a.max_fee_gwei * 1e9)
     cost = gas * max_fee
-    out.update(balance_atomic=bal, eth_wei=eth, nonce=nonce,
-               base_fee_wei=base, max_fee_wei=max_fee, worst_case_cost_wei=cost,
-               fee_cap_wei=fee_cap, affordable=eth >= cost)
+    out.update(
+        balance_atomic=bal,
+        eth_wei=eth,
+        nonce=nonce,
+        base_fee_wei=base,
+        max_fee_wei=max_fee,
+        worst_case_cost_wei=cost,
+        fee_cap_wei=fee_cap,
+        affordable=eth >= cost,
+    )
     if max_fee > fee_cap:
-        raise SystemExit(f"fee {max_fee/1e9:.2f} gwei exceeds cap {a.max_fee_gwei} gwei")
+        raise SystemExit(f"fee {max_fee / 1e9:.2f} gwei exceeds cap {a.max_fee_gwei} gwei")
 
-    w = lambda k, v: print(f"  {k:<28} {v}")
+    def w(k, v):
+        print(f"  {k:<28} {v}")
+
     print("=" * 62)
     print(f" Telegraph test-USDC mint — {'SEND' if a.send else 'SIMULATE ONLY'}")
     print("=" * 62)
@@ -126,13 +151,13 @@ def main() -> int:
     print("\n[the call]")
     w("selector", f"0x{MINT_SELECTOR}  mint(address,uint256)")
     w("recipient", to)
-    w("amount", f"{a.amount} atomic = {a.amount/10**dec} token units")
+    w("amount", f"{a.amount} atomic = {a.amount / 10**dec} token units")
     w("simulation eth_call", str(sim.get("result")) + "  (no revert -> callable by this signer)")
     w("estimated gas", gas)
     print("\n[cost]")
-    w("base fee", f"{base} wei  ({base/1e9:.6f} gwei)")
-    w("maxFeePerGas", f"{max_fee/1e9:.3f} gwei  (cap {a.max_fee_gwei:.1f})")
-    w("worst-case cost", f"{cost} wei = {cost/1e18:.9f} ETH")
+    w("base fee", f"{base} wei  ({base / 1e9:.6f} gwei)")
+    w("maxFeePerGas", f"{max_fee / 1e9:.3f} gwei  (cap {a.max_fee_gwei:.1f})")
+    w("worst-case cost", f"{cost} wei = {cost / 1e18:.9f} ETH")
     print("\n[balances]")
     w("signer test USDC", f"{bal} atomic")
     w("signer ETH", f"{eth} wei")
@@ -147,10 +172,19 @@ def main() -> int:
     if eth < cost:
         raise SystemExit(f"insufficient ETH for gas: have {eth}, need {cost}")
 
-    tx = {"chainId": cid, "to": TOKEN, "value": 0, "data": data, "gas": int(gas * 12 // 10),
-          "maxFeePerGas": max_fee, "maxPriorityFeePerGas": prio, "nonce": nonce, "type": 2}
+    tx = {
+        "chainId": cid,
+        "to": TOKEN,
+        "value": 0,
+        "data": data,
+        "gas": int(gas * 12 // 10),
+        "maxFeePerGas": max_fee,
+        "maxPriorityFeePerGas": prio,
+        "nonce": nonce,
+        "type": 2,
+    }
     signed = acct.sign_transaction(tx)
-    raw = getattr(signed, "raw_transaction", None) or getattr(signed, "rawTransaction")
+    raw = getattr(signed, "raw_transaction", None) or signed.rawTransaction
     txh = must("eth_sendRawTransaction", ["0x" + raw.hex()])
     print(f"BROADCAST: {txh}")
 
@@ -160,20 +194,39 @@ def main() -> int:
             r = rc["result"]
             ok = int(r["status"], 16) == 1
             print(f"status   : {'1 (success)' if ok else '0 (reverted)'}")
-            print(f"block    : {int(r['blockNumber'],16)}  gasUsed: {int(r['gasUsed'],16)}")
+            print(f"block    : {int(r['blockNumber'], 16)}  gasUsed: {int(r['gasUsed'], 16)}")
             print(f"explorer : https://sepolia.etherscan.io/tx/{txh}")
-            new_bal = int(must("eth_call", [{"to": TOKEN,
-                          "data": "0x70a08231000000000000000000000000" + to[2:]}, "latest"]), 16)
+            new_bal = int(
+                must(
+                    "eth_call",
+                    [
+                        {"to": TOKEN, "data": "0x70a08231000000000000000000000000" + to[2:]},
+                        "latest",
+                    ],
+                ),
+                16,
+            )
             print(f"balance {to} now {new_bal} atomic (was {bal if to == who else 'n/a'})")
             rec = Path("ops/h2") / f"MINT_RECEIPT_{txh[:10]}.json"
-            rec.write_text(json.dumps({**out, "broadcast": True, "tx_hash": txh,
-                                       "status": r["status"], "block": int(r["blockNumber"], 16),
-                                       "gas_used": int(r["gasUsed"], 16),
-                                       "balance_after_atomic": new_bal,
-                                       "explorer": f"https://sepolia.etherscan.io/tx/{txh}"}, indent=2))
+            rec.write_text(
+                json.dumps(
+                    {
+                        **out,
+                        "broadcast": True,
+                        "tx_hash": txh,
+                        "status": r["status"],
+                        "block": int(r["blockNumber"], 16),
+                        "gas_used": int(r["gasUsed"], 16),
+                        "balance_after_atomic": new_bal,
+                        "explorer": f"https://sepolia.etherscan.io/tx/{txh}",
+                    },
+                    indent=2,
+                )
+            )
             print(f"receipt  : {rec}")
             return 0 if ok else 4
         import time
+
         time.sleep(3)
     print("no receipt after ~180 s — check the explorer")
     return 5
