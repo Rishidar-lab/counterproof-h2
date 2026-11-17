@@ -3,7 +3,12 @@
 Zero spend: only eth_getTransactionReceipt / eth_getTransactionByHash.
 Jen verification pass, 2026-11-09. Compares live Sepolia receipts to settlement_proof.json claims.
 """
-import json, sys, time, urllib.request, urllib.error
+
+import json
+import sys
+import time
+import urllib.error
+import urllib.request
 
 RPCS = [
     "https://ethereum-sepolia-rpc.publicnode.com",
@@ -41,7 +46,9 @@ def rpc(url, method, params, tries=1):
         try:
             req = urllib.request.Request(
                 url,
-                json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode(),
+                json.dumps(
+                    {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
+                ).encode(),
                 {"content-type": "application/json", "User-Agent": "cp-verify/1"},
             )
             return json.load(urllib.request.urlopen(req, timeout=25)).get("result")
@@ -90,23 +97,25 @@ for cid, c in CLAIMS.items():
     ok &= ck("tx 'to' == token", rcpt.get("to"), c["token"])
     print(f"    relayer (receipt.from) = {rcpt.get('from')}  (gas payer; buyer is the authorizer)")
     transfer_seen = auth_seen = False
-    for l in rcpt.get("logs", []):
-        t0 = l["topics"][0]
-        if t0 == TRANSFER and l["address"].lower() == c["token"].lower():
+    for log in rcpt.get("logs", []):
+        t0 = log["topics"][0]
+        if t0 == TRANSFER and log["address"].lower() == c["token"].lower():
             transfer_seen = True
-            frm, to, amt = addr(l["topics"][1]), addr(l["topics"][2]), int(l["data"], 16)
+            frm, to, amt = addr(log["topics"][1]), addr(log["topics"][2]), int(log["data"], 16)
             ok &= ck("Transfer.from == authorizer/buyer", frm, c["authorizer"])
             ok &= ck("Transfer.to == payee", to, c["payee"])
             ok &= ck("Transfer.amount_atomic", amt, int(c["amount_atomic"]))
         if t0 == AUTHUSED:
             auth_seen = True
-            ok &= ck("AuthorizationUsed.authorizer", addr(l["topics"][1]), c["authorizer"])
-            if len(l["topics"]) > 2:
-                ok &= ck("AuthorizationUsed.nonce", l["topics"][2], c["nonce"])
+            ok &= ck("AuthorizationUsed.authorizer", addr(log["topics"][1]), c["authorizer"])
+            if len(log["topics"]) > 2:
+                ok &= ck("AuthorizationUsed.nonce", log["topics"][2], c["nonce"])
     ok &= ck("Transfer log present", transfer_seen, True)
     ok &= ck("AuthorizationUsed log present", auth_seen, True)
     print(f"    => {cid}: {'ALL FIELDS MATCH (REAL, SETTLED)' if ok else 'MISMATCH / INCOMPLETE'}")
     allok &= ok
 
-print(f"\n==== OVERALL: {'BOTH SETTLEMENTS INDEPENDENTLY VERIFIED' if allok else 'AT LEAST ONE NOT FULLY VERIFIED'} ====")
+print(
+    f"\n==== OVERALL: {'BOTH SETTLEMENTS INDEPENDENTLY VERIFIED' if allok else 'AT LEAST ONE NOT FULLY VERIFIED'} ===="
+)
 sys.exit(0 if allok else 2)
