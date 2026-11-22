@@ -39,6 +39,7 @@ OUT="${OUT:-docs/hackathon/EVIDENCE_MANIFEST.sha256}"
 # `docs/hackathon/site/` is deliberately excluded: it is derived from the entries
 # below by `make review`, so it would otherwise churn on every build.
 ROOTS=(
+  "evidence/reviews"
   "evidence/coordination/coord-cf847643ea71044b"
   "evidence/coordination/coord-cf847643ea71044b-provenance"
   "evidence/h2"

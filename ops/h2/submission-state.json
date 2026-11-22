@@ -1,0 +1,43 @@
+{
+  "schema": "counterproof-h2-submission-state-v1",
+  "idempotency_key": "counterproof-h2-apps-1d252b7",
+  "state": "READY",
+  "blocker": "EXTERNAL_BLOCKER:FORM_NOT_OPEN",
+  "application_commit": "1d252b7a2ec212e910084531fc235cbc0e9c307c",
+  "payload": "ops/h2/submission-payload.json",
+  "payload_validated": true,
+  "form": {
+    "open": false,
+    "deadline_utc": "2026-12-01T23:59:00Z",
+    "last_checked_utc": "2026-11-09T03:44:26Z",
+    "last_result": "; https://hackathon.telegraphprotocol.com/submit=404/CLOSED; https://hackathon.telegraphprotocol.com/register=404/CLOSED; https://hackathon.telegraphprotocol.com/entry=404/CLOSED; https://hackathon.telegraphprotocol.com/apply=404/CLOSED; https://hackathon.telegraphprotocol.com/build=200/CLOSED; https://anjoman.ai/submit=404/CLOSED; https://anjoman.ai/submit-app=404/CLOSED; https://anjoman.ai/dashboard/submit=404/CLOSED; https://anjoman.ai/hackathon/submit=404/CLOSED",
+    "candidate_urls": [
+      "https://anjoman.ai/submit",
+      "https://anjoman.ai/submit-app",
+      "https://anjoman.ai/dashboard/submit",
+      "https://anjoman.ai/hackathon/submit"
+    ]
+  },
+  "submitted": {
+    "done": false,
+    "confirmation_id": null,
+    "confirmation_url": null,
+    "submitted_at": null,
+    "verified": false
+  },
+  "transitions_log": [
+    {
+      "at": "2026-11-03T16:40Z",
+      "to": "READY",
+      "by": "jen",
+      "note": "payload prepared + validated; waiting on form-open, then HUMAN_ACTION_REQUIRED for auth + submit"
+    },
+    {
+      "at": "2026-11-07T15:00Z",
+      "to": "READY",
+      "by": "jennifer",
+      "note": "Verification pass (no state change). Frozen ref MEASURED: ruff/format/mypy clean, pytest 820 passed/0 failed/20 skipped of 840 collected, exit 0. judge_demo.sh PASS. verify-onchain INDEPENDENTLY_CONFIRMED. Public bundle verified 3 ways; clone tree identical to the frozen tag. Payload validator PASS (0 errors, 2 operator-gated warnings). FOUND: (F1) the live public page states '852 tests pass, 0 skipped' for 1d252b7 - false on both numbers; (F2) the page's '4831 = same provider as 5530' claim is unsupported (4831 absent from the 1907-entry catalogue); (F3) the 03:02Z note's root cause for 5 test failures was wrong (real cause: unprovisioned sandbox) and its fix would have weakened a correct test; (F4) check_form.sh watched only anjoman.ai while the rules name the H2 website - FIXED, now 9 URLs, all CLOSED; (F5) buyer wallet 2000 atomic vs 10000 price, 0 ETH; (F6) 30 of 100 judging points depend on external parties and are ~0. Registration UNVERIFIED. Corrected reviewer page prepared, NOT published. No spend, no post, no submit."
+    }
+  ],
+  "notes": "Idempotency: before any SUBMITTING transition, re-query the operator's entries for idempotency_key; a timeout must re-enter PREFLIGHT and verify no existing entry before filing. The final submit is HUMAN_ACTION_REQUIRED (irreversible). 2026-11-07: form re-checked on BOTH hosts (9 URLs) - the official H2 website hackathon.telegraphprotocol.com/submit is 404 too, so the form is genuinely not open on the authoritative host, not merely absent from anjoman.ai. Registration status UNVERIFIED and is a blocking eligibility risk."
+}
